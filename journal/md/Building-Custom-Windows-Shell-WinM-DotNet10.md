@@ -125,24 +125,4 @@ while (true)
 
 Backed by `Stopwatch.GetTimestamp()` deltas and P/Invoke calls across `ntdll.dll` (`NtSuspendProcess`, `NtResumeProcess`), `kernel32.dll` (`SetProcessInformation` with `ProcessPowerThrottlingInfoClass = 4` for Efficiency Mode, `CreateToolhelp32Snapshot`, `GlobalMemoryStatusEx`), `iphlpapi.dll` (`GetExtendedTcpTable`, `GetExtendedUdpTable`), and `advapi32.dll` (`EnumServicesStatusExW`, `StartServiceW`, `ControlService`), `WinMTaskManagerWindow` already exposes grouped/flat process trees, 60-sample performance graphs, loaded modules, network sockets, services, and startup entries.
 
----
-
-## 5. Solution Map
-
-```text
-WinM.sln (net10.0-windows10.0.22621.0 · PublishReadyToRun + TieredPGO)
-├── src/
-│   ├── WinM.Core/         # Win32/DWM P/Invoke, SurfaceMediaBackgroundLayer, EverythingClient, TermIntegrationService
-│   ├── WinM.Shell/        # NativeTaskbarController, CoreAudioService, NativeTrayHost, WindowTrackerService, NVML GPU
-│   ├── WinM.Taskbar/      # Split islands (AppDock/Tray/Telemetry), 165Hz DockAnimationController, AntiGhostingEngine
-│   ├── WinM.StartMenu/    # 2-column classic Start Menu, QuickEval, instant search, Deepin-Blue icon nav
-│   ├── WinM.Explorer/     # Multi-tab pitch-black Explorer, FileInspectorService, Restart Manager, VirtualArchiveEngine
-│   ├── WinM.TaskManager/  # WIP native NTDLL/IPHLPAPI/SCM ProcessMonitorEngine & WinMTaskManagerWindow
-│   ├── WinM.Icons/        # Managed BlueFolderIconGenerator, MunIconPatcher, PeResourcePatcher with SHA-256 rollback
-│   ├── WinM.Tweaks/       # JSON-backed RegistryBackupStore tweaks & DwmWindowDecoratorService
-│   ├── WinM.Watchdog/     # Pure Win32 supervisor (UseWPF=false) restoring Shell_TrayWnd on unexpected exit
-│   └── WinM.App/          # Orchestrator, CLI verbs (--safe-mode/--restore/--explorer), 9-tab Settings & Crop Dialog
-└── tests/WinM.Tests/      # 17 automated unit & safety test suites
-```
-
 Once the remaining Task Manager bugs and polish items are resolved, the full `@WinM` repository will be published open-source on GitHub alongside `@Term`.

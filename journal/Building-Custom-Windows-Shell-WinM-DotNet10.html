@@ -1508,22 +1508,6 @@ while (true)
 }
 </code></pre>
 <p>Backed by <code>Stopwatch.GetTimestamp()</code> deltas and P/Invoke calls across <code>ntdll.dll</code> (<code>NtSuspendProcess</code>, <code>NtResumeProcess</code>), <code>kernel32.dll</code> (<code>SetProcessInformation</code> with <code>ProcessPowerThrottlingInfoClass = 4</code> for Efficiency Mode, <code>CreateToolhelp32Snapshot</code>, <code>GlobalMemoryStatusEx</code>), <code>iphlpapi.dll</code> (<code>GetExtendedTcpTable</code>, <code>GetExtendedUdpTable</code>), and <code>advapi32.dll</code> (<code>EnumServicesStatusExW</code>, <code>StartServiceW</code>, <code>ControlService</code>), <code>WinMTaskManagerWindow</code> already exposes grouped/flat process trees, 60-sample performance graphs, loaded modules, network sockets, services, and startup entries.</p>
-<hr>
-<h2>5. Solution Map</h2>
-<pre><code class="language-text">WinM.sln (net10.0-windows10.0.22621.0 · PublishReadyToRun + TieredPGO)
-├── src/
-│   ├── WinM.Core/         # Win32/DWM P/Invoke, SurfaceMediaBackgroundLayer, EverythingClient, TermIntegrationService
-│   ├── WinM.Shell/        # NativeTaskbarController, CoreAudioService, NativeTrayHost, WindowTrackerService, NVML GPU
-│   ├── WinM.Taskbar/      # Split islands (AppDock/Tray/Telemetry), 165Hz DockAnimationController, AntiGhostingEngine
-│   ├── WinM.StartMenu/    # 2-column classic Start Menu, QuickEval, instant search, Deepin-Blue icon nav
-│   ├── WinM.Explorer/     # Multi-tab pitch-black Explorer, FileInspectorService, Restart Manager, VirtualArchiveEngine
-│   ├── WinM.TaskManager/  # WIP native NTDLL/IPHLPAPI/SCM ProcessMonitorEngine &amp; WinMTaskManagerWindow
-│   ├── WinM.Icons/        # Managed BlueFolderIconGenerator, MunIconPatcher, PeResourcePatcher with SHA-256 rollback
-│   ├── WinM.Tweaks/       # JSON-backed RegistryBackupStore tweaks &amp; DwmWindowDecoratorService
-│   ├── WinM.Watchdog/     # Pure Win32 supervisor (UseWPF=false) restoring Shell_TrayWnd on unexpected exit
-│   └── WinM.App/          # Orchestrator, CLI verbs (--safe-mode/--restore/--explorer), 9-tab Settings &amp; Crop Dialog
-└── tests/WinM.Tests/      # 17 automated unit &amp; safety test suites
-</code></pre>
 <p>Once the remaining Task Manager bugs and polish items are resolved, the full <code>@WinM</code> repository will be published open-source on GitHub alongside <code>@Term</code>.</p>
 
                 </div>
