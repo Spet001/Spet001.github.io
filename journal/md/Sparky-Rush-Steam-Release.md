@@ -2,15 +2,15 @@
 
 > **Commercial Launch Announcement & Direct Invitation:**  
 > The day has officially arrived: **Sparky Rush: Purrils in Pawsville** is officially launching on **Steam on October 16, 2026**!  
-> If you follow my technical journal, enjoy game development, or simply love vibrant, fun 3D platformers with tight controls and heartwarming character design, **I warmly invite you to go check out the game on Steam, add it to your library, and drop a review!**
+> If you follow my technical journal, enjoy game development, or simply love colorful, fast-paced 3D platformers with tight controls and heartwarming character design, **I warmly invite you to go check out the game on Steam, add it to your library, and drop a review!**
 >
-> 👉 **[Check out Sparky Rush: Purrils in Pawsville on the Steam Store](https://store.steampowered.com/app/3592020/Sparky_Rush_Purrils_in_Pawsville/)**
+> **[Check out Sparky Rush: Purrils in Pawsville on the Steam Store](https://store.steampowered.com/app/3592020/Sparky_Rush_Purrils_in_Pawsville/)**
 
 ---
 
 <div style="margin: 2rem 0; padding: 1.5rem; background: linear-gradient(135deg, rgba(255, 136, 0, 0.12) 0%, rgba(0, 0, 0, 0.7) 100%); border: 1px solid rgba(255, 136, 0, 0.35); border-radius: 1rem; text-align: center; box-shadow: 0 15px 35px rgba(0,0,0,0.5);">
-    <h3 style="color: #ff9800; font-size: 1.5rem; font-weight: 800; margin-bottom: 0.5rem; text-transform: uppercase; letter-spacing: 0.05em;">🐾 The Journey to Steam: October 16, 2026 🐾</h3>
-    <p style="color: #cbd5e1; font-size: 0.95rem; max-width: 650px; margin: 0 auto 1.25rem;">After months of intensive game development, rigorous quality assurance, stress testing, and code-level debugging in Unity/C#, Sparky Rush is live for the world to play!</p>
+    <h3 style="color: #ff9800; font-size: 1.5rem; font-weight: 800; margin-bottom: 0.5rem; text-transform: uppercase; letter-spacing: 0.05em;">Live on Steam: October 16, 2026</h3>
+    <p style="color: #cbd5e1; font-size: 0.95rem; max-width: 650px; margin: 0 auto 1.25rem;">After months of game development, systematic quality assurance, stress testing, and code-level debugging in Unity/C#, Sparky Rush is live for the world to play!</p>
     <a href="https://store.steampowered.com/app/3592020/Sparky_Rush_Purrils_in_Pawsville/" target="_blank" rel="noreferrer" style="display: inline-flex; align-items: center; gap: 0.6rem; padding: 0.8rem 1.8rem; background: #ff7800; color: #ffffff; text-decoration: none; border-radius: 0.75rem; font-weight: 800; font-size: 1rem; box-shadow: 0 8px 20px rgba(255, 120, 0, 0.4); transition: transform 0.2s, background 0.2s;">
         <i class="fab fa-steam" style="font-size: 1.25rem;"></i> Play Sparky Rush on Steam!
     </a>
@@ -28,7 +28,7 @@ And don't let the colorful art style fool you: behind that "joyful art direction
 
 ---
 
-## Behind the Scenes: The Quality Assurance & Deductive Code Analysis Journey
+## Behind the Scenes: Quality Assurance & Deductive Code Analysis
 
 As the **Quality Assurance Analyst** on Sparky Rush, my role was not simply "playing the game and clicking buttons." In modern game production, top-tier QA requires **deep technical comprehension of engine architecture, physics pipelines, and code logic**.
 
@@ -36,7 +36,7 @@ Throughout the development cycle, I discovered, documented, reproduced, and help
 
 ### 1. Hunting 100+ Collider Glitches & Bizarre Input Edge-Cases
 In a 3D platformer with agile movement, players will always test boundaries in ways developers never anticipated:
-- **The Reality**: I hunted down and documented **over 100+ collider flaws**, mesh seam gaps, and broken physics behaviors triggered when players performed highly specific action sequences — things a player might easily do accidentally during tense platforming (like dashing into odd corner seams, jumping while interacting with objects, or hitting terrain transitions at odd angles).
+- **The Reality**: I hunted down and documented **over 100+ collider flaws**, mesh seam gaps, and broken physics behaviors triggered when players performed specific action sequences, such as dashing into odd corner seams, jumping while interacting with objects, or hitting terrain transitions at odd angles during tense platforming.
 - **The Impact**: By methodically catching these collision holes and awkward interaction bugs before launch, we ensured players stay immersed in the world without falling out of bounds or clipping into geometry.
 
 ![Sparky Rush Gameplay 2](https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3592020/fcc031696d53baef2817eef8e9bd84fec9541b31/ss_fcc031696d53baef2817eef8e9bd84fec9541b31.1920x1080.jpg?t=1790620839)
@@ -54,7 +54,7 @@ Nothing ruins a platforming experience faster than getting permanently stuck in 
 ### 4. Low-Spec Hardware Testing (GT 710) & The High-FPS Physics Breakdown
 Performance and frame pacing were top priorities:
 - **Solid 60 FPS on Potato Hardware**: We performed extensive performance profiling and locked the game at a rock-solid 60 FPS even on entry-level hardware like an old **Nvidia GeForce GT 710**.
-- **The High-FPS Physics Discovery (Cheat Engine Testing)**: Being a reverse engineer and modder at heart, I hooked into the game via Cheat Engine to unlock and manipulate the framerate (already scouting ahead for a future unlimited FPS mod, haha!). That test proved crucial: running at uncapped / high framerates broke the engine's physics tick synchronization! This allowed the team to properly configure fixed timestep updates and maintain rock-solid stability across refresh rates.
+- **The High-FPS Physics Discovery (Cheat Engine Testing)**: Being a reverse engineer and modder at heart, I hooked into the game via Cheat Engine to unlock and manipulate the framerate (already scouting ahead for a future unlimited FPS mod, haha!). That test paid off: running at uncapped or high framerates broke the engine's physics tick synchronization! Catching this early allowed the team to configure fixed timestep updates properly and maintain rock-solid stability across refresh rates.
 
 ![Sparky Rush Gameplay 3](https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3592020/d41454008b3fc2ad5d2e700f60ad0e52f1f32893/ss_d41454008b3fc2ad5d2e700f60ad0e52f1f32893.1920x1080.jpg?t=1790620839)
 
@@ -69,6 +69,6 @@ To everyone reading this journal:
 - **Pick up a copy of Sparky Rush: Purrils in Pawsville**
 - **Leave your review and share your feedback with the team!**
 
-Every wishlist, purchase, and honest review makes a tremendous difference for indie creators. Thank you for following my journey, and see you inside Pawsville!
+Every wishlist, purchase, and honest review makes a tremendous difference for indie creators. Thank you for following along, and see you inside Pawsville!
 
-👉 **[Go to Steam: Sparky Rush: Purrils in Pawsville](https://store.steampowered.com/app/3592020/Sparky_Rush_Purrils_in_Pawsville/)**
+**[Go to Steam: Sparky Rush: Purrils in Pawsville](https://store.steampowered.com/app/3592020/Sparky_Rush_Purrils_in_Pawsville/)**

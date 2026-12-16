@@ -1,5 +1,5 @@
 
-// --- THREE.JS VRAM & GPU MEMORY RECOVERY HELPER ---
+// THREE.JS VRAM & GPU MEMORY RECOVERY HELPER
 const disposeHierarchy = (obj) => {
     if (!obj) return;
     obj.traverse((child) => {
@@ -53,10 +53,9 @@ const PORTFOLIO_DATA = {
                 ctaCV: "Visualizar CV",
                 hint: "Dica: use as setas (↑ ← ↓ →) para controlar o astronauta no espaço!",
                 metrics: [
-                    { value: "50+", label: "Bugs Críticos Identificados", sub: "Lançamento Comercial na Steam" },
-                    { value: "15+", label: "Projetos & Ferramentas", sub: "Engenharia Reversa & Jogos" },
-                    { value: "10k+", label: "Downloads de Mods & Ferramentas", sub: "NexusMods & GitLab" },
-                    { value: "3+", label: "Anos de Experiência", sub: "C++, C#, Unity & Python" }
+                    { value: "20+", label: "Projetos & Ferramentas" },
+                    { value: "10k+", label: "Downloads de Mods & Ferramentas" },
+                    { value: "3+", label: "Anos de Experiência" }
                 ]
             },
             experience: {
@@ -121,7 +120,7 @@ const PORTFOLIO_DATA = {
                 pePatcherOpen: "Abrir 4gb Patch",
                 xcloudfxTitle: "Spet's xCloudFX Studio",
                 xcloudfxBadge: "AI Upscaler, Image Enhancer, 120Hz FPS & Low-Latency Extension",
-                xcloudfxDesc: "AI Upscale (Spet Hybrid: FSR + DoG & Anime4K), Image Enhancer (De-blocking H.264 + RCAS + Full RGB), FPS Melhorado (120Hz Sub-Frame Pacing + Zero-Ghosting FrameGen) e Baixa Latência (0ms Jitter Buffer + 1080p 20Mbps Unlocker). Tudo em uma Extensão Manifest V3 standalone (não precisa de Tampermonkey, diferente do Better xCloud!) ou script opcional — teste a preview ao vivo e baixe em /tools/xcloudfx/. EXTRA DA EXTENSÃO: Quer assistir no YouTube ou Anime? Aperte HOME 2x que o FX injeta no seu vídeo!",
+                xcloudfxDesc: "AI Upscale (Spet Hybrid: FSR + DoG & Anime4K), Image Enhancer (De-blocking H.264 + RCAS + Full RGB), FPS Melhorado (120Hz Sub-Frame Pacing + Zero-Ghosting FrameGen) e Baixa Latência (0ms Jitter Buffer + 1080p 20Mbps Unlocker). Tudo em uma Extensão Manifest V3 standalone (não precisa de Tampermonkey, diferente do Better xCloud!) ou script opcional; teste a preview ao vivo e baixe em /tools/xcloudfx/. EXTRA DA EXTENSÃO: Quer assistir no YouTube ou Anime? Aperte HOME 2x que o FX injeta no seu vídeo!",
                 xcloudfxOpen: "Abrir xCloudFX Studio"
             },
             terminal: {
@@ -153,7 +152,7 @@ const PORTFOLIO_DATA = {
                 title: "Easter Egg Vault",
                 quake: "Jogar Quake 1 (NetQuake)",
                 zombies: "COD Zombies Errius: Imitando a GSC Engine dentro de um HTML!",
-                project115: "PROJECT 115: DESPAIR (COD Zombies no DOOM — Fabysk)",
+                project115: "PROJECT 115: DESPAIR (COD Zombies no DOOM - Fabysk)",
                 deliciaDoom: "DELICIA DOOM (Jailson Mendes Total Conversion)",
                 music: "Tocador de OST",
                 exit: "Sair do Jogo",
@@ -224,10 +223,9 @@ const PORTFOLIO_DATA = {
                 ctaCV: "View Resume",
                 hint: "Tip: use arrow keys (↑ ← ↓ →) to navigate the astronaut in space!",
                 metrics: [
-                    { value: "50+", label: "Critical Bugs Identified", sub: "Commercial Steam Release" },
-                    { value: "15+", label: "Projects & Toolkits", sub: "Reverse Engineering & Games" },
-                    { value: "10k+", label: "Mod & Tool Downloads", sub: "NexusMods & GitLab" },
-                    { value: "3+", label: "Years of Experience", sub: "C++, C#, Unity & Python" }
+                    { value: "20+", label: "Projects & Toolkits" },
+                    { value: "10k+", label: "Mod & Tool Downloads" },
+                    { value: "3+", label: "Years of Experience" }
                 ]
             },
             experience: {
@@ -292,7 +290,7 @@ const PORTFOLIO_DATA = {
                 pePatcherOpen: "Open 4gb Patch",
                 xcloudfxTitle: "Spet's xCloudFX Studio",
                 xcloudfxBadge: "AI Upscaler, Image Enhancer, 120Hz FPS & Low-Latency Extension",
-                xcloudfxDesc: "AI Upscale (Spet Hybrid: FSR + DoG & Anime4K), Image Enhancer (H.264 De-blocking + RCAS + Full RGB), Improved FPS (120Hz Sub-Frame Pacing + Zero-Ghosting FrameGen), and Low Latency (0ms Jitter Buffer + 1080p 20Mbps Unlocker). All packaged in a standalone Manifest V3 Extension (no Tampermonkey required, unlike Better xCloud!) or optional userscript — test the live preview and download at /tools/xcloudfx/. EXTENSION BONUS: Watching YouTube or Anime? Press HOME 2x and FX injects directly into your video!",
+                xcloudfxDesc: "AI Upscale (Spet Hybrid: FSR + DoG & Anime4K), Image Enhancer (H.264 De-blocking + RCAS + Full RGB), Improved FPS (120Hz Sub-Frame Pacing + Zero-Ghosting FrameGen), and Low Latency (0ms Jitter Buffer + 1080p 20Mbps Unlocker). All packaged in a standalone Manifest V3 Extension (no Tampermonkey required, unlike Better xCloud!) or optional userscript; test the live preview and download at /tools/xcloudfx/. EXTENSION BONUS: Watching YouTube or Anime? Press HOME 2x and FX injects directly into your video!",
                 xcloudfxOpen: "Open xCloudFX Studio"
             },
             terminal: {
@@ -324,7 +322,7 @@ const PORTFOLIO_DATA = {
                 title: "Easter Egg Vault",
                 quake: "Play Quake 1 (NetQuake)",
                 zombies: "COD Zombies Errius: Emulating the GSC Engine inside HTML!",
-                project115: "PROJECT 115: DESPAIR (COD Zombies in DOOM — Fabysk)",
+                project115: "PROJECT 115: DESPAIR (COD Zombies in DOOM - Fabysk)",
                 deliciaDoom: "DELICIA DOOM (Jailson Mendes Total Conversion)",
                 music: "OST Player",
                 exit: "Exit Game",
@@ -382,7 +380,7 @@ const PORTFOLIO_DATA = {
             id: "exp_qa_sparky",
             role: { pt: "Analista de Testes Manuais QA", en: "Manual QA Analyst" },
             company: { pt: "Converting Minds (Sparky Rush: Purrils in Pawsville - Steam)", en: "Converting Minds (Sparky Rush: Purrils in Pawsville - Steam)" },
-            period: { pt: "2025 - Presente", en: "2025 - Present" },
+            period: { pt: "2025 - Dez 2026", en: "2025 - Dec 2026" },
             type: { pt: "Lançamento Comercial na Steam", en: "Commercial Game Release" },
             bullets: {
                 pt: [
@@ -524,7 +522,7 @@ const PORTFOLIO_DATA = {
                 },
                 solution: {
                     pt: "Criação de matrizes sistemáticas de teste com casos de borda e stress-testing reproduzindo condições de hardware de baixa performance, além de identificação de softlocks.",
-                    en: "Designed comprehensive test matrices covering edge-case inputs, physics desync, and low-spec hardware regression."
+                    en: "Designed thorough test matrices covering edge-case inputs, physics desync, and low-spec hardware regression."
                 },
                 impact: {
                       pt: "Jogo (demo) lançado na Steam com alta estabilidade e sem travamentos/bugs bloqueantes reportados.",
@@ -560,8 +558,8 @@ const PORTFOLIO_DATA = {
                     en: "Engineered a hybrid React + Three.js architecture with a custom SSG pipeline for the Technical Journal, a serverless Cloudflare Workers + KV API for view telemetry, Patreon OAuth2, and AI assistant, plus in-browser WebAssembly UZDoom and GSC VM execution."
                 },
                 impact: {
-                    pt: "Aplicação de altíssima performance hospedada gratuitamente no GitHub Pages + Cloudflare Workers, consolidando o portfólio e o Technical Journal com mais de 1.200 acessos.",
-                    en: "High-performance application hosted at zero cost on GitHub Pages + Cloudflare Workers, consolidating the portfolio and Technical Journal with over 1,200 real-time visits."
+                    pt: "Aplicação estática de alta performance hospedada no GitHub Pages + Cloudflare Workers, consolidando o portfólio e o Technical Journal com contagem de visitas e views em tempo real na edge.",
+                    en: "High-performance static application hosted on GitHub Pages + Cloudflare Workers, consolidating the portfolio and Technical Journal with real-time edge visit and article telemetry."
                 }
             }
         },
@@ -642,7 +640,7 @@ const PORTFOLIO_DATA = {
             tags: ["Game Assets", "Low Poly", "WebGL"],
                         description: {
                 pt: "Coleção completa de modelos e assets 3D autorais e otimizados (Jato, Foguete, Astronauta, Policial GameJam+, Galinha Espacial, Pistola Outcaster, Juggernog, Nuke T6, Pente de RAM, Logo BO3, Selo Guild Seal, Cartas YGO 3D Ryzeal e Tearlaments, Logos 3D SpetDev e Sparky Rush) modelados e convertidos para este portfólio e jogos WebGL. Disponíveis gratuitamente para a comunidade de desenvolvedores independentes.",
-                en: "Comprehensive collection of original and optimized 3D assets (Jet, Rocket, Astronaut, GameJam+ Cop, Space Chicken, Outcaster Pistol, Juggernog, T6 Nuke, RAM Stick, BO3 Logo, Guild Seal, 3D YGO Cards Ryzeal & Tearlaments, 3D Logos) crafted for this portfolio and WebGL games. Free for indie developers."
+                en: "Full collection of original and optimized 3D assets (Jet, Rocket, Astronaut, GameJam+ Cop, Space Chicken, Outcaster Pistol, Juggernog, T6 Nuke, RAM Stick, BO3 Logo, Guild Seal, 3D YGO Cards Ryzeal & Tearlaments, 3D Logos) crafted for this portfolio and WebGL games. Free for indie developers."
             },
             caseStudy: {
                 challenge: {
@@ -656,6 +654,38 @@ const PORTFOLIO_DATA = {
                 impact: {
                     pt: "Os modelos agora fazem parte da simulação principal e estão abertos para a comunidade.",
                     en: "The models are now featured in the main portfolio simulation and open-sourced for the community."
+                }
+            }
+        },
+        {
+            id: "winm",
+            title: "@WinM (Windows 11 Custom Shell: Taskbar, Explorer & Task Manager)",
+            category: "tools",
+            categoryLabel: { pt: "Sistemas & Shell Windows", en: "Systems & Windows Shell" },
+            image: "/assets/winm_explorer.jpg",
+            caseStudyImages: [
+                "/assets/winm_explorer.jpg",
+                "/assets/winm_taskbar_crop.jpg"
+            ],
+            journalId: "Building-Custom-Windows-Shell-WinM-DotNet10",
+            featured: true,
+            tags: ["C# / .NET 10", "WPF", "Win32 / NTDLL", "No Windhawk", "Custom Taskbar", "Multi-Tab Explorer", "Everything IPC", "WIP Task Manager"],
+            description: {
+                pt: "Suíte modular de substituição e customização do shell do Windows 11 escrita em C# / .NET 10 sem Windhawk nem injeção de DLL no explorer.exe (companheira do @Term). Traz barra de tarefas flutuante 100% funcional com suporte a wallpapers estáticos ou animados, Explorador de Arquivos multi-abas com tema pitch-black e integração ao @Term/Everything, além de um Gerenciador de Tarefas nativo via NTDLL (atualmente em WIP; código será publicado no GitHub após concluir o TM).",
+                en: "Modular Windows 11 shell replacement and customization suite built in C# / .NET 10 without Windhawk or DLL injection into explorer.exe (companion to @Term). Features a 100% functional split-island taskbar with static or animated wallpapers, a multi-tab pitch-black File Explorer integrated with @Term and Everything IPC, and a native NTDLL Task Manager (currently WIP; source code will hit GitHub once TM finishes)."
+            },
+            caseStudy: {
+                challenge: {
+                    pt: "Customizar o shell do Windows 11 costuma depender de mods injetados via Windhawk que quebram a cada atualização do sistema, além de conviver com Explorer lento e bloqueios do explorer.exe.",
+                    en: "Customizing the Windows 11 shell usually forces Windhawk DLL injections that break on OS updates, paired with sluggish Explorer dialogs and explorer.exe lockups."
+                },
+                solution: {
+                    pt: "Arquitetura 100% out-of-process em 10 módulos .NET 10 (ReadyToRun + P/Invoke Win32/DWM/NTDLL), supervisor WinM.Watchdog puro em Win32 que restaura Shell_TrayWnd em falhas inesperadas, ilhas flutuantes a 165Hz com Engine Anti-Ghosting OLED, SurfaceMediaBackgroundLayer com crop 1:1 para imagens/GIFs/MP4s, File Explorer multi-abas com VFS portado do @Term e ProcessMonitorEngine (WIP) lendo NtQuerySystemInformation sem WMI.",
+                    en: "Out-of-process 10-module .NET 10 architecture (ReadyToRun + Win32/DWM/NTDLL P/Invoke), pure-Win32 WinM.Watchdog restoring Shell_TrayWnd on unexpected exits, 165Hz floating taskbar islands with OLED Anti-Ghosting, SurfaceMediaBackgroundLayer with 1:1 live crop for image/GIF/MP4 wallpapers, multi-tab Explorer sharing @Term's VFS archive parsers, and a WIP ProcessMonitorEngine calling NtQuerySystemInformation directly without WMI."
+                },
+                impact: {
+                    pt: "Taskbar flutuante e File Explorer já operam diariamente com 0 injeção no sistema e 17 suítes de testes automatizados. O Task Manager segue em desenvolvimento ativo para corrigir os últimos bugs antes da abertura do repositório no GitHub.",
+                    en: "Taskbar islands and File Explorer already run daily with zero OS binary patching and 17 automated test suites. Task Manager is under active work to wrap up remaining bugs before opening the repository on GitHub."
                 }
             }
         },
@@ -679,8 +709,8 @@ const PORTFOLIO_DATA = {
             featured: true,
             tags: ["C++20", "Win32 API", "Direct2D 1.1", "ConPTY", "DirectWrite", "DirectComposition", "Media Foundation", "Low-Level Systems"],
             description: {
-                pt: "Emulador de terminal nativo e micro-IDE para Windows 10/11 desenvolvido em C++20 puro com renderização acelerada por Direct2D/DirectWrite e integração ao subsistema ConPTY. Combina terminal de altíssima performance, explorador de arquivos retrô (Win98), editor de código embutido com syntax highlighting, visualizador de imagens/sprites para gamedev e suporte a wallpapers de vídeo via Media Foundation com DXVA — tudo em um binário standalone de apenas ~1.6 MB e pegada de memória idle de ~3.6 MB.",
-                en: "Native Windows 10/11 terminal emulator and micro-IDE crafted in pure C++20 with Direct2D/DirectWrite hardware-accelerated rendering and ConPTY subsystem integration. Combines a high-velocity terminal, collapsible retro Win98 workspace explorer, inline code editor with syntax highlighting, inline media/sprite viewer for game dev, and DXVA hardware-decoded video wallpapers via Media Foundation — all compiled into a ~1.6 MB standalone binary consuming only ~3.6 MB idle memory."
+                pt: "Emulador de terminal nativo e micro-IDE para Windows 10/11 desenvolvido em C++20 puro com renderização acelerada por Direct2D/DirectWrite e integração ao subsistema ConPTY. Combina terminal de altíssima performance, explorador de arquivos retrô (Win98), editor de código embutido com syntax highlighting, visualizador de imagens/sprites para gamedev e suporte a wallpapers de vídeo via Media Foundation com DXVA, tudo em um binário standalone de apenas ~1.6 MB e pegada de memória idle de ~3.6 MB.",
+                en: "Native Windows 10/11 terminal emulator and micro-IDE crafted in pure C++20 with Direct2D/DirectWrite hardware-accelerated rendering and ConPTY subsystem integration. Combines a high-velocity terminal, collapsible retro Win98 workspace explorer, inline code editor with syntax highlighting, inline media/sprite viewer for game dev, and DXVA hardware-decoded video wallpapers via Media Foundation, all compiled into a ~1.6 MB standalone binary consuming only ~3.6 MB idle memory."
             },
             caseStudy: {
                 challenge: {
@@ -718,7 +748,7 @@ const PORTFOLIO_DATA = {
             tags: ["WebAssembly", "xCloudFX Studio", "Rizin Core", "Ghidra Sleigh", "Game Archives", "PE32 4GB Patch", "Three.js", "ReShade 3D LUT"],
             description: {
                 pt: "Suíte completa de utilitários e analisadores executados no browser: xCloudFX Studio (AI Upscaler, Image Enhancer, 120Hz FPS & Baixa Latência em Extensão Standalone + HOME 2x no YouTube/Anime), Easy Decompiler (Rizin + Ghidra Sleigh WASM), Universal Game File Opener (25+ engines), ReShade Studio (CIE LAB & 3D LUT Compiler), Spet's 4gb Patch e Quick 3D Studio.",
-                en: "Comprehensive reverse engineering and graphics tooling suite running client-side: xCloudFX Studio (AI Upscaler, Image Enhancer, 120Hz FPS & Low-Latency Standalone Extension + HOME 2x on YouTube/Anime), Easy Decompiler (Rizin + Ghidra Sleigh WASM), Universal Game File Opener (25+ engines), ReShade Studio (CIE LAB & 3D LUT Compiler), Spet's 4gb Patch, and Quick 3D Studio."
+                en: "Complete reverse engineering and graphics tooling suite running client-side: xCloudFX Studio (AI Upscaler, Image Enhancer, 120Hz FPS & Low-Latency Standalone Extension + HOME 2x on YouTube/Anime), Easy Decompiler (Rizin + Ghidra Sleigh WASM), Universal Game File Opener (25+ engines), ReShade Studio (CIE LAB & 3D LUT Compiler), Spet's 4gb Patch, and Quick 3D Studio."
             },
             caseStudy: {
                 challenge: {
@@ -818,7 +848,7 @@ const PORTFOLIO_DATA = {
             tags: ["GSC Modding", "Reverse Engineering", "Call of Duty", "Bytecode Dumps", "T5 / BO1", "T6 / BO2", "IW5 / MW3", "GDK / UWP", "Jiggy Menu"],
             description: {
                 pt: "Repositório completo de dumps de scripts GSC para versões GDK/Microsoft Store (T5, IW5 e futuros títulos) aliado a fontes pré-compiladas e descompiladas do msclients: menu base T5 GDK, menu Jiggy v4.3 pré-compilado para T6, fonte de menu base T6 GDK e um compilador GSC simplificado para T6.",
-                en: "Comprehensive repository of GSC bytecode dumps for GDK/Microsoft Store releases (T5, IW5, and future games) paired with pre-compiled and uncompiled sources from msclients: T5 GDK base menu source, pre-compiled T6 Jiggy Menu v4.3, T6 GDK base menu source, and a simple T6 GSC compiler."
+                en: "Full repository of GSC bytecode dumps for GDK/Microsoft Store releases (T5, IW5, and future games) paired with pre-compiled and uncompiled sources from msclients: T5 GDK base menu source, pre-compiled T6 Jiggy Menu v4.3, T6 GDK base menu source, and a simple T6 GSC compiler."
             },
             caseStudy: {
                 challenge: {
@@ -1006,8 +1036,8 @@ const PORTFOLIO_DATA = {
             featured: true,
             tags: ["Python", "C++", "Npcap", "Packet Sniffing", "Networking"],
             description: {
-                pt: "🔒 Este projeto é confidencial/privado! Desbloqueie o Estudo de Caso completo e a entrada técnica do Journal assinando o Patreon!",
-                en: "🔒 This project is in preview/private! Unlock the full Case Study and technical Journal entry by subscribing to Patreon!"
+                pt: "Este projeto é confidencial/privado! Desbloqueie o Estudo de Caso completo e a entrada técnica do Journal assinando o Patreon!",
+                en: "This project is in preview/private! Unlock the full Case Study and technical Journal entry by subscribing to Patreon!"
             },
             journalId: "Document-Explaining-Leaks",
             caseStudy: {
@@ -1047,8 +1077,8 @@ const PORTFOLIO_DATA = {
                 en: "Browser-based 3D Yu-Gi-Oh! duel simulator inspired by Master Duel / MDPro3, built with Three.js and TypeScript. Runs the genuine C++/Lua libocgcore duel processor compiled to WebAssembly (full Master Rule 5 support), SQLite WASM card database (cards.cdb), heuristic AI opponent, 3-column deck editor (.ydk), and interactive 3D field."
             },
             lockedDescription: {
-                pt: "🔒 Este projeto fica oculto até que você faça login com o Patreon (somente login gratuito, não precisa de assinatura)! Clique no botão de Login no modal do Patreon para liberar o card completo e o repositório!",
-                en: "🔒 This project is hidden until you log in with Patreon (free login only, no paid subscription required)! Click the Log In button in the Patreon modal to unlock the full card and repository!"
+                pt: "Este projeto fica oculto até que você faça login com o Patreon (somente login gratuito, não precisa de assinatura)! Clique no botão de Login no modal do Patreon para liberar o card completo e o repositório!",
+                en: "This project is hidden until you log in with Patreon (free login only, no paid subscription required)! Click the Log In button in the Patreon modal to unlock the full card and repository!"
             },
             caseStudy: {
                 challenge: {
@@ -1099,7 +1129,7 @@ const PORTFOLIO_DATA = {
                 },
                 solution: {
                     pt: "Desenvolvimento de um instalador desktop moderno em Electron com UI amigável e instalação em 1 clique. Integra DXVK para traduzir chamadas DirectX 9 em instruções Vulkan modernas, preset afinado de ReShade que aprimora texturas e iluminação sem quebrar a direção de arte original, patch 4GB (LAA) para estabilidade e integração nativa com o GFWL sem necessidade de bypass externo.",
-                    en: "Engineered a modern Electron desktop installer featuring a streamlined 1-click UI. Integrates DXVK translating DirectX 9 calls into modern Vulkan instructions, a tuned ReShade preset improving textures and lighting without disrupting original art direction, a 4GB LAA memory patch, and seamless GFWL integration without external bypass mods."
+                    en: "Engineered a modern Electron desktop installer featuring a streamlined 1-click UI. Integrates DXVK translating DirectX 9 calls into modern Vulkan instructions, a tuned ReShade preset improving textures and lighting without disrupting original art direction, a 4GB LAA memory patch, and direct GFWL integration without external bypass mods."
                 },
                 impact: {
                     pt: "Mais de 5.200 downloads totais (4.600+ downloads únicos) e 23.400+ visualizações no NexusMods com 54 Endorsements, proporcionando até 2x mais FPS, eliminando pop-in e stuttering, e revitalizando o jogo para a comunidade em PCs modernos.",
@@ -1109,7 +1139,7 @@ const PORTFOLIO_DATA = {
         },
         {
             id: "delicia_mod_doom",
-            title: { pt: "Delícia Mod — DOOM (1993) Total Conversion", en: "Delícia Mod — DOOM (1993) Total Conversion" },
+            title: { pt: "Delícia Mod: DOOM (1993) Total Conversion", en: "Delícia Mod: DOOM (1993) Total Conversion" },
             category: "gamedev",
             categoryLabel: { pt: "Modding & Game Design", en: "Modding & Game Design" },
             image: "/assets/delicia thumb.jpg",
@@ -1128,16 +1158,16 @@ const PORTFOLIO_DATA = {
             },
             caseStudy: {
                 challenge: {
-                    pt: "Adaptar assets visuais, sprites rotacionais e amostras de áudio para a paleta indexada e arquitetura de lumps da engine clássica sem descaracterizar o combate frenético — mantendo a verdadeira essência de um clássico 'DELICIA DOOM' mesmo sob restrições de 35 tics por segundo.",
-                    en: "Adapt custom rotational sprites, textures, and audio samples to the indexed palette and lump architecture of the classic id Tech 1 engine without breaking fast-paced combat — preserving the true 'DELICIA DOOM' experience under strict 35-tic frame timing."
+                    pt: "Adaptar assets visuais, sprites rotacionais e amostras de áudio para a paleta indexada e arquitetura de lumps da engine clássica sem descaracterizar o combate frenético, mantendo a verdadeira essência de um clássico 'DELICIA DOOM' mesmo sob restrições de 35 tics por segundo.",
+                    en: "Adapt custom rotational sprites, textures, and audio samples to the indexed palette and lump architecture of the classic id Tech 1 engine without breaking fast-paced combat, preserving the true 'DELICIA DOOM' experience under strict 35-tic frame timing."
                 },
                 solution: {
                     pt: "Engenharia de um pacote WAD/PK3 modularizado com substituição de estados de atores, mapeamento de canais de áudio customizados e integração com portabilidades modernas (incluindo WebAssembly). Reza a lenda que apenas digitar o protocolo 'DELICIA' (ou a senha completa 'DELICIA DOOM') em um terminal de linha de comando é capaz de invocar essa anomalia diretamente no espaço...",
                     en: "Engineered a modular WAD/PK3 archive with custom actor state overrides, sound channel remapping, and modern source-port compatibility (including WebAssembly). Rumor has it that typing the 'DELICIA' protocol (or the full passphrase 'DELICIA DOOM') into a command-line terminal can invoke this anomaly directly in deep space..."
                 },
                 impact: {
-                    pt: "Disponibilizado gratuitamente no NexusMods para entusiastas de modding retrô — e escondido nas profundezas deste próprio sistema para quem tiver coragem de responder à pergunta do terminal.",
-                    en: "Released on NexusMods for the retro modding community — and secretly embedded deep within this very system for anyone bold enough to answer the terminal's password prompt."
+                    pt: "Disponibilizado gratuitamente no NexusMods para entusiastas de modding retrô, e escondido nas profundezas deste próprio sistema para quem tiver coragem de responder à pergunta do terminal.",
+                    en: "Released on NexusMods for the retro modding community, and secretly embedded deep within this very system for anyone bold enough to answer the terminal's password prompt."
                 }
             }
         }
@@ -1226,6 +1256,14 @@ const PORTFOLIO_DATA = {
     // JOURNAL ARTICLES
     journalEntries: [
         {
+            id: "Building-Custom-Windows-Shell-WinM-DotNet10",
+            title: "Building @WinM: Custom Windows 11 Taskbar, Explorer & Task Manager Without Windhawk or DLL Injection",
+            date: "Dec 16, 2026",
+            file: "Building-Custom-Windows-Shell-WinM-DotNet10.md",
+            category: "Systems Programming & Windows Internals",
+            excerpt: "Architectural breakdown of @WinM, companion to @Term built in C# / .NET 10 without Windhawk or DLL injection: split floating taskbar islands with static/animated wallpapers, OLED anti-ghosting, WinM.Watchdog safety, multi-tab pitch-black Explorer with Everything IPC, and a WIP native NTDLL Task Manager ahead of its GitHub release."
+        },
+        {
             id: "Xbox-Backcompat-PC-Fusion-AOT",
             title: "Microsoft's New OG Xbox PC Backcompat Is Actually an Xbox 360 AOT Recomp (And Why Pre-Haswell CPUs Crash)",
             date: "Nov 12, 2026",
@@ -1275,7 +1313,7 @@ const PORTFOLIO_DATA = {
         },
         {
             id: "DEVLOG-Outcaster-Unity-6",
-            title: "DEVLOG: Rebuilding Outcaster from Scratch in Unity 6 — Live 3D HUD Tooling & Zombies Survival",
+            title: "DEVLOG: Rebuilding Outcaster from Scratch in Unity 6: Live 3D HUD Tooling & Zombies Survival",
             date: "Oct 16, 2026",
             file: "DEVLOG-Outcaster-Unity-6.md",
             category: "Game Dev & Engine Tooling",
@@ -1327,7 +1365,7 @@ const PORTFOLIO_DATA = {
             date: "Sep 30, 2026",
             file: "What-Is-GSC.md",
             category: "GSC Engine Internals",
-            excerpt: "Comprehensive architectural guide to Game Scripting C (GSC), the bytecode VM engine behind Call of Duty titles."
+            excerpt: "Architectural guide to Game Scripting C (GSC), the bytecode VM engine behind Call of Duty titles."
         },
         {
             id: "Cloudflare-Workers-Backend",
@@ -1517,7 +1555,7 @@ const Starfield = () => {
                     const astro = astroRef.current;
                     const mouse = mouseRef.current;
                     
-                    // --- PHYSICS ---
+                    // PHYSICS
                     const friction = 0.92;
                     const astroThrust = 0.8;
 
@@ -1596,7 +1634,7 @@ const Starfield = () => {
                     astro.x = clamp(astro.x, 0, canvas.width);
                     astro.y = clamp(astro.y, 0, canvas.height);
 
-                    // --- DRAWING ---
+                    // DRAWING
                     if (distance < canvas.width / 2) {
                         ctx.strokeStyle = 'rgba(255, 255, 255, 0.3)';
                         ctx.lineWidth = 1.5;
@@ -1706,7 +1744,7 @@ const playSoftClick = () => {
 
 
 
-// --- SKY 2.0 CANVAS (THREE.JS GLB MODELS) ---
+// SKY 2.0 CANVAS (THREE.JS GLB MODELS)
 const SkyCanvasV2 = () => {
     const containerRef = useRef(null);
     const keysRef = useRef({});
@@ -1857,7 +1895,7 @@ const SkyCanvasV2 = () => {
         const _instQuat = new THREE.Quaternion();
         const _instScale = new THREE.Vector3();
 
-        // Jet Contrail (Smoke) — GPU Hardware InstancedMesh (1 draw call for all 80 particles)
+        // Jet Contrail (Smoke) - GPU Hardware InstancedMesh (1 draw call for all 80 particles)
         const particleCount = 80;
         const particles = [];
         const partGeo = new THREE.BoxGeometry(0.3, 0.3, 0.3);
@@ -2063,7 +2101,7 @@ const SkyCanvasV2 = () => {
     return <div ref={containerRef} className="fixed inset-0 z-0 bg-black pointer-events-none" />;
 };
 
-// --- SPACE 2.0 CANVAS (THREE.JS GLB MODELS) ---
+// SPACE 2.0 CANVAS (THREE.JS GLB MODELS)
 const SpaceCanvasV2 = ({ skyboxIndex = 0, onLoadingProgress, onLoaded }) => {
     const containerRef = useRef(null);
     const keysRef = useRef({});
@@ -2190,7 +2228,7 @@ const SpaceCanvasV2 = ({ skyboxIndex = 0, onLoadingProgress, onLoaded }) => {
         const loader = new THREE.GLTFLoader();
         loaderRef.current = loader;
 
-        // Robust Asset Loader
+        // Asset loader
         const loadAsset = (localPath, key, label) => {
             return new Promise((resolve) => {
                 loader.load(
@@ -2262,7 +2300,7 @@ const SpaceCanvasV2 = ({ skyboxIndex = 0, onLoadingProgress, onLoaded }) => {
         const _colorFire1 = new THREE.Color(0xff4400);
         const _colorFire2 = new THREE.Color(0xffaa00);
 
-        // Fire Particles — Hardware GPU InstancedMesh (1 draw call for all 60 particles)
+        // Fire Particles - Hardware GPU InstancedMesh (1 draw call for all 60 particles)
         const particleCount = 60;
         const particles = [];
         const partGeo = new THREE.BoxGeometry(0.15, 0.15, 0.15);
@@ -2280,7 +2318,7 @@ const SpaceCanvasV2 = ({ skyboxIndex = 0, onLoadingProgress, onLoaded }) => {
         scene.add(fireInstMesh);
         let pIndex = 0;
 
-        // Oxygen Particles (Thruster) — Hardware GPU InstancedMesh (1 draw call for all 50 particles)
+        // Oxygen Particles (Thruster) - Hardware GPU InstancedMesh (1 draw call for all 50 particles)
         const oxCount = 50;
         const oxParticles = [];
         const oxGeo = new THREE.BoxGeometry(0.12, 0.12, 0.12);
@@ -3375,8 +3413,8 @@ const SpaceCanvasV2 = ({ skyboxIndex = 0, onLoadingProgress, onLoaded }) => {
     }, [skyboxIndex]);
 
     const hoverLabels = {
-        phobos: { title: 'UAC TELEMETRY // PHOBOS', sub: 'CLICK TO LAUNCH DOOM — E1M1: HANGAR' },
-        deimos: { title: 'UAC TELEMETRY // DEIMOS', sub: 'CLICK TO LAUNCH DOOM — E2M1: DEIMOS ANOMALY' },
+        phobos: { title: 'UAC TELEMETRY // PHOBOS', sub: 'CLICK TO LAUNCH DOOM - E1M1: HANGAR' },
+        deimos: { title: 'UAC TELEMETRY // DEIMOS', sub: 'CLICK TO LAUNCH DOOM - E2M1: DEIMOS ANOMALY' },
         earth: { title: 'UAC TELEMETRY // EARTH', sub: 'CLICK TO LAUNCH DOOM II: HELL ON EARTH' }
     };
 
@@ -3408,7 +3446,7 @@ const SpaceCanvasV2 = ({ skyboxIndex = 0, onLoadingProgress, onLoaded }) => {
 
 
 
-// --- MASS EFFECT SOUND SYSTEM ---
+// MASS EFFECT SOUND SYSTEM
 const playCosmicSfx = (sfxKey, settings = {}) => {
     try {
         const master = (settings?.masterVolume ?? 40) / 100;
@@ -3433,7 +3471,7 @@ const playCosmicSfx = (sfxKey, settings = {}) => {
     } catch (e) {}
 };
 
-// --- DYNAMIC SECTOR BACKGROUND MUSIC MANAGER ---
+// DYNAMIC SECTOR BACKGROUND MUSIC MANAGER
 const CosmicTrackPlayer = ({
     activeSectorTrack,
     settings,
@@ -3445,14 +3483,14 @@ const CosmicTrackPlayer = ({
     const [isMuted, setIsMuted] = useState(false);
 
     const trackMap = {
-        galaxy: { id: '0Wqo4RrT7F0', title: 'Mass Effect — Galaxy Map Theme (Uncharted Worlds)' },
-        core: { id: '0Wqo4RrT7F0', title: 'Mass Effect — Galaxy Map Theme' },
-        gamedev: { id: 'KI58_0T07Vs', title: 'Starfield OST — Into the Starfield' },
-        lowlevel: { id: 'UBLOvSb56Vc', title: 'Mass Effect 2 OST — The Illusive Man' },
-        tools: { id: 'aWIG30thM_U', title: 'Mass Effect — The Normandy Theme' },
-        solar: { id: 'BSsfjHCFosw', title: 'DOOM OST — At Doom\'s Gate (E1M1)' },
-        delicia: { id: '9wVmCLtuUx0', title: 'Jailson Mendes — Música para Relaxar (Delícia Theme)' },
-        chicken: { id: '0Wqo4RrT7F0', title: 'Mass Effect — Galaxy Map Theme' }
+        galaxy: { id: '0Wqo4RrT7F0', title: 'Mass Effect - Galaxy Map Theme (Uncharted Worlds)' },
+        core: { id: '0Wqo4RrT7F0', title: 'Mass Effect - Galaxy Map Theme' },
+        gamedev: { id: 'KI58_0T07Vs', title: 'Starfield OST - Into the Starfield' },
+        lowlevel: { id: 'UBLOvSb56Vc', title: 'Mass Effect 2 OST - The Illusive Man' },
+        tools: { id: 'aWIG30thM_U', title: 'Mass Effect - The Normandy Theme' },
+        solar: { id: 'BSsfjHCFosw', title: 'DOOM OST - At Doom\'s Gate (E1M1)' },
+        delicia: { id: '9wVmCLtuUx0', title: 'Jailson Mendes - Música para Relaxar (Delícia Theme)' },
+        chicken: { id: '0Wqo4RrT7F0', title: 'Mass Effect - Galaxy Map Theme' }
     };
 
     const trackInfo = trackMap[activeSectorTrack] || trackMap.galaxy;
@@ -3562,6 +3600,12 @@ const SpaceCanvasV3 = ({
         }
     });
     const [showAttributions, setShowAttributions] = useState(false);
+    useEffect(() => {
+        if (!showAttributions) return;
+        const onKey = (e) => { if (e.key === 'Escape') { e.preventDefault(); setShowAttributions(false); } };
+        window.addEventListener('keydown', onKey);
+        return () => window.removeEventListener('keydown', onKey);
+    }, [showAttributions]);
     const [selectedProjectCard, setSelectedProjectCard] = useState(null);
     const [warpCinematic, setWarpCinematic] = useState({ active: false, targetName: '', progress: 0 });
     const [isEasterGameOpen, setIsEasterGameOpen] = useState(false);
@@ -3998,7 +4042,7 @@ const SpaceCanvasV3 = ({
                 }
             });
 
-            // Robust bounding box computation for SkinnedMesh and hierarchical models
+            // Bounding box computation for SkinnedMesh and hierarchical models
             let box = new THREE.Box3();
             model.updateMatrixWorld(true);
             model.traverse((child) => {
@@ -4065,7 +4109,7 @@ const SpaceCanvasV3 = ({
         fillLight.position.set(70, -40, -120);
         scene.add(fillLight);
 
-        // --- 1. NEBULA CELESTIAL DOME (ORIGINAL RESTORED 360° ACES SHADER FROM e622790) ---
+        // 1. NEBULA CELESTIAL DOME (ORIGINAL RESTORED 360° ACES SHADER FROM e622790)
         const skyGeo = new THREE.SphereGeometry(1200, 48, 48);
         const skyMat = new THREE.ShaderMaterial({
             side: THREE.BackSide,
@@ -4149,7 +4193,7 @@ const SpaceCanvasV3 = ({
         const skyMesh = new THREE.Mesh(skyGeo, skyMat);
         scene.add(skyMesh);
 
-        // --- 2. 9,000 WARP STARS WITH RELAY STREAK SHADER ---
+        // 2. 9,000 WARP STARS WITH RELAY STREAK SHADER
         const starCount = 9000;
         const starGeo = new THREE.BufferGeometry();
         const starPos = new Float32Array(starCount * 3);
@@ -4215,7 +4259,7 @@ const SpaceCanvasV3 = ({
         const starPoints = new THREE.Points(starGeo, starMat);
         scene.add(starPoints);
 
-        // --- 3. 75,000 STAR SPIRAL GALAXY WITH MASS EFFECT TACTICAL GRID ---
+        // 3. 75,000 STAR SPIRAL GALAXY WITH MASS EFFECT TACTICAL GRID
         // Centered & stationary root so clicking cluster nodes is easy and stable!
         const galaxyRoot = new THREE.Group();
         galaxyRoot.position.set(0, 0, -8.0);
@@ -4351,7 +4395,7 @@ const SpaceCanvasV3 = ({
         });
         galaxyRoot.add(new THREE.Mesh(gridPlaneGeo, gridPlaneMat));
 
-        // --- 4. INTERACTIVE 3D CLUSTER RINGS & DOM CALLOUTS ---
+        // 4. INTERACTIVE 3D CLUSTER RINGS & DOM CALLOUTS
         const clusterMeshes = [];
         const clusterCalloutsList = [];
 
@@ -4400,7 +4444,7 @@ const SpaceCanvasV3 = ({
             }
         });
 
-        // --- 5. SEAMLESS PLANET CANVAS TEXTURE GENERATOR (1024x512) ---
+        // 5. Planet canvas texture generator (1024x512)
         const TEXTURE_CACHE = {};
         const getPlanetTexture = (paletteName) => {
             if (TEXTURE_CACHE[paletteName]) return TEXTURE_CACHE[paletteName];
@@ -4454,7 +4498,7 @@ const SpaceCanvasV3 = ({
             desert:   new THREE.Vector3(0.95, 0.65, 0.25)
         };
 
-        // --- 6. SECTOR PLANETS ROOT & PROCEDURAL SHADERS ---
+        // 6. SECTOR PLANETS ROOT & PROCEDURAL SHADERS
         const sectorRoot = new THREE.Group();
         sectorRoot.visible = false;
         scene.add(sectorRoot);
@@ -4942,7 +4986,7 @@ const SpaceCanvasV3 = ({
             });
         };
 
-        // --- 7. PLAYER CURSOR RIG & PHYSICS (ROCKET, ASTRONAUT, OXYGEN & THRUSTER PARTICLES) ---
+        // 7. PLAYER CURSOR RIG & PHYSICS (ROCKET, ASTRONAUT, OXYGEN & THRUSTER PARTICLES)
         const _finalTarget = new THREE.Vector3();
         const _targetDir = new THREE.Vector3();
         const _targetQuat = new THREE.Quaternion();
@@ -5049,7 +5093,7 @@ const SpaceCanvasV3 = ({
         let oxIndex = 0;
         let oxSpawnAccum = 0;
 
-        // --- 8. STATE & VIEW TRANSITIONS ---
+        // 8. STATE & VIEW TRANSITIONS
         let viewModeLocal = 'GALAXY_MAP';
         let targetCamZ = 50.0;
         let smoothCamZ = 50.0;
@@ -5244,6 +5288,9 @@ const SpaceCanvasV3 = ({
         };
 
         const handleKeyDown = (e) => {
+            const tag = e.target?.tagName?.toLowerCase();
+            if (tag === 'input' || tag === 'textarea' || e.target?.isContentEditable) return;
+            if (document.querySelector('[role="dialog"][aria-modal="true"]')) return;
             keys[e.key] = true;
             if (e.key === 'Escape') {
                 if (selectedProjectCard) {
@@ -5296,7 +5343,7 @@ const SpaceCanvasV3 = ({
         window.addEventListener('keydown', handleKeyDown);
         window.addEventListener('keyup', handleKeyUp);
 
-        // --- 9. ANIMATION LOOP ---
+        // 9. ANIMATION LOOP
         let clock = new THREE.Clock();
         let animId;
 
@@ -5342,7 +5389,7 @@ const SpaceCanvasV3 = ({
             smoothCamPitch += (camPitch - smoothCamPitch) * 0.08;
             camera.rotation.set(smoothCamPitch, smoothCamYaw, 0, 'YXZ');
 
-            // --- FULL 360° ROCKET & ASTRONAUT TRACKING PLANE ---
+            // FULL 360° ROCKET & ASTRONAUT TRACKING PLANE
             const camDir = camera.getWorldDirection(new THREE.Vector3());
             const planePoint = camera.position.clone().addScaledVector(camDir, 32.0);
             const viewPlane = new THREE.Plane().setFromNormalAndCoplanarPoint(camDir.clone().negate(), planePoint);
@@ -5486,7 +5533,7 @@ const SpaceCanvasV3 = ({
             rPositions[3] = astronautGroup.position.x; rPositions[4] = astronautGroup.position.y + 0.5; rPositions[5] = astronautGroup.position.z;
             rope.geometry.attributes.position.needsUpdate = true;
 
-            // --- SECTOR OBJECTS ANIMATION ---
+            // SECTOR OBJECTS ANIMATION
             if (viewModeLocal === 'GALAXY_MAP') {
                 clusterCalloutsList.forEach(c => {
                     const wp = new THREE.Vector3();
@@ -5793,7 +5840,7 @@ const SpaceCanvasV3 = ({
                                         href={selectedProjectCard.live}
                                         target="_blank"
                                         rel="noreferrer"
-                                        className="w-7 h-7 rounded-md bg-primary/20 hover:bg-primary text-primary hover:text-white flex items-center justify-center transition-colors text-xs"
+                                        className="w-11 h-11 sm:w-7 sm:h-7 rounded-md bg-primary/20 hover:bg-primary text-primary hover:text-slate-950 flex items-center justify-center transition-colors text-xs"
                                         title="Live Link"
                                     >
                                         <i className="fas fa-external-link-alt"></i>
@@ -5808,7 +5855,7 @@ const SpaceCanvasV3 = ({
                                             if (typeof onExitFullscreenGalaxy === 'function') onExitFullscreenGalaxy();
                                             window.location.href = `/journal/${jId}/`;
                                         }}
-                                        className="w-7 h-7 rounded-md bg-cyan-500/20 hover:bg-cyan-500 text-cyan-300 hover:text-white flex items-center justify-center transition-colors text-xs cursor-pointer"
+                                        className="w-7 h-7 rounded-md bg-cyan-500/20 hover:bg-cyan-500 text-cyan-300 hover:text-slate-950 flex items-center justify-center transition-colors text-xs cursor-pointer"
                                         title="Technical Journal Article"
                                     >
                                         <img src="/assets/icons/notepad_file-0.png" alt="" className="w-3.5 h-3.5 pixelated" />
@@ -5906,6 +5953,9 @@ const SpaceCanvasV3 = ({
                     className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-md select-none"
                 >
                     <div 
+                        role="dialog"
+                        aria-modal="true"
+                        aria-label="3D Model Credits"
                         onClick={(e) => e.stopPropagation()}
                         className="max-w-md w-full bg-[#0a0f1d] border border-cyan-500/40 rounded-2xl p-6 text-xs text-slate-300 space-y-3 font-mono shadow-[0_0_30px_rgba(56,189,248,0.3)] max-h-[80vh] overflow-y-auto"
                     >
@@ -5920,11 +5970,11 @@ const SpaceCanvasV3 = ({
                             </button>
                         </div>
                         <div className="space-y-2 text-[11px] leading-relaxed text-slate-300">
-                            <p>• "Journal" by FlukierJupiter (https://skfb.ly/66z8C) — Licensed under CC-BY 4.0</p>
-                            <p>• "RaY Gun" by SovietCream (https://skfb.ly/oHYqX) — Licensed under CC-BY 4.0</p>
-                            <p>• "Mystery Box" by MDTOWERZ (https://skfb.ly/oQNrK) — Licensed under CC-BY 4.0</p>
-                            <p>• "Lock And Key" by Mehdi Shahsavan (https://skfb.ly/oTpNS) — Licensed under CC-BY 4.0</p>
-                            <p>• "Cactuar (Final Fantasy)" by mescri (https://skfb.ly/oFy9t) — Licensed under CC-BY 4.0</p>
+                            <p>• "Journal" by FlukierJupiter (https://skfb.ly/66z8C) - Licensed under CC-BY 4.0</p>
+                            <p>• "RaY Gun" by SovietCream (https://skfb.ly/oHYqX) - Licensed under CC-BY 4.0</p>
+                            <p>• "Mystery Box" by MDTOWERZ (https://skfb.ly/oQNrK) - Licensed under CC-BY 4.0</p>
+                            <p>• "Lock And Key" by Mehdi Shahsavan (https://skfb.ly/oTpNS) - Licensed under CC-BY 4.0</p>
+                            <p>• "Cactuar (Final Fantasy)" by mescri (https://skfb.ly/oFy9t) - Licensed under CC-BY 4.0</p>
                             <p className="text-cyan-400 pt-2 font-semibold">
                                 {lang === 'pt' 
                                     ? '* Modelos não listados acima (Outcaster Pistol, SpetDev 3D Logo, Juggernog, Satélite, Nuke T6, RAM Stick, BO3 Logo, Cards YGO, etc.) foram modelados ou convertidos por Eduardo Gelain (SpetDev).' 
@@ -6250,7 +6300,7 @@ const SpaceCanvas = ({ theme = 'space' }) => {
             const isSky = themeRef.current === 'sky';
 
             if (isSky) {
-                // --- EARTH SKY THEME ---
+                // EARTH SKY THEME
                 // Atmospheric Blue Sky Gradient
                 const skyGrad = ctx.createLinearGradient(0, 0, 0, canvas.height);
                 skyGrad.addColorStop(0, '#091c36');
@@ -6324,7 +6374,7 @@ const SpaceCanvas = ({ theme = 'space' }) => {
                 });
 
             } else {
-                // --- COSMIC SPACE THEME ---
+                // COSMIC SPACE THEME
                 ctx.fillStyle = '#050505';
                 ctx.fillRect(0, 0, canvas.width, canvas.height);
 
@@ -6530,7 +6580,7 @@ const SpaceCanvas = ({ theme = 'space' }) => {
             }
 
             if (isSky) {
-                // --- SKY THEME ACTORS ---
+                // SKY THEME ACTORS
                 // Parachuter (Astro as Para)
                 drawParachuter(ctx, astro.x, astro.y, astro.angle, astro.vx, astro.vy);
 
@@ -6540,7 +6590,7 @@ const SpaceCanvas = ({ theme = 'space' }) => {
                 // Lead Fighter Jet (Following Mouse)
                 drawFighterJet(ctx, rocket.x, rocket.y, rocket.angle, true);
             } else {
-                // --- SPACE THEME ACTORS ---
+                // SPACE THEME ACTORS
                 // Astronaut
                 ctx.save();
                 ctx.translate(astro.x, astro.y);
@@ -6594,7 +6644,7 @@ const SpaceCanvas = ({ theme = 'space' }) => {
     return <canvas ref={canvasRef} className={`fixed inset-0 -z-10 pointer-events-none transition-opacity duration-700 ${theme === 'sky' ? 'opacity-95' : 'opacity-85'}`} />;
 };
 
-// --- TOPBAR: SpetDev Brand + Easter Egg Image Button + Navigation ---
+// TOPBAR: SpetDev Brand + Easter Egg Image Button + Navigation
 const TopBar = ({ onOpenCV, onToggleTerminal, onOpenEasterMenu, onOpenPatreon, onOpenSettings, settings, currentView, onNavigateHome, onNavigateJournal }) => {
     const { lang, setLang, t } = useContext(LanguageContext);
 
@@ -6614,17 +6664,66 @@ const TopBar = ({ onOpenCV, onToggleTerminal, onOpenEasterMenu, onOpenPatreon, o
     };
 
     useEffect(() => {
-        const threshold = 160;
-        const checkDevTools = () => {
-            const widthDiff = window.outerWidth - window.innerWidth > threshold;
-            const heightDiff = window.outerHeight - window.innerHeight > threshold;
-            setIsDevToolsOpen(widthDiff || heightDiff);
+        if (window.innerWidth < 640) return;
+
+        let prevOuterW = window.outerWidth;
+        let prevOuterH = window.outerHeight;
+        let prevDpr = window.devicePixelRatio || 1;
+        let baseW = Math.max(0, window.outerWidth - window.innerWidth);
+        let baseH = Math.max(0, window.outerHeight - window.innerHeight);
+        let dockedDetected = false;
+        let shortcutTriggered = false;
+
+        const handleResize = () => {
+            if (window.innerWidth < 640) {
+                setIsDevToolsOpen(false);
+                return;
+            }
+            const outerW = window.outerWidth;
+            const outerH = window.outerHeight;
+            const dpr = window.devicePixelRatio || 1;
+            const diffW = Math.max(0, outerW - window.innerWidth);
+            const diffH = Math.max(0, outerH - window.innerHeight);
+
+            const sameOuter = Math.abs(outerW - prevOuterW) < 25 && Math.abs(outerH - prevOuterH) < 25;
+            const sameZoom = Math.abs(dpr - prevDpr) < 0.01;
+
+            if (sameOuter && sameZoom) {
+                if ((diffW - baseW) > 160 || (diffH - baseH) > 160) {
+                    dockedDetected = true;
+                } else if (dockedDetected && (diffW - baseW) < 80 && (diffH - baseH) < 80) {
+                    dockedDetected = false;
+                }
+            } else {
+                prevOuterW = outerW;
+                prevOuterH = outerH;
+                prevDpr = dpr;
+                if (!dockedDetected) {
+                    baseW = diffW;
+                    baseH = diffH;
+                }
+            }
+
+            setIsDevToolsOpen(shortcutTriggered || dockedDetected);
         };
-        window.addEventListener('resize', checkDevTools);
-        const interval = setInterval(checkDevTools, 1000);
+
+        const handleShortcut = (e) => {
+            if (window.innerWidth < 640) return;
+            const k = (e.key || '').toLowerCase();
+            const isF12 = e.key === 'F12';
+            const isInspector = (e.ctrlKey || e.metaKey) && e.shiftKey && ['i', 'j', 'c'].includes(k);
+            const isMacInspector = e.metaKey && e.altKey && ['i', 'j', 'c'].includes(k);
+            if (isF12 || isInspector || isMacInspector) {
+                shortcutTriggered = true;
+                setIsDevToolsOpen(true);
+            }
+        };
+
+        window.addEventListener('resize', handleResize);
+        window.addEventListener('keydown', handleShortcut);
         return () => {
-            window.removeEventListener('resize', checkDevTools);
-            clearInterval(interval);
+            window.removeEventListener('resize', handleResize);
+            window.removeEventListener('keydown', handleShortcut);
         };
     }, []);
 
@@ -6640,10 +6739,10 @@ const TopBar = ({ onOpenCV, onToggleTerminal, onOpenEasterMenu, onOpenPatreon, o
 
     return (
         <header className={`fixed top-0 left-0 right-0 z-50 transition-colors duration-200 ${scrolled ? 'bg-[#05070c]/95 border-b border-white/[0.08] py-3' : 'bg-transparent py-5'}`}>
-            <div className="max-w-6xl mx-auto px-6 flex items-center justify-between gap-4 lg:gap-8">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 flex items-center justify-between gap-2 sm:gap-4 lg:gap-6">
                 
                 {/* Brand: SpetDev with Terminal Icon */}
-                <div className="flex items-center gap-3">
+                <div className="flex items-center gap-2 sm:gap-3 shrink-0">
                     <a
                         href="/"
                         onClick={(e) => {
@@ -6652,7 +6751,7 @@ const TopBar = ({ onOpenCV, onToggleTerminal, onOpenEasterMenu, onOpenPatreon, o
                                 if (onNavigateHome) onNavigateHome();
                             }
                         }}
-                        className="flex items-center gap-2 group focus:outline-none cursor-pointer"
+                        className="flex items-center gap-2 group focus:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded px-1 cursor-pointer"
                     >
                         <i className="fas fa-terminal text-primary text-base"></i>
                         
@@ -6661,13 +6760,15 @@ const TopBar = ({ onOpenCV, onToggleTerminal, onOpenEasterMenu, onOpenPatreon, o
                         </span>
                     </a>
                     {isDevToolsOpen && (
-                        <div 
-                            className="galo-astronauta"
+                        <button
+                            type="button"
+                            aria-label="Space chicken easter egg"
+                            className="hidden sm:inline-block galo-astronauta font-mono text-cyan-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded px-1"
                             onClick={() => alert("Found anything interesting in the code?")}
                             title="Bock bock! Houston, we have a chicken."
                         >
-                            🐓🧑‍🚀
-                        </div>
+                            ~(o&gt;
+                        </button>
                     )}
 
 
@@ -6675,7 +6776,7 @@ const TopBar = ({ onOpenCV, onToggleTerminal, onOpenEasterMenu, onOpenPatreon, o
                     {settings?.easterEggSign && (
                         <button
                             onClick={onOpenEasterMenu}
-                            className="hover:scale-110 transition-transform p-0.5 ml-2 focus:outline-none shrink-0"
+                            className="hover:scale-110 transition-transform min-w-[44px] min-h-[44px] sm:min-w-0 sm:min-h-0 p-1.5 sm:p-0.5 ml-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded shrink-0 flex items-center justify-center"
                             title="There are no easter eggs up here. Go away."
                         >
                             <img
@@ -6689,7 +6790,7 @@ const TopBar = ({ onOpenCV, onToggleTerminal, onOpenEasterMenu, onOpenPatreon, o
                 </div>
 
                 {/* Nav Links */}
-                <nav className="hidden lg:flex items-center gap-4 xl:gap-6 text-sm font-medium text-slate-300">
+                <nav className="hidden lg:flex items-center gap-3.5 xl:gap-5 text-xs xl:text-sm font-medium text-slate-300 whitespace-nowrap shrink-0">
                     <a href="#about" onClick={(e) => handleSectionClick(e, 'about')} className="hover:text-white transition-colors">{t('nav.about')}</a>
                     <a href="#experience" onClick={(e) => handleSectionClick(e, 'experience')} className="hover:text-white transition-colors">{t('nav.experience')}</a>
                     <a href="#projects" onClick={(e) => handleSectionClick(e, 'projects')} className="hover:text-white transition-colors">{t('nav.projects')}</a>
@@ -6711,7 +6812,7 @@ const TopBar = ({ onOpenCV, onToggleTerminal, onOpenEasterMenu, onOpenPatreon, o
                 </nav>
 
                 {/* Actions: CLI, Settings, CV, Lang, Mobile Toggle */}
-                <div className="flex items-center gap-2 sm:gap-2.5">
+                <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
                     <button onClick={onOpenPatreon} className="hidden sm:flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold rounded-md bg-[#FF424D]/10 border border-[#FF424D]/20 text-[#FF424D] hover:bg-[#FF424D]/20 transition-colors whitespace-nowrap" title="Login with Patreon"><i className="fab fa-patreon text-[11px]"></i><span>Patreon</span></button>
                     <button
                         onClick={onToggleTerminal}
@@ -6725,7 +6826,7 @@ const TopBar = ({ onOpenCV, onToggleTerminal, onOpenEasterMenu, onOpenPatreon, o
                     {/* SETTINGS BUTTON */}
                     <button
                         onClick={onOpenSettings}
-                        className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-md bg-white/[0.04] border border-white/[0.1] text-slate-300 hover:text-white hover:border-primary/50 transition-colors whitespace-nowrap"
+                        className="hidden sm:flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-md bg-white/[0.04] border border-white/[0.1] text-slate-300 hover:text-white hover:border-primary/50 transition-colors whitespace-nowrap"
                         title={lang === 'pt' ? 'Configurações' : 'Settings'}
                     >
                         <img src="/assets/icons/gears-0.png" alt="" className="w-3.5 h-3.5 pixelated inline-block shrink-0" />
@@ -6734,30 +6835,34 @@ const TopBar = ({ onOpenCV, onToggleTerminal, onOpenEasterMenu, onOpenPatreon, o
 
                     <button
                         onClick={onOpenCV}
-                        className="flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-medium rounded-md bg-primary text-white hover:bg-primaryHover transition-all shadow-sm shadow-primary/20 whitespace-nowrap"
+                        className="flex items-center gap-1.5 px-2.5 sm:px-3.5 py-1.5 text-xs font-semibold rounded-md bg-primary text-slate-950 hover:bg-primaryHover transition-all shadow-sm shadow-primary/20 whitespace-nowrap"
                     >
                         <img src="/assets/icons/spet_sprites/floppy_disk.png" alt="" className="w-3.5 h-3.5 pixelated inline-block shrink-0" />
-                        <span>{t('nav.resume')}</span>
+                        <span className="sm:hidden">CV</span>
+                        <span className="hidden sm:inline">{t('nav.resume')}</span>
                     </button>
 
                     <div className="flex items-center bg-white/[0.04] border border-white/[0.08] rounded-md p-0.5">
                         <button
                             onClick={() => { playSoftClick(); setLang('pt'); }}
-                            className={`px-2 py-1 text-[11px] font-semibold rounded transition-colors ${lang === 'pt' ? 'bg-primary text-white' : 'text-slate-400 hover:text-white'}`}
+                            className={`px-2 py-1 text-[11px] font-semibold rounded transition-colors ${lang === 'pt' ? 'bg-primary text-slate-950 font-bold' : 'text-slate-400 hover:text-white'}`}
                         >
                             PT
                         </button>
                         <button
                             onClick={() => { playSoftClick(); setLang('en'); }}
-                            className={`px-2 py-1 text-[11px] font-semibold rounded transition-colors ${lang === 'en' ? 'bg-primary text-white' : 'text-slate-400 hover:text-white'}`}
+                            className={`px-2 py-1 text-[11px] font-semibold rounded transition-colors ${lang === 'en' ? 'bg-primary text-slate-950 font-bold' : 'text-slate-400 hover:text-white'}`}
                         >
                             EN
                         </button>
                     </div>
 
                     <button 
+                        type="button"
+                        aria-label={mobileMenuOpen ? (lang === 'pt' ? 'Fechar menu' : 'Close menu') : (lang === 'pt' ? 'Abrir menu' : 'Open menu')}
+                        aria-expanded={mobileMenuOpen}
                         onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-                        className="lg:hidden p-2 text-slate-300 hover:text-white focus:outline-none"
+                        className="lg:hidden min-w-[44px] min-h-[44px] flex items-center justify-center p-2 text-slate-300 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-lg"
                     >
                         <i className={`fas ${mobileMenuOpen ? 'fa-times' : 'fa-bars'} text-lg`}></i>
                     </button>
@@ -6766,28 +6871,28 @@ const TopBar = ({ onOpenCV, onToggleTerminal, onOpenEasterMenu, onOpenPatreon, o
 
             {/* Mobile Menu */}
             {mobileMenuOpen && (
-                <div className="lg:hidden bg-[#050505]/80 backdrop-blur-xl border-b border-white/[0.08] px-6 py-4 space-y-3">
-                    <a onClick={(e) => { setMobileMenuOpen(false); handleSectionClick(e, 'about'); }} href="#about" className="block text-sm text-slate-300 hover:text-primary">{t('nav.about')}</a>
-                    <a onClick={(e) => { setMobileMenuOpen(false); handleSectionClick(e, 'experience'); }} href="#experience" className="block text-sm text-slate-300 hover:text-primary">{t('nav.experience')}</a>
-                    <a onClick={(e) => { setMobileMenuOpen(false); handleSectionClick(e, 'projects'); }} href="#projects" className="block text-sm text-slate-300 hover:text-primary">{t('nav.projects')}</a>
-                    <a onClick={(e) => { setMobileMenuOpen(false); handleSectionClick(e, 'skills'); }} href="#skills" className="block text-sm text-slate-300 hover:text-primary">{t('nav.skills')}</a>
-                    <a onClick={(e) => { e.preventDefault(); setMobileMenuOpen(false); if (onNavigateJournal) onNavigateJournal(); }} href="/journal" className="block text-sm text-primary font-semibold">
+                <div className="lg:hidden bg-[#050505]/95 border-b border-white/[0.08] px-6 py-4 space-y-1.5">
+                    <a onClick={(e) => { setMobileMenuOpen(false); handleSectionClick(e, 'about'); }} href="#about" className="block py-2 text-sm text-slate-300 hover:text-primary">{t('nav.about')}</a>
+                    <a onClick={(e) => { setMobileMenuOpen(false); handleSectionClick(e, 'experience'); }} href="#experience" className="block py-2 text-sm text-slate-300 hover:text-primary">{t('nav.experience')}</a>
+                    <a onClick={(e) => { setMobileMenuOpen(false); handleSectionClick(e, 'projects'); }} href="#projects" className="block py-2 text-sm text-slate-300 hover:text-primary">{t('nav.projects')}</a>
+                    <a onClick={(e) => { setMobileMenuOpen(false); handleSectionClick(e, 'skills'); }} href="#skills" className="block py-2 text-sm text-slate-300 hover:text-primary">{t('nav.skills')}</a>
+                    <a onClick={(e) => { e.preventDefault(); setMobileMenuOpen(false); if (onNavigateJournal) onNavigateJournal(); }} href="/journal" className="block py-2 text-sm text-primary font-semibold">
                         {t('nav.journal')}
                     </a>
-                    <a onClick={(e) => { setMobileMenuOpen(false); handleSectionClick(e, 'tools'); }} href="#tools" className="block text-sm text-slate-300 hover:text-primary">
+                    <a onClick={(e) => { setMobileMenuOpen(false); handleSectionClick(e, 'tools'); }} href="#tools" className="block py-2 text-sm text-slate-300 hover:text-primary">
                         {t('nav.tools') || 'Tools'}
                     </a>
-                    <a onClick={(e) => { setMobileMenuOpen(false); handleSectionClick(e, 'contact'); }} href="#contact" className="block text-sm text-slate-300 hover:text-primary">{t('nav.contact')}</a>
-                    <button onClick={() => { setMobileMenuOpen(false); onOpenPatreon(); }} className="w-full text-left text-sm text-[#FF424D] hover:text-[#e03640] flex items-center gap-2 font-bold mb-3"><i className="fab fa-patreon"></i> Login with Patreon</button>
-                    <button onClick={() => { setMobileMenuOpen(false); onToggleTerminal(); }} className="w-full text-left text-sm text-slate-300 hover:text-primary flex items-center gap-2">
+                    <a onClick={(e) => { setMobileMenuOpen(false); handleSectionClick(e, 'contact'); }} href="#contact" className="block py-2 text-sm text-slate-300 hover:text-primary">{t('nav.contact')}</a>
+                    <button onClick={() => { setMobileMenuOpen(false); onOpenPatreon(); }} className="w-full py-2.5 text-left text-sm text-[#FF424D] hover:text-[#e03640] flex items-center gap-2 font-bold"><i className="fab fa-patreon"></i> Login with Patreon</button>
+                    <button onClick={() => { setMobileMenuOpen(false); onToggleTerminal(); }} className="w-full py-2.5 text-left text-sm text-slate-300 hover:text-primary flex items-center gap-2">
                         <i className="fas fa-terminal text-primary text-xs"></i>
                         <span>Terminal CLI</span>
                     </button>
-                    <button onClick={() => { setMobileMenuOpen(false); onOpenSettings(); }} className="w-full text-left text-sm text-slate-300 hover:text-primary flex items-center gap-2">
+                    <button onClick={() => { setMobileMenuOpen(false); onOpenSettings(); }} className="w-full py-2.5 text-left text-sm text-slate-300 hover:text-primary flex items-center gap-2">
                         <img src="/assets/icons/gears-0.png" alt="" className="w-3.5 h-3.5 pixelated inline-block" />
                         <span>{lang === 'pt' ? 'Configurações' : 'Settings'}</span>
                     </button>
-                    <button onClick={() => { setMobileMenuOpen(false); onOpenEasterMenu(); }} className="w-full text-left text-sm text-slate-400 hover:text-white flex items-center gap-2">
+                    <button onClick={() => { setMobileMenuOpen(false); onOpenEasterMenu(); }} className="w-full py-2.5 text-left text-sm text-slate-400 hover:text-white flex items-center gap-2">
                         <i className="fas fa-ghost text-amber-400"></i> Easter Egg Vault
                     </button>
                 </div>
@@ -6796,7 +6901,7 @@ const TopBar = ({ onOpenCV, onToggleTerminal, onOpenEasterMenu, onOpenPatreon, o
     );
 };
 
-// --- HERO SECTION ---
+// HERO SECTION
 const Hero = ({ onOpenCV, onToggleTerminal }) => {
     const { t, lang } = useContext(LanguageContext);
 
@@ -6812,8 +6917,8 @@ const Hero = ({ onOpenCV, onToggleTerminal }) => {
             <div className="max-w-4xl mx-auto px-6 w-full text-center sm:text-left">
                 
                 {/* Status Indicator */}
-                <div className="inline-flex items-center gap-2 text-xs font-mono text-primary bg-primary/10 border border-primary/20 px-3 py-1.5 rounded-full mb-6 shadow-sm shadow-primary/10">
-                    <span className="w-2 h-2 rounded-full bg-primary animate-pulse shadow-sm shadow-primary/50"></span>
+                <div className="inline-flex items-center gap-2 text-xs font-mono text-primary mb-5">
+                    <span className="w-1.5 h-1.5 rounded-full bg-primary"></span>
                     <span>{t('hero.status')}</span>
                 </div>
 
@@ -6831,18 +6936,9 @@ const Hero = ({ onOpenCV, onToggleTerminal }) => {
 
                 {/* Primary Action Buttons */}
                 <div className="flex flex-wrap items-center justify-center sm:justify-start gap-3.5 pt-8">
-                    <button
-                        type="button"
-                        onClick={() => window.dispatchEvent(new CustomEvent('spet:open-galaxy-map'))}
-                        className="px-5 py-3 rounded-lg bg-white/[0.04] border border-cyan-500/30 hover:border-cyan-400/60 text-slate-200 hover:text-cyan-300 hover:bg-cyan-500/[0.06] text-sm font-semibold transition-colors flex items-center gap-2 cursor-pointer select-none"
-                        title={lang === 'pt' ? 'Entrar na experiência espacial 3D interativa' : 'Enter interactive 3D space experience'}
-                    >
-                        <i className="fas fa-compass text-cyan-400"></i>
-                        <span>{lang === 'pt' ? 'Experiência Interativa: Galaxy Map' : 'Interactive Experience: Galaxy Map'}</span>
-                    </button>
                     <a
                         href="#projects"
-                        className="px-6 py-3 rounded-lg bg-primary text-white text-sm font-semibold hover:bg-primaryHover transition-colors shadow-lg shadow-primary/25 flex items-center gap-2"
+                        className="px-6 py-3 rounded-lg bg-primary text-slate-950 text-sm font-bold hover:bg-primaryHover transition-colors shadow-lg shadow-primary/25 flex items-center gap-2"
                     >
                         <i className="fas fa-layer-group"></i>
                         <span>{t('hero.ctaProjects')}</span>
@@ -6894,24 +6990,21 @@ const Hero = ({ onOpenCV, onToggleTerminal }) => {
                   </div>
 
                 {/* Proof Metrics Strip */}
-                <div className="grid grid-cols-2 sm:grid-cols-4 gap-6 pt-10 mt-10 border-t border-white/[0.08]">
+                <div className="grid grid-cols-3 gap-4 sm:gap-6 pt-6 mt-7 max-w-2xl border-t border-white/[0.08]">
                     {t('hero.metrics').map((m, idx) => (
-                        <div key={idx} className="space-y-1 text-center sm:text-left">
-                            <div className="text-2xl sm:text-3xl font-bold font-mono text-white tracking-tight">
+                        <div key={idx} className="space-y-0.5 text-center sm:text-left">
+                            <div className="text-xl sm:text-2xl font-bold font-mono text-white tracking-tight">
                                 {m.value}
                             </div>
-                            <div className="text-xs font-semibold text-slate-200">
+                            <div className="text-[11px] font-medium text-slate-400">
                                 {m.label}
-                            </div>
-                            <div className="text-[11px] text-slate-500">
-                                {m.sub}
                             </div>
                         </div>
                     ))}
                 </div>
 
                 {/* Subtle astronaut controls hint */}
-                <div className="hidden sm:flex mt-8 text-xs text-slate-500 font-mono text-center sm:text-left items-center justify-center sm:justify-start">
+                <div className="hidden sm:flex mt-6 text-xs text-slate-400 font-mono text-center sm:text-left items-center justify-center sm:justify-start">
                     <span>{t('hero.hint')}</span>
                 </div>
 
@@ -6920,7 +7013,7 @@ const Hero = ({ onOpenCV, onToggleTerminal }) => {
     );
 };
 
-// --- ABOUT ME SECTION (Dynamic, Compact, 3D Badges) ---
+// ABOUT ME SECTION (Dynamic, Compact, 3D Badges)
 const AboutSection = () => {
     const { lang } = useContext(LanguageContext);
     const [activePillar, setActivePillar] = useState('reverse');
@@ -7018,8 +7111,8 @@ const AboutSection = () => {
                         </p>
                         <p>
                             {lang === 'pt'
-                                ? "Com sólida formação em Ciência da Computação e experiência direta no ciclo comercial completo de um jogo publicado na Steam, uno a disciplina de QA técnico — diagnóstico determinístico de crash, profiling de frametime e testes de regressão — à construção de ferramentas e arquiteturas testáveis. Meu foco é sempre resolver problemas na raiz e desenvolver utilitários robustos que elevem a estabilidade e a produtividade de equipes de engenharia."
-                                : "With a solid Computer Science foundation and first-hand experience across the full commercial release lifecycle of a published Steam title, I bridge technical QA discipline — deterministic crash diagnosis, frametime profiling, and regression testing — with modular, testable architecture. My focus is delivering permanent root-cause fixes and high-performance developer tooling that strengthens software stability and team productivity."}
+                                ? "Com sólida formação em Ciência da Computação e experiência direta no ciclo comercial completo de um jogo publicado na Steam, uno a disciplina de QA técnico (diagnóstico determinístico de crash, profiling de frametime e testes de regressão) à construção de ferramentas e arquiteturas testáveis. Meu foco é sempre resolver problemas na raiz e desenvolver ferramentas práticas que aumentam a estabilidade e a produtividade de equipes de engenharia."
+                                : "With a solid Computer Science foundation and first-hand experience across the full commercial release lifecycle of a published Steam title, I bridge technical QA discipline (deterministic crash diagnosis, frametime profiling, and regression testing) with modular, testable architecture. My focus is delivering permanent root-cause fixes and high-performance developer tooling that strengthens software stability and team productivity."}
                         </p>
                     </div>
 
@@ -7078,7 +7171,7 @@ const AboutSection = () => {
                                 <span className="font-mono text-[10px] uppercase tracking-wider text-primary font-bold">
                                     {currentPillar.title[lang]}
                                 </span>
-                                <span className="text-slate-600 font-mono text-[10px]">·</span>
+                                <span aria-hidden="true" className="text-slate-600 font-mono text-[10px]">·</span>
                                 <span className="text-slate-400 font-mono text-[10px]">
                                     {currentPillar.metrics[lang]}
                                 </span>
@@ -7095,7 +7188,7 @@ const AboutSection = () => {
                                 const projEl = document.getElementById('projects');
                                 if (projEl) projEl.scrollIntoView({ behavior: 'smooth' });
                             }}
-                            className="shrink-0 px-3 py-1.5 rounded-lg bg-white/[0.05] hover:bg-primary hover:text-white text-slate-300 border border-white/[0.1] hover:border-primary text-[11px] font-semibold flex items-center gap-1.5 transition-all self-start sm:self-auto clickable cursor-pointer"
+                            className="shrink-0 px-3 py-1.5 rounded-lg bg-white/[0.05] hover:bg-primary hover:text-slate-950 text-slate-300 border border-white/[0.1] hover:border-primary text-[11px] font-semibold flex items-center gap-1.5 transition-all self-start sm:self-auto clickable cursor-pointer"
                         >
                             <span>{lang === 'pt' ? 'Ver Projetos' : 'View Projects'}</span>
                             <i className="fas fa-arrow-right text-[9px]"></i>
@@ -7108,7 +7201,7 @@ const AboutSection = () => {
     );
 };
 
-// --- CAREER & EXPERIENCE TIMELINE ---
+// CAREER & EXPERIENCE TIMELINE
 
 const ExperienceSection = () => {
     const { t, lang } = useContext(LanguageContext);
@@ -7167,20 +7260,24 @@ const ExperienceSection = () => {
                             >
                                 {/* Header Row (Click to toggle) */}
                                 <div 
+                                    role="button"
+                                    tabIndex={0}
+                                    aria-expanded={isExpanded}
                                     onClick={() => toggleExpand(exp.id)}
-                                    className="p-4 sm:p-5 flex items-center justify-between gap-4 cursor-pointer select-none bg-white/[0.01] hover:bg-white/[0.03] transition-colors"
+                                    onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggleExpand(exp.id); } }}
+                                    className="p-4 sm:p-5 flex items-center justify-between gap-4 cursor-pointer select-none bg-white/[0.01] hover:bg-white/[0.03] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                                 >
                                     <div className="flex-1 min-w-0">
                                         <div className="flex flex-wrap items-center gap-2">
                                             <span className="text-sm sm:text-base font-bold text-white truncate">
                                                 {exp.role[lang]}
                                             </span>
-                                            <span className="text-xs font-mono text-slate-500">@</span>
+                                            <span className="text-xs font-mono text-slate-400">@</span>
                                             <span className="text-xs sm:text-sm font-medium text-slate-300">
                                                 {typeof exp.company === 'object' ? exp.company[lang] : exp.company}
                                             </span>
                                         </div>
-                                        <div className="text-[11px] text-slate-500 font-mono mt-0.5">
+                                        <div className="text-[11px] text-slate-400 font-mono mt-0.5">
                                             {typeof exp.type === 'object' ? exp.type[lang] : exp.type}
                                         </div>
                                     </div>
@@ -7189,7 +7286,7 @@ const ExperienceSection = () => {
                                         <span className="px-2.5 py-1 rounded bg-primary/10 border border-primary/20 text-primary text-xs font-mono font-medium">
                                             {typeof exp.period === 'object' ? exp.period[lang] : exp.period}
                                         </span>
-                                        <i className={`fas ${isExpanded ? 'fa-chevron-up text-primary' : 'fa-chevron-down text-slate-500'} text-xs transition-transform`}></i>
+                                        <i className={`fas ${isExpanded ? 'fa-chevron-up text-primary' : 'fa-chevron-down text-slate-400'} text-xs transition-transform`}></i>
                                     </div>
                                 </div>
 
@@ -7206,7 +7303,7 @@ const ExperienceSection = () => {
                                         </ul>
 
                                         <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-slate-400 pt-2 border-t border-white/[0.04]">
-                                            <span className="text-slate-500 font-mono text-[11px]">Tech:</span>
+                                            <span className="text-slate-400 font-mono text-[11px]">Tech:</span>
                                             {exp.skills.map((skill, sIdx) => (
                                                 <React.Fragment key={skill}>
                                                     <span className="text-slate-300">{skill}</span>
@@ -7226,7 +7323,7 @@ const ExperienceSection = () => {
     );
 };
 
-// --- CASE STUDY DEEP DIVE MODAL ---
+// CASE STUDY DEEP DIVE MODAL
 
 const ModelViewerModal = ({ onClose, lang, initialModelId = 'jet' }) => {
     const models = [
@@ -7310,7 +7407,7 @@ const ModelViewerModal = ({ onClose, lang, initialModelId = 'jet' }) => {
                             <button 
                                 key={m.id}
                                 onClick={() => setSelected(m)}
-                                className={`px-4 py-2 text-xs font-semibold rounded-lg transition-all ${selected.id === m.id ? 'bg-primary text-white shadow-md shadow-primary/20' : 'bg-white/[0.04] text-slate-400 hover:text-white hover:bg-white/[0.1]'}`}
+                                className={`px-4 py-2 text-xs font-semibold rounded-lg transition-all ${selected.id === m.id ? 'bg-primary text-slate-950 font-bold shadow-md shadow-primary/20' : 'bg-white/[0.04] text-slate-400 hover:text-white hover:bg-white/[0.1]'}`}
                             >
                                 {m.name}
                             </button>
@@ -7474,7 +7571,7 @@ const ProjectModal = ({ project, onClose, lang, onOpen3DViewer, onNavigateJourna
                                     <button
                                         type="button"
                                         onClick={() => setSlideIdx(prev => (prev - 1 + slides.length) % slides.length)}
-                                        className="absolute left-3 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-black/70 hover:bg-primary text-white border border-white/15 flex items-center justify-center transition-all cursor-pointer"
+                                        className="absolute left-3 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-black/70 hover:bg-primary text-white hover:text-slate-950 border border-white/15 flex items-center justify-center transition-all cursor-pointer"
                                         aria-label="Previous image"
                                     >
                                         <i className="fas fa-chevron-left text-xs"></i>
@@ -7482,7 +7579,7 @@ const ProjectModal = ({ project, onClose, lang, onOpen3DViewer, onNavigateJourna
                                     <button
                                         type="button"
                                         onClick={() => setSlideIdx(prev => (prev + 1) % slides.length)}
-                                        className="absolute right-3 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-black/70 hover:bg-primary text-white border border-white/15 flex items-center justify-center transition-all cursor-pointer"
+                                        className="absolute right-3 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-black/70 hover:bg-primary text-white hover:text-slate-950 border border-white/15 flex items-center justify-center transition-all cursor-pointer"
                                         aria-label="Next image"
                                     >
                                         <i className="fas fa-chevron-right text-xs"></i>
@@ -7548,7 +7645,7 @@ const ProjectModal = ({ project, onClose, lang, onOpen3DViewer, onNavigateJourna
 
                 {/* Technology list */}
                 <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-slate-400 mb-6">
-                    <span className="font-mono text-slate-500">Tags:</span>
+                    <span className="font-mono text-slate-400">Tags:</span>
                     {project.tags.map((tag, tIdx) => (
                         <React.Fragment key={tag}>
                             <span className="text-slate-300">{tag}</span>
@@ -7610,7 +7707,7 @@ const ProjectModal = ({ project, onClose, lang, onOpen3DViewer, onNavigateJourna
                                 href={project.live}
                                 target="_blank"
                                 rel="noreferrer"
-                                className="px-4 py-2 text-xs font-semibold rounded-lg bg-primary hover:bg-primaryHover text-white flex items-center gap-2 transition-colors shadow-lg shadow-primary/25"
+                                className="px-4 py-2 text-xs font-bold rounded-lg bg-primary hover:bg-primaryHover text-slate-950 flex items-center gap-2 transition-colors shadow-lg shadow-primary/25"
                             >
                                 <i className="fas fa-external-link-alt"></i> {project.liveLabel ? (typeof project.liveLabel === "object" ? project.liveLabel[lang] : project.liveLabel) : t('projects.liveDemo')}
                             </a>
@@ -7624,7 +7721,7 @@ const ProjectModal = ({ project, onClose, lang, onOpen3DViewer, onNavigateJourna
                                 onClose();
                                 if (onNavigateJournal) onNavigateJournal();
                             }}
-                            className="px-4 py-2 text-xs font-semibold rounded-lg bg-primary hover:bg-primaryHover text-white flex items-center gap-2 transition-colors shadow-lg shadow-primary/25 cursor-pointer"
+                            className="px-4 py-2 text-xs font-bold rounded-lg bg-primary hover:bg-primaryHover text-slate-950 flex items-center gap-2 transition-colors shadow-lg shadow-primary/25 cursor-pointer"
                         >
                             <img src="/assets/icons/notepad_file-0.png" alt="" className="w-3.5 h-3.5 pixelated" /> {lang === 'pt' ? 'Explorar o Journal' : 'Explore Journal'}
                         </a>
@@ -7646,7 +7743,7 @@ const ProjectModal = ({ project, onClose, lang, onOpen3DViewer, onNavigateJourna
                     {project.id === "free_3d_assets" && (
                         <button
                             onClick={onOpen3DViewer}
-                            className="px-4 py-2 text-xs font-semibold rounded-lg bg-primary hover:bg-primaryHover text-white flex items-center gap-2 transition-colors shadow-lg shadow-primary/25"
+                            className="px-4 py-2 text-xs font-bold rounded-lg bg-primary hover:bg-primaryHover text-slate-950 flex items-center gap-2 transition-colors shadow-lg shadow-primary/25"
                         >
                             <img src="/assets/icons/paint_file-0.png" alt="" className="w-3.5 h-3.5 pixelated" /> {lang === 'pt' ? 'Ver Modelos' : 'View Models'}
                         </button>
@@ -7671,7 +7768,7 @@ const ProjectModal = ({ project, onClose, lang, onOpen3DViewer, onNavigateJourna
     );
 };
 
-// --- FEATURED PROJECTS SHOWCASE ---
+// FEATURED PROJECTS SHOWCASE
 
 const SPRITE_SHEETS = {
     '/assets/spet01.dev.mp4': { src: '/assets/spet01_sprite.jpg', cols: 5, rows: 10, frames: 50, fps: 10 },
@@ -7797,7 +7894,7 @@ const ProjectTags = ({ tags, lang }) => {
                 ))}
                 {tags.length > 3 && (
                     <span 
-                        className="px-1.5 py-0.5 rounded text-[10px] font-mono bg-white/[0.06] text-primary hover:bg-primary hover:text-white border border-white/[0.08] transition-colors cursor-help"
+                        className="px-1.5 py-0.5 rounded text-[10px] font-mono bg-white/[0.06] text-primary hover:bg-primary hover:text-slate-950 border border-white/[0.08] transition-colors cursor-help"
                         title={tags.join(', ')}
                     >
                         +{tags.length - 3}
@@ -7888,13 +7985,13 @@ const ProjectsSection = ({ onNavigateJournal }) => {
                     </div>
 
                     <div className="w-full md:w-72 relative">
-                        <i className="fas fa-search absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-500 text-xs"></i>
+                        <i className="fas fa-search absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
                         <input
                             type="text"
                             value={searchQuery}
                             onChange={(e) => setSearchQuery(e.target.value)}
                             placeholder={t('projects.searchPlaceholder')}
-                            className="w-full pl-9 pr-8 py-2 text-xs bg-white/[0.04] border border-white/[0.1] rounded-lg text-white placeholder-slate-500 focus:outline-none focus:border-primary transition-colors"
+                            className="w-full pl-9 pr-8 py-2 text-xs bg-white/[0.04] border border-white/[0.1] rounded-lg text-white placeholder-slate-400 focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary/50 transition-colors"
                         />
                         {searchQuery && (
                             <button
@@ -7919,7 +8016,7 @@ const ProjectsSection = ({ onNavigateJournal }) => {
                         <button
                             key={tab.id}
                             onClick={() => { playSoftClick(); setSelectedCategory(tab.id); }}
-                            className={`px-3 py-1.5 text-xs font-medium rounded-lg transition-colors whitespace-nowrap inline-flex items-center gap-1.5 ${selectedCategory === tab.id ? 'bg-primary text-white shadow-sm' : 'text-slate-400 hover:text-white'}`}
+                            className={`px-3 py-1.5 text-xs font-medium rounded-lg transition-colors whitespace-nowrap inline-flex items-center gap-1.5 ${selectedCategory === tab.id ? 'bg-primary text-slate-950 font-semibold shadow-sm' : 'text-slate-400 hover:text-white'}`}
                         >
                             <img src={tab.sprite} alt="" className="w-3.5 h-3.5 pixelated" />
                             <span>{tab.label}</span>
@@ -7930,7 +8027,7 @@ const ProjectsSection = ({ onNavigateJournal }) => {
                 {/* Projects Grid */}
                 {filteredProjects.length === 0 ? (
                     <div className="text-center py-16 bg-white/[0.02] border border-white/[0.06] rounded-2xl">
-                        <i className="fas fa-magnifying-glass text-3xl text-slate-600 mb-3"></i>
+                        <i className="fas fa-magnifying-glass text-3xl text-slate-400 mb-3"></i>
                         <p className="text-slate-400 text-sm">{t('projects.noResults')}</p>
                         <button
                             onClick={() => { setSelectedCategory('all'); setSearchQuery(''); }}
@@ -8047,7 +8144,7 @@ const ProjectsSection = ({ onNavigateJournal }) => {
                                                             href={p.live}
                                                             target="_blank"
                                                             rel="noreferrer"
-                                                            className="w-7 h-7 rounded-md bg-primary/20 hover:bg-primary text-primary hover:text-white flex items-center justify-center transition-colors text-xs"
+                                                            className="w-11 h-11 sm:w-7 sm:h-7 rounded-md bg-primary/20 hover:bg-primary text-primary hover:text-slate-950 flex items-center justify-center transition-colors text-xs"
                                                             title={p.liveLabel ? (typeof p.liveLabel === "object" ? p.liveLabel[lang] : p.liveLabel) : "Live Link"}
                                                         >
                                                             <i className="fas fa-external-link-alt"></i>
@@ -8062,8 +8159,22 @@ const ProjectsSection = ({ onNavigateJournal }) => {
                                                             e.stopPropagation();
                                                             if (onNavigateJournal) onNavigateJournal();
                                                         }}
-                                                        className="w-7 h-7 rounded-md bg-primary/20 hover:bg-primary text-primary hover:text-white flex items-center justify-center transition-colors text-xs cursor-pointer"
+                                                        className="w-11 h-11 sm:w-7 sm:h-7 rounded-md bg-primary/20 hover:bg-primary text-primary hover:text-slate-950 flex items-center justify-center transition-colors text-xs cursor-pointer"
                                                         title={lang === 'pt' ? 'Explorar o Journal' : 'Explore Journal'}
+                                                    >
+                                                        <img src="/assets/icons/notepad_file-0.png" alt="" className="w-3.5 h-3.5 pixelated" />
+                                                    </a>
+                                                )}
+                                                {!p.repo && !p.live && p.journalId && p.id !== 'technical_journal' && (
+                                                    <a
+                                                        href={`/journal/${p.journalId}/`}
+                                                        onClick={(e) => {
+                                                            e.preventDefault();
+                                                            e.stopPropagation();
+                                                            if (onNavigateJournal) onNavigateJournal(p.journalId);
+                                                        }}
+                                                        className="w-11 h-11 sm:w-7 sm:h-7 rounded-md bg-primary/20 hover:bg-primary text-primary hover:text-slate-950 flex items-center justify-center transition-colors text-xs cursor-pointer"
+                                                        title={lang === 'pt' ? 'Artigo no Journal' : 'Journal Entry'}
                                                     >
                                                         <img src="/assets/icons/notepad_file-0.png" alt="" className="w-3.5 h-3.5 pixelated" />
                                                     </a>
@@ -8086,7 +8197,7 @@ const ProjectsSection = ({ onNavigateJournal }) => {
                                                  {p.id === 'free_3d_assets' && (
                                                     <button
                                                         onClick={(e) => { e.stopPropagation(); setShow3DViewer(true); }}
-                                                        className="w-7 h-7 rounded-md bg-primary/20 hover:bg-primary text-primary hover:text-white flex items-center justify-center transition-colors text-xs"
+                                                        className="w-11 h-11 sm:w-7 sm:h-7 rounded-md bg-primary/20 hover:bg-primary text-primary hover:text-slate-950 flex items-center justify-center transition-colors text-xs"
                                                         title={lang === 'pt' ? 'Ver Modelos 3D' : 'View 3D Models'}
                                                     >
                                                         <img src="/assets/icons/paint_file-0.png" alt="" className="w-3.5 h-3.5 pixelated" />
@@ -8127,14 +8238,14 @@ const ProjectsSection = ({ onNavigateJournal }) => {
     );
 };
 
-// --- COMPACT 3D ICONS TECH STACK & CAPABILITIES ---
+// COMPACT 3D ICONS TECH STACK & CAPABILITIES
 const SkillsSection = () => {
     const { t, lang } = useContext(LanguageContext);
     const techCategories = PORTFOLIO_DATA.techCategories;
 
     return (
         <section id="skills" className="py-8 relative border-t border-white/[0.08]">
-            <div className="max-w-5xl mx-auto px-6">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6">
                 
                 <div className="text-center sm:text-left mb-8">
                     <h2 className="text-2xl sm:text-3xl font-bold text-white tracking-tight">
@@ -8146,7 +8257,7 @@ const SkillsSection = () => {
                 </div>
 
                 {/* Compact Grid Columns with 3D Tech Badges */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
                     {techCategories.map((cat) => {
                         const catSprite = 
                             cat.id === 'systems' ? '/assets/icons/spet_sprites/green_chip.png' :
@@ -8158,12 +8269,12 @@ const SkillsSection = () => {
                         return (
                         <div 
                             key={cat.id}
-                            className="glass-panel rounded-xl p-4 border border-white/[0.08] hover:border-primary/40 transition-colors flex flex-col justify-between"
+                            className="glass-panel rounded-xl p-3.5 border border-white/[0.08] hover:border-primary/40 transition-colors flex flex-col justify-between min-w-0"
                         >
                             <div>
-                                <div className="flex items-center gap-2 pb-2.5 mb-3 border-b border-white/[0.06]">
-                                    <img src={catSprite} alt="" className="w-4 h-4 pixelated inline-block" />
-                                    <h3 className="text-xs font-bold font-mono uppercase tracking-wider text-slate-200">
+                                <div className="flex items-center gap-2 pb-2 mb-2.5 border-b border-white/[0.06]">
+                                    <img src={catSprite} alt="" className="w-4 h-4 pixelated inline-block shrink-0" />
+                                    <h3 className="text-[11px] font-bold font-mono uppercase tracking-wider text-slate-200 leading-tight truncate">
                                         {t(`skills.${cat.nameKey}`)}
                                     </h3>
                                 </div>
@@ -8201,7 +8312,7 @@ const SkillsSection = () => {
     );
 };
 
-// --- TECHNICAL JOURNAL PREVIEW ---
+// TECHNICAL JOURNAL PREVIEW
 const JournalSection = ({ onNavigateJournal }) => {
     const { t, lang } = useContext(LanguageContext);
     const entries = PORTFOLIO_DATA.journalEntries;
@@ -8258,7 +8369,7 @@ const JournalSection = ({ onNavigateJournal }) => {
                             <select
                                 value={sortBy}
                                 onChange={(e) => { playSoftClick(); setSortBy(e.target.value); }}
-                                className="px-2.5 py-1 rounded-lg bg-black/60 border border-white/[0.1] text-xs text-white font-mono focus:outline-none focus:border-primary/60 transition-colors cursor-pointer clickable"
+                                className="px-2.5 py-1 rounded-lg bg-black/60 border border-white/[0.1] text-xs text-white font-mono focus:outline-none focus:border-primary/60 focus:ring-1 focus:ring-primary/50 transition-colors cursor-pointer clickable"
                             >
                                 <option value="popular" className="bg-[#0a0f1d] text-white">
                                     {lang === 'pt' ? 'Popularidade' : 'Popularity'}
@@ -8338,9 +8449,10 @@ const JournalSection = ({ onNavigateJournal }) => {
     );
 };
 
-// --- TOOLS SECTION: Developer Utilities & In-Browser Workbenches ---
+// Tools Section: Developer Utilities & In-Browser Workbenches
 const ToolsSection = () => {
     const { t, lang } = useContext(LanguageContext);
+    const [showArchivedTools, setShowArchivedTools] = useState(false);
 
     const toolsList = [
         {
@@ -8351,9 +8463,9 @@ const ToolsSection = () => {
             icon: '/assets/icons/spet_sprites/green_chip.png',
             desc: t('tools.easyDecompDesc') || "Local WebAssembly binary analyzer and dual C-like decompiler workbench powered by Rizin and Ghidra Sleigh in Web Workers.",
             openText: t('tools.easyDecompOpen') || "Open Easy Online Decompiler",
-            accentBorder: "border-cyan-500/30 hover:border-cyan-400/60 shadow-[0_8px_30px_rgba(6,182,212,0.12)]",
+            accentBorder: "border-cyan-500/30 hover:border-cyan-400/60 shadow-lg shadow-black/40",
             badgeColor: "text-cyan-400 border-cyan-500/20",
-            buttonBg: "bg-cyan-600 hover:bg-cyan-500 shadow-cyan-600/30",
+            buttonBg: "bg-cyan-500 hover:bg-cyan-400 shadow-black/30 text-slate-950 font-bold",
             pathColor: "text-cyan-400/80",
             tags: ['WebAssembly', 'Rizin Core', 'Ghidra Sleigh', 'x86 / x64', 'ARM / MIPS', 'PE32 / ELF', 'CFG Recovery'],
             preview: (
@@ -8375,7 +8487,7 @@ const ToolsSection = () => {
             icon: '/assets/icons/spet_sprites/saturn_folder.png',
             desc: t('tools.universalFileDesc') || "In-browser virtual filesystem inspector and carver supporting 25+ PC and console game engines: Bethesda (BSA/BA2), Ubisoft (FORGE), Rockstar RAGE (.rpf), Minecraft mods (.jar), PlayStation (.pkg), CRIWARE (.awb/.usm), FromSoftware (.bnd/.dcx), Square Enix (.sdat/.pfs), Call of Duty FastFiles (.ff), and raw Zlib streams.",
             openText: t('tools.universalFileOpen') || "Open Game File Opener",
-            accentBorder: "border-amber-500/30 hover:border-amber-400/60 shadow-[0_8px_30px_rgba(245,158,11,0.12)]",
+            accentBorder: "border-amber-500/30 hover:border-amber-400/60 shadow-lg shadow-black/40",
             badgeColor: "text-amber-400 border-amber-500/20",
             buttonBg: "bg-amber-600 hover:bg-amber-500 shadow-amber-600/30 text-slate-950 font-bold",
             pathColor: "text-amber-400/80",
@@ -8392,14 +8504,46 @@ const ToolsSection = () => {
             )
         },
         {
+            id: 'quick-3d',
+            url: '/tools/image-to-3d/',
+            title: "Spet's Quick 3D Studio",
+            badge: lang === 'pt' ? 'Gerador 3D Procedural' : 'Procedural 3D Generator',
+            icon: '/assets/icons/spet_sprites/paintbrush.png',
+            desc: t('tools.desc'),
+            openText: t('tools.openTool'),
+            accentBorder: "border-purple-500/30 hover:border-purple-400/60 shadow-lg shadow-black/40",
+            badgeColor: "text-purple-400 border-purple-500/20",
+            buttonBg: "bg-purple-600 hover:bg-purple-500 shadow-black/30 text-white font-semibold",
+            pathColor: "text-purple-400/80",
+            tags: ['Three.js', 'WebGL 2.0', 'Procedural 3D', 'GLTF / GLB Exporter', 'PBR Shaders'],
+            preview: (
+                <div className="relative w-full aspect-video bg-[#040612] flex items-center justify-center overflow-hidden border-b border-white/[0.08] group">
+                    <img
+                        src="/assets/tool_quick_3d_studio.png"
+                        alt="Spet's Quick 3D Studio"
+                        className="w-full h-full object-cover object-center transition-transform duration-300 group-hover:scale-105"
+                        loading="lazy"
+                    />
+                </div>
+            )
+        },
+        {
             id: 'xcloudfx',
+            archived: true,
             url: '/tools/xcloudfx/',
             title: t('tools.xcloudfxTitle') || "Spet's xCloudFX Studio",
             badge: t('tools.xcloudfxBadge') || "AI Upscaler, Image Enhancer, 120Hz FPS & Low-Latency Extension",
             icon: '/assets/icons/spet_sprites/green_chip.png',
             desc: t('tools.xcloudfxDesc') || "AI Upscale (Spet Hybrid: FSR + DoG & Anime4K), Image Enhancer (H.264 De-blocking + RCAS + Full RGB), Improved FPS (120Hz Sub-Frame Pacing + Zero-Ghosting FrameGen), and Low Latency (0ms Jitter Buffer + 1080p 20Mbps Unlocker). Standalone Manifest V3 Extension (no Tampermonkey needed, unlike Better xCloud!) + press HOME 2x on YouTube/Anime to inject FX into any video!",
+            statusNotice: {
+                label: { pt: 'Descontinuada · Sem atualizações futuras', en: 'Discontinued · No future updates' },
+                note: {
+                    pt: 'Não trabalharei mais nesta ferramenta. Ela continuará funcionando indefinidamente por causa do atalho HOME 2x: mesmo após a Microsoft mudar de xbox.com/play para play.xbox.com, o hook continua universal em qualquer vídeo do navegador.',
+                    en: 'I will no longer work on this tool. It will keep working indefinitely via the HOME 2x shortcut: even after Microsoft moved from xbox.com/play to play.xbox.com, the hook remains universal for browser video players.'
+                }
+            },
             openText: t('tools.xcloudfxOpen') || "Open xCloudFX Studio",
-            accentBorder: "border-[#107c10]/50 hover:border-[#22c55e]/80 shadow-[0_8px_30px_rgba(16,124,16,0.18)]",
+            accentBorder: "border-[#107c10]/50 hover:border-[#22c55e]/80 shadow-lg shadow-black/40",
             badgeColor: "text-[#4ade80] border-[#107c10]/40",
             buttonBg: "bg-[#107c10] hover:bg-[#15803d] shadow-[#107c10]/30 text-white font-bold",
             pathColor: "text-[#4ade80]/80",
@@ -8416,38 +8560,22 @@ const ToolsSection = () => {
             )
         },
         {
-            id: 'reshade-studio',
-            url: '/tools/reshade-studio/',
-            title: t('tools.reshadeStudioTitle') || "Spet's ReShade Studio",
-            badge: t('tools.reshadeStudioBadge') || "Deterministic ReShade Preset & 3D LUT Studio (100% Math)",
-            icon: '/assets/icons/spet_sprites/crt_monitor.png',
-            desc: t('tools.reshadeStudioDesc') || "100% mathematical client-side workbench for generating ReShade 6.8.0 presets and 1024x32 3D LUTs via CIE LAB Reinhard statistical color transfer.",
-            openText: t('tools.reshadeStudioOpen') || "Open ReShade Studio",
-            accentBorder: "border-[#E05A3A]/40 hover:border-[#E05A3A]/75 shadow-[0_8px_30px_rgba(224,90,58,0.14)]",
-            badgeColor: "text-[#FF9472] border-[#E05A3A]/30",
-            buttonBg: "bg-[#E05A3A] hover:bg-[#EC6443] shadow-[#E05A3A]/30 text-white font-bold",
-            pathColor: "text-[#FF9472]/80",
-            tags: ['CIE LAB Reinhard', '3D LUT (1024×32)', 'PSX RGB555 Dither', 'Anti-Piss Filter', 'ReShade 6.8.0 ZIP', 'HLSL Shaders (.fx)', 'Auto Game API DB'],
-            preview: (
-                <div className="relative w-full aspect-video bg-[#0B0F17] flex items-center justify-center overflow-hidden border-b border-white/[0.08] group">
-                    <img
-                        src="/assets/tool_reshade_studio.jpg"
-                        alt="Spet's ReShade Studio"
-                        className="w-full h-full object-cover object-center transition-transform duration-300 group-hover:scale-105"
-                        loading="lazy"
-                    />
-                </div>
-            )
-        },
-        {
             id: '4gb-patch',
+            archived: true,
             url: '/tools/4gb-patch/',
             title: t('tools.pePatcherTitle') || "Spet's 4gb Patch",
             badge: t('tools.pePatcherBadge') || "Client-Side PE32/PE32+ Binary Patcher & 4GB LAA Studio",
             icon: '/assets/icons/spet_sprites/floppy_disk.png',
             desc: t('tools.pePatcherDesc') || "100% client-side PE32/PE32+ binary header analyzer and patcher running in browser memory via ArrayBuffer. Enables Large Address Aware (4GB Patch / 0x0020), recalculates 16-bit folded PE Checksums, strips ASLR (~0x0040), exports x64dbg .1337 diffs, generates High-DPI manifests, and includes a real 1-click Fable3.exe sample.",
+            statusNotice: {
+                label: { pt: 'Concluída · Sem atualizações planejadas', en: 'Feature-complete · No updates planned' },
+                note: {
+                    pt: 'Não há o que atualizar: o patcher PE32/PE32+ (LAA 0x0020, checksum de 16 bits, remoção de ASLR e exportação .1337) segue completo e funcional no navegador.',
+                    en: 'Nothing left to update: the PE32/PE32+ patcher (0x0020 LAA, 16-bit checksum, ASLR strip, and .1337 export) remains complete and functional in the browser.'
+                }
+            },
             openText: t('tools.pePatcherOpen') || "Open 4gb Patch",
-            accentBorder: "border-[#E2A03F]/40 hover:border-[#E2A03F]/75 shadow-[0_8px_30px_rgba(226,160,63,0.14)]",
+            accentBorder: "border-[#E2A03F]/40 hover:border-[#E2A03F]/75 shadow-lg shadow-black/40",
             badgeColor: "text-[#E2A03F] border-[#E2A03F]/30",
             buttonBg: "bg-[#E2A03F] hover:bg-[#EEB04F] shadow-[#E2A03F]/30 text-slate-950 font-bold",
             pathColor: "text-[#E2A03F]/80",
@@ -8464,23 +8592,31 @@ const ToolsSection = () => {
             )
         },
         {
-            id: 'quick-3d',
-            url: '/tools/image-to-3d/',
-            title: "Spet's Quick 3D Studio",
-            badge: lang === 'pt' ? 'Gerador 3D Procedural' : 'Procedural 3D Generator',
-            icon: '/assets/icons/spet_sprites/paintbrush.png',
-            desc: t('tools.desc'),
-            openText: t('tools.openTool'),
-            accentBorder: "border-purple-500/30 hover:border-purple-400/60 shadow-[0_8px_30px_rgba(168,85,247,0.12)]",
-            badgeColor: "text-purple-400 border-purple-500/20",
-            buttonBg: "bg-purple-600 hover:bg-purple-500 shadow-purple-600/30",
-            pathColor: "text-purple-400/80",
-            tags: ['Three.js', 'WebGL 2.0', 'Procedural 3D', 'GLTF / GLB Exporter', 'PBR Shaders'],
+            id: 'reshade-studio',
+            archived: true,
+            url: '/tools/reshade-studio/',
+            title: t('tools.reshadeStudioTitle') || "Spet's ReShade Studio",
+            badge: t('tools.reshadeStudioBadge') || "Deterministic ReShade Preset & 3D LUT Studio (100% Math)",
+            icon: '/assets/icons/spet_sprites/crt_monitor.png',
+            desc: t('tools.reshadeStudioDesc') || "100% mathematical client-side workbench for generating ReShade 6.8.0 presets and 1024x32 3D LUTs via CIE LAB Reinhard statistical color transfer.",
+            statusNotice: {
+                label: { pt: 'Arquivada · Sem atualizações futuras', en: 'Archived · No future updates' },
+                note: {
+                    pt: 'Sem previsão de atualizações futuras; mantida online para uso normal.',
+                    en: 'No future updates planned; kept online for regular use.'
+                }
+            },
+            openText: t('tools.reshadeStudioOpen') || "Open ReShade Studio",
+            accentBorder: "border-[#E05A3A]/40 hover:border-[#E05A3A]/75 shadow-[0_8px_30px_rgba(224,90,58,0.14)]",
+            badgeColor: "text-[#FF9472] border-[#E05A3A]/30",
+            buttonBg: "bg-[#E05A3A] hover:bg-[#EC6443] shadow-[#E05A3A]/30 text-white font-bold",
+            pathColor: "text-[#FF9472]/80",
+            tags: ['CIE LAB Reinhard', '3D LUT (1024×32)', 'PSX RGB555 Dither', 'Anti-Piss Filter', 'ReShade 6.8.0 ZIP', 'HLSL Shaders (.fx)', 'Auto Game API DB'],
             preview: (
-                <div className="relative w-full aspect-video bg-[#040612] flex items-center justify-center overflow-hidden border-b border-white/[0.08] group">
+                <div className="relative w-full aspect-video bg-[#0B0F17] flex items-center justify-center overflow-hidden border-b border-white/[0.08] group">
                     <img
-                        src="/assets/tool_quick_3d_studio.png"
-                        alt="Spet's Quick 3D Studio"
+                        src="/assets/tool_reshade_studio.jpg"
+                        alt="Spet's ReShade Studio"
                         className="w-full h-full object-cover object-center transition-transform duration-300 group-hover:scale-105"
                         loading="lazy"
                     />
@@ -8488,6 +8624,79 @@ const ToolsSection = () => {
             )
         }
     ];
+
+    const activeTools = toolsList.filter((tool) => !tool.archived);
+    const archivedTools = toolsList.filter((tool) => tool.archived);
+
+    const renderToolCard = (tool) => (
+        <div
+            key={tool.id}
+            className={`glass-panel rounded-xl border ${tool.accentBorder} overflow-hidden transition-all duration-300 flex flex-col`}
+        >
+            {/* Visual Preview Header */}
+            <div className="w-full relative overflow-hidden shrink-0">
+                {tool.preview}
+            </div>
+
+            {/* Description & Action Body */}
+            <div className="p-4 sm:p-5 flex-1 flex flex-col justify-between bg-gradient-to-br from-white/[0.02] via-black/40 to-transparent">
+                <div>
+                    <div className={`text-[10px] font-mono font-semibold tracking-wider uppercase mb-1 flex items-center gap-1.5 ${tool.badgeColor.split(' ')[0]}`}>
+                        {tool.icon && (
+                            <img
+                                src={tool.icon}
+                                alt=""
+                                className="w-3.5 h-3.5 pixelated shrink-0 inline-block"
+                            />
+                        )}
+                        <span className="truncate">{tool.badge}</span>
+                    </div>
+
+                    <h3 className="text-base sm:text-lg font-bold text-white tracking-tight mb-1.5">
+                        {tool.title}
+                    </h3>
+
+                    <p className="text-xs text-slate-300 leading-relaxed mb-3.5">
+                        {tool.desc}
+                    </p>
+
+                    {tool.statusNotice && (
+                        <div className="mb-3.5 p-2.5 rounded-lg bg-amber-500/[0.08] border border-amber-500/25 text-[11px] leading-relaxed">
+                            <div className="font-mono font-semibold text-amber-300 uppercase tracking-wide text-[10px] mb-1">
+                                {tool.statusNotice.label[lang]}
+                            </div>
+                            <p className="text-slate-300">
+                                {tool.statusNotice.note[lang]}
+                            </p>
+                        </div>
+                    )}
+
+                    <div className="flex flex-wrap gap-1 mb-4">
+                        {tool.tags.map((tag, i) => (
+                            <span key={i} className={`text-[10px] font-mono px-1.5 py-0.5 rounded bg-white/[0.04] text-slate-200 border ${tool.badgeColor.split(' ')[1]}`}>
+                                {tag}
+                            </span>
+                        ))}
+                    </div>
+                </div>
+
+                <div className="pt-3 border-t border-white/[0.08] flex items-center justify-between gap-3">
+                    <a
+                        href={tool.url}
+                        className={`px-3.5 py-2 rounded-lg ${tool.buttonBg} text-[11px] font-semibold transition-colors shadow-md flex items-center gap-1.5 cursor-pointer shrink-0`}
+                    >
+                        <span>{tool.openText}</span>
+                        <i className="fas fa-arrow-right text-[9px]"></i>
+                    </a>
+
+                    <span className={`text-[10px] font-mono truncate ${tool.pathColor}`}>
+                        {tool.url}
+                    </span>
+                </div>
+
+            </div>
+        </div>
+    );
 
     return (
         <section id="tools" className="py-16 relative border-t border-white/[0.08]">
@@ -8502,74 +8711,50 @@ const ToolsSection = () => {
                     </p>
                 </div>
 
-                {/* All Tools 2x Per Row Compact Grid */}
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-                    {toolsList.map((tool) => (
-                        <div
-                            key={tool.id}
-                            className={`glass-panel rounded-xl border ${tool.accentBorder} overflow-hidden transition-all duration-300 flex flex-col`}
-                        >
-                            {/* Visual Preview Header */}
-                            <div className="w-full relative overflow-hidden shrink-0">
-                                {tool.preview}
-                            </div>
-
-                            {/* Description & Action Body */}
-                            <div className="p-4 sm:p-5 flex-1 flex flex-col justify-between bg-gradient-to-br from-white/[0.02] via-black/40 to-transparent">
-                                <div>
-                                    <div className={`text-[10px] font-mono font-semibold tracking-wider uppercase mb-1 flex items-center gap-1.5 ${tool.badgeColor.split(' ')[0]}`}>
-                                        {tool.icon && (
-                                            <img
-                                                src={tool.icon}
-                                                alt=""
-                                                className="w-3.5 h-3.5 pixelated shrink-0 inline-block"
-                                            />
-                                        )}
-                                        <span className="truncate">{tool.badge}</span>
-                                    </div>
-
-                                    <h3 className="text-base sm:text-lg font-bold text-white tracking-tight mb-1.5">
-                                        {tool.title}
-                                    </h3>
-
-                                    <p className="text-xs text-slate-300 leading-relaxed mb-3.5">
-                                        {tool.desc}
-                                    </p>
-
-                                    <div className="flex flex-wrap gap-1 mb-4">
-                                        {tool.tags.map((tag, i) => (
-                                            <span key={i} className={`text-[10px] font-mono px-1.5 py-0.5 rounded bg-white/[0.04] text-slate-200 border ${tool.badgeColor.split(' ')[1]}`}>
-                                                {tag}
-                                            </span>
-                                        ))}
-                                    </div>
-                                </div>
-
-                                <div className="pt-3 border-t border-white/[0.08] flex items-center justify-between gap-3">
-                                    <a
-                                        href={tool.url}
-                                        className={`px-3.5 py-2 rounded-lg ${tool.buttonBg} text-white text-[11px] font-semibold transition-colors shadow-md flex items-center gap-1.5 cursor-pointer shrink-0`}
-                                    >
-                                        <span>{tool.openText}</span>
-                                        <i className="fas fa-arrow-right text-[9px]"></i>
-                                    </a>
-
-                                    <span className={`text-[10px] font-mono truncate ${tool.pathColor}`}>
-                                        {tool.url}
-                                    </span>
-                                </div>
-
-                            </div>
-                        </div>
-                    ))}
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+                    {activeTools.map(renderToolCard)}
                 </div>
+
+                {archivedTools.length > 0 && (
+                    <div className="pt-2 space-y-5">
+                        <div className="flex justify-center sm:justify-start pt-4 border-t border-white/[0.08]">
+                            <button
+                                type="button"
+                                aria-expanded={showArchivedTools}
+                                aria-controls="archived-tools-grid"
+                                onClick={() => {
+                                    playSoftClick();
+                                    setShowArchivedTools((prev) => !prev);
+                                }}
+                                className="min-h-[44px] px-4 py-2.5 rounded-lg bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.12] hover:border-white/[0.25] text-slate-200 hover:text-white text-xs font-semibold font-mono transition-colors flex items-center gap-2 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                            >
+                                <i className={`fas ${showArchivedTools ? 'fa-chevron-up' : 'fa-chevron-down'} text-[10px] text-primary`}></i>
+                                <span>
+                                    {showArchivedTools
+                                        ? (lang === 'pt'
+                                            ? `Ocultar arquivadas (${archivedTools.length})`
+                                            : `Hide archived (${archivedTools.length})`)
+                                        : (lang === 'pt'
+                                            ? `Mostrar mais (${archivedTools.length})`
+                                            : `Show more (${archivedTools.length})`)}
+                                </span>
+                            </button>
+                        </div>
+
+                        {showArchivedTools && (
+                            <div id="archived-tools-grid" className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+                                {archivedTools.map(renderToolCard)}
+                            </div>
+                        )}
+                    </div>
+                )}
 
             </div>
         </section>
     );
 };
 
-// --- CONTACT SECTION ---
+// CONTACT SECTION
 const ContactSection = () => {
     const { t, lang } = useContext(LanguageContext);
     const [copied, setCopied] = useState(false);
@@ -8597,7 +8782,7 @@ const ContactSection = () => {
                 <div className="glass-panel rounded-xl p-5 sm:p-6 border border-white/[0.08] flex flex-col md:flex-row md:items-center justify-between gap-6">
                     <div className="flex flex-col sm:flex-row sm:items-center gap-6 md:gap-10">
                         <div>
-                            <div className="text-xs font-mono text-slate-500 uppercase tracking-wider mb-1.5 flex items-center gap-1.5">
+                            <div className="text-xs font-mono text-slate-400 uppercase tracking-wider mb-1.5 flex items-center gap-1.5">
                                 <img src="/assets/icons/spet_sprites/radio_tower.png" alt="" className="w-3.5 h-3.5 pixelated inline-block" />
                                 <span>{lang === 'pt' ? 'E-mail Direto' : 'Direct Email'}</span>
                             </div>
@@ -8610,7 +8795,7 @@ const ContactSection = () => {
                                 </a>
                                 <button
                                     onClick={handleCopyEmail}
-                                    className="px-2.5 py-1 text-xs font-medium rounded bg-white/[0.08] hover:bg-primary text-white transition-colors shrink-0"
+                                    className="px-2.5 py-1 text-xs font-medium rounded bg-white/[0.08] hover:bg-primary text-white hover:text-slate-950 transition-colors shrink-0"
                                     title={t('contact.copyEmail')}
                                 >
                                     <i className={`fas ${copied ? 'fa-check text-emerald-300' : 'fa-copy'} mr-1 text-[11px]`}></i>
@@ -8620,7 +8805,7 @@ const ContactSection = () => {
                         </div>
 
                         <div className="sm:pl-6 sm:border-l border-white/[0.08]">
-                            <div className="text-xs font-mono text-slate-500 uppercase tracking-wider mb-1.5 flex items-center gap-1.5">
+                            <div className="text-xs font-mono text-slate-400 uppercase tracking-wider mb-1.5 flex items-center gap-1.5">
                                 <img src="/assets/icons/spet_sprites/audio_speaker.png" alt="" className="w-3.5 h-3.5 pixelated inline-block" />
                                 <span>Discord</span>
                             </div>
@@ -8655,12 +8840,12 @@ const ContactSection = () => {
     );
 };
 
-// --- FOOTER: Preserves Exact Original Quote ---
+// FOOTER: Preserves Exact Original Quote
 const Footer = ({ onOpenEasterMenu, onNavigateHome, onNavigateJournal, onNavigatePrivacy, currentView }) => {
     const { t, lang } = useContext(LanguageContext);
 
     return (
-        <footer className="py-12 border-t border-white/[0.08] bg-[#030303] text-center text-xs text-slate-500 relative">
+        <footer className="py-12 border-t border-white/[0.08] bg-[#030303] text-center text-xs text-slate-400 relative">
             <div className="max-w-4xl mx-auto px-6 space-y-6">
                 
                 {/* Brand & Nav */}
@@ -8679,18 +8864,18 @@ const Footer = ({ onOpenEasterMenu, onNavigateHome, onNavigateJournal, onNavigat
                     <p className="text-slate-400 font-semibold text-xs flex items-center justify-center">
                         <span>{t('footer.hint')}</span>
                     </p>
-                    <p className="text-slate-500 italic max-w-lg mx-auto text-[11px] leading-relaxed">
+                    <p className="text-slate-400 italic max-w-lg mx-auto text-[11px] leading-relaxed">
                         "{t('footer.joke')}"
                     </p>
                 </div>
 
 
-                <div className="pt-3 text-slate-600 text-[11px]">
+                <div className="pt-3 text-slate-400 text-[11px]">
                     {t('footer.rights')}
                 </div>
 
                 {/* 3D Asset Credits Section */}
-                <div className="pt-4 mt-6 border-t border-white/[0.06] text-[10px] text-slate-500 space-y-1 pb-4">
+                <div className="pt-4 mt-6 border-t border-white/[0.06] text-[10px] text-slate-400 space-y-1 pb-4">
                     <p className="font-semibold text-slate-400 mb-1.5 uppercase tracking-widest text-[9px]">3D Asset Credits & Attributes</p>
                     <p>"SkyBox In The Cloud" by <a href="https://skfb.ly/oIINq" target="_blank" rel="noopener noreferrer" className="text-primary/70 hover:text-primary transition-colors underline decoration-primary/30 underline-offset-2">Paul</a></p>
                     <p>Purple Sky Space by <a href="https://sketchfab.com/alexandr.melas" target="_blank" rel="noopener noreferrer" className="text-primary/70 hover:text-primary transition-colors underline decoration-primary/30 underline-offset-2">Aliaksandr.melas</a></p>
@@ -8704,7 +8889,7 @@ const Footer = ({ onOpenEasterMenu, onNavigateHome, onNavigateJournal, onNavigat
             </div>
         
                     <div className="mt-4 text-center">
-                        <p className="text-[10px] text-slate-500">
+                        <p className="text-[10px] text-slate-400">
                             {lang === 'pt' ? 'Ao navegar neste site, você concorda com a nossa ' : 'By browsing this site, you accept our '}
                             <a
                                 href="/privacy.html"
@@ -8723,10 +8908,16 @@ const Footer = ({ onOpenEasterMenu, onNavigateHome, onNavigateJournal, onNavigat
     );
 };
 
-// --- RESUME (CV) VIEWER MODAL (NO LOCATION) ---
+// RESUME (CV) VIEWER MODAL (NO LOCATION)
 const ResumeModal = ({ isOpen, onClose }) => {
     const { t, lang } = useContext(LanguageContext);
     const [copiedATS, setCopiedATS] = useState(false);
+    useEffect(() => {
+        if (!isOpen) return;
+        const onKey = (e) => { if (e.key === 'Escape') { e.preventDefault(); onClose(); } };
+        window.addEventListener('keydown', onKey);
+        return () => window.removeEventListener('keydown', onKey);
+    }, [isOpen, onClose]);
     if (!isOpen) return null;
 
     const downloadFile = (content, fileName, mimeType) => {
@@ -8764,7 +8955,7 @@ Bacharelado em Ciência da Computação (Ensino Superior)
 EXPERIÊNCIA PROFISSIONAL
 ============================================================
 1. Analista de Testes Manuais QA | Converting Minds (Sparky Rush: Purrils in Pawsville - Steam)
-Período: 2025 - Presente
+Período: 2025 - Dez 2026
 - Atuação técnica no ciclo de QA do jogo comercial 3D 'Sparky Rush', publicado na Steam pela Converting Minds.
 - Identificação, reprodução rigorosa e documentação detalhada de mais de 50 bugs críticos de física, renderização e lógica de gameplay.
 - Análise dedutiva de código em Unity (C#) auxiliando a equipe central de desenvolvimento a diagnosticar causas-raiz e mitigar regressões.
@@ -8829,7 +9020,7 @@ Bachelor's Degree in Computer Science (Higher Education)
 PROFESSIONAL EXPERIENCE
 ============================================================
 1. Manual QA Analyst & Tester | Converting Minds (Sparky Rush: Purrils in Pawsville - Steam)
-Period: 2025 - Present
+Period: 2025 - Dec 2026
 - Technical QA Analyst for the 3D platformer 'Sparky Rush', published commercially on Steam by Converting Minds.
 - Systematically discovered, isolated, reliably reproduced, and documented 50+ critical bugs across physics, graphics, and gameplay logic.
 - Conducted deductive code analysis in Unity (C#) assisting the core development team in diagnosing root causes and preventing regressions.
@@ -8899,7 +9090,7 @@ Engenheiro de software e jogos focado em C/C++, C#, Python e TypeScript com espe
 ## EXPERIÊNCIA PROFISSIONAL
 
 ### 1. Analista de Testes Manuais QA | Converting Minds (Sparky Rush: Purrils in Pawsville - Steam)
-*Período: 2025 - Presente*
+*Período: 2025 - Dez 2026*
 - Atuação técnica no ciclo de QA do jogo comercial 3D 'Sparky Rush', publicado na Steam pela Converting Minds.
 - Identificação, reprodução rigorosa e documentação detalhada de mais de 50 bugs críticos de física, renderização e lógica de gameplay.
 - Análise dedutiva de código em Unity (C#) auxiliando a equipe central de desenvolvimento a diagnosticar causas-raiz e mitigar regressões.
@@ -8967,7 +9158,7 @@ Software and game engineer specializing in C/C++, C#, Python, and TypeScript wit
 ## PROFESSIONAL EXPERIENCE
 
 ### 1. Manual QA Analyst & Tester | Converting Minds (Sparky Rush: Purrils in Pawsville - Steam)
-*Period: 2025 - Present*
+*Period: 2025 - Dec 2026*
 - Technical QA Analyst for the 3D platformer 'Sparky Rush', published commercially on Steam by Converting Minds.
 - Systematically discovered, isolated, reliably reproduced, and documented 50+ critical bugs across physics, graphics, and gameplay logic.
 - Conducted deductive code analysis in Unity (C#) assisting the core development team in diagnosing root causes and preventing regressions.
@@ -9037,7 +9228,7 @@ Software and game engineer specializing in C/C++, C#, Python, and TypeScript wit
                 '<div class="exp-header">Bacharelado em Ciência da Computação<span class="exp-date">Ensino Superior</span></div>\n<div class="clear"></div>\n' +
                 '<p>Ênfase em Arquitetura de Software, Algoritmos e Estruturas de Dados, Sistemas Operacionais, Compiladores e Segurança da Informação.</p>\n' +
                 '<h2>Experiência Profissional</h2>\n' +
-                '<div class="exp-item">\n<div class="exp-header">Analista de Testes Manuais QA · Converting Minds (Sparky Rush: Purrils in Pawsville - Steam)<span class="exp-date">2025 - Presente</span></div>\n<div class="clear"></div>\n' +
+                '<div class="exp-item">\n<div class="exp-header">Analista de Testes Manuais QA · Converting Minds (Sparky Rush: Purrils in Pawsville - Steam)<span class="exp-date">2025 - Dez 2026</span></div>\n<div class="clear"></div>\n' +
                 '<ul>\n<li>Atuação técnica no ciclo de QA do jogo comercial 3D Sparky Rush, publicado na Steam pela Converting Minds.</li>\n' +
                 '<li>Identificação, reprodução rigorosa e documentação de mais de 50 bugs críticos de física, renderização e lógica de gameplay.</li>\n' +
                 '<li>Análise dedutiva de código em Unity (C#) auxiliando a equipe central a diagnosticar causas-raiz e mitigar regressões.</li>\n' +
@@ -9094,7 +9285,7 @@ Software and game engineer specializing in C/C++, C#, Python, and TypeScript wit
             '<div class="exp-header">Bachelor\'s Degree in Computer Science<span class="exp-date">Higher Education</span></div>\n<div class="clear"></div>\n' +
             '<p>Emphasis on Software Architecture, Algorithms & Data Structures, Operating Systems, Compilers, and Information Security.</p>\n' +
             '<h2>Professional Experience</h2>\n' +
-            '<div class="exp-item">\n<div class="exp-header">Manual QA Analyst & Tester · Converting Minds (Sparky Rush: Purrils in Pawsville - Steam)<span class="exp-date">2025 - Present</span></div>\n<div class="clear"></div>\n' +
+            '<div class="exp-item">\n<div class="exp-header">Manual QA Analyst & Tester · Converting Minds (Sparky Rush: Purrils in Pawsville - Steam)<span class="exp-date">2025 - Dec 2026</span></div>\n<div class="clear"></div>\n' +
             '<ul>\n<li>Technical QA Analyst for the 3D platformer Sparky Rush, published commercially on Steam by Converting Minds.</li>\n' +
             '<li>Systematically discovered, isolated, reliably reproduced, and documented 50+ critical bugs across physics, graphics, and gameplay logic.</li>\n' +
             '<li>Conducted deductive code analysis in Unity (C#) assisting the core development team in diagnosing root causes and preventing regressions.</li>\n' +
@@ -9156,7 +9347,7 @@ Software and game engineer specializing in C/C++, C#, Python, and TypeScript wit
                 '<div class="exp-header">Bacharelado em Ciência da Computação<span class="exp-date">Ensino Superior</span></div>\n<div class="clear"></div>\n' +
                 '<p>Ênfase em Arquitetura de Software, Algoritmos e Estruturas de Dados, Sistemas Operacionais, Compiladores e Segurança da Informação.</p>\n' +
                 '<h2>Experiência Profissional</h2>\n' +
-                '<div class="exp-item">\n<div class="exp-header">Analista de Testes Manuais QA · Converting Minds (Sparky Rush: Purrils in Pawsville - Steam)<span class="exp-date">2025 - Presente</span></div>\n<div class="clear"></div>\n' +
+                '<div class="exp-item">\n<div class="exp-header">Analista de Testes Manuais QA · Converting Minds (Sparky Rush: Purrils in Pawsville - Steam)<span class="exp-date">2025 - Dez 2026</span></div>\n<div class="clear"></div>\n' +
                 '<ul>\n<li>Atuação técnica no ciclo de QA do jogo comercial 3D Sparky Rush, publicado na Steam pela Converting Minds.</li>\n' +
                 '<li>Identificação, reprodução rigorosa e documentação de mais de 50 bugs críticos de física, renderização e lógica de gameplay.</li>\n' +
                 '<li>Análise dedutiva de código em Unity (C#) auxiliando a equipe central a diagnosticar causas-raiz e mitigar regressões.</li>\n' +
@@ -9216,7 +9407,7 @@ Software and game engineer specializing in C/C++, C#, Python, and TypeScript wit
             '<div class="exp-header">Bachelor\'s Degree in Computer Science<span class="exp-date">Higher Education</span></div>\n<div class="clear"></div>\n' +
             '<p>Emphasis on Software Architecture, Algorithms & Data Structures, Operating Systems, Compilers, and Information Security.</p>\n' +
             '<h2>Professional Experience</h2>\n' +
-            '<div class="exp-item">\n<div class="exp-header">Manual QA Analyst & Tester · Converting Minds (Sparky Rush: Purrils in Pawsville - Steam)<span class="exp-date">2025 - Present</span></div>\n<div class="clear"></div>\n' +
+            '<div class="exp-item">\n<div class="exp-header">Manual QA Analyst & Tester · Converting Minds (Sparky Rush: Purrils in Pawsville - Steam)<span class="exp-date">2025 - Dec 2026</span></div>\n<div class="clear"></div>\n' +
             '<ul>\n<li>Technical QA Analyst for the 3D platformer Sparky Rush, published commercially on Steam by Converting Minds.</li>\n' +
             '<li>Systematically discovered, isolated, reliably reproduced, and documented 50+ critical bugs across physics, graphics, and gameplay logic.</li>\n' +
             '<li>Conducted deductive code analysis in Unity (C#) assisting the core development team in diagnosing root causes and preventing regressions.</li>\n' +
@@ -9331,8 +9522,8 @@ Software and game engineer specializing in C/C++, C#, Python, and TypeScript wit
     };
 
     return (
-        <div className="fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-4 sm:p-6 overflow-y-auto">
-            <div className="bg-[#050505]/95 backdrop-blur-xl border border-white/[0.12] rounded-2xl max-w-3xl w-full max-h-[92vh] overflow-y-auto shadow-2xl p-6 sm:p-10 relative text-slate-200">
+        <div onClick={(e) => { if (e.target === e.currentTarget) onClose(); }} className="fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-4 sm:p-6 overflow-y-auto">
+            <div role="dialog" aria-modal="true" aria-label="Resume" className="bg-[#050505]/95 border border-white/[0.12] rounded-2xl max-w-3xl w-full max-h-[92vh] overflow-y-auto shadow-2xl p-6 sm:p-10 relative text-slate-200">
                 
                 {/* Header Actions */}
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-white/[0.08] mb-6 gap-3">
@@ -9344,7 +9535,7 @@ Software and game engineer specializing in C/C++, C#, Python, and TypeScript wit
 
                         <button
                             onClick={handlePrint}
-                            className="px-3 py-1.5 text-xs font-medium rounded-lg bg-primary hover:bg-primaryHover text-white shadow-sm shadow-primary/25 transition-all flex items-center gap-1.5 cursor-pointer"
+                            className="px-3 py-1.5 text-xs font-semibold rounded-lg bg-primary hover:bg-primaryHover text-slate-950 shadow-sm shadow-primary/25 transition-all flex items-center gap-1.5 cursor-pointer"
                             title={lang === 'pt' ? 'Imprimir ou Salvar como PDF' : 'Print or Save as PDF'}
                         >
                             <i className="fas fa-file-pdf"></i>
@@ -9460,7 +9651,7 @@ Software and game engineer specializing in C/C++, C#, Python, and TypeScript wit
                                     <strong className="text-white font-semibold">
                                         {lang === 'pt' ? 'Analista de Testes Manuais QA' : 'Manual QA Analyst'} · Converting Minds (Sparky Rush)
                                     </strong>
-                                    <span className="font-mono text-primary font-bold">{lang === 'pt' ? '2025 - Presente' : '2025 - Present'}</span>
+                                    <span className="font-mono text-primary font-bold">{lang === 'pt' ? '2025 - Dez 2026' : '2025 - Dec 2026'}</span>
                                 </div>
                                 <ul className="text-xs text-slate-300 list-disc pl-4 space-y-1 mt-1">
                                     <li>{lang === 'pt' ? 'Identificação e reprodução de mais de 50 bugs críticos de física, renderização e lógica de gameplay.' : 'Discovered and documented 50+ critical bugs across physics, graphics, and gameplay logic.'}</li>
@@ -9526,10 +9717,16 @@ Software and game engineer specializing in C/C++, C#, Python, and TypeScript wit
     );
 };
 
-// --- EASTER EGG VAULT (Quake 1, COD Zombies) ---
+// EASTER EGG VAULT (Quake 1, COD Zombies)
 // Replaced broken Doom with Quake (https://www.netquake.io/quake)
 const EasterEggModal = ({ activeGame, onClose, onSelectGame }) => {
     const { t, lang } = useContext(LanguageContext);
+    useEffect(() => {
+        if (activeGame !== 'sign' && activeGame !== 'menu') return;
+        const onKey = (e) => { if (e.key === 'Escape') { e.preventDefault(); onClose(); } };
+        window.addEventListener('keydown', onKey);
+        return () => window.removeEventListener('keydown', onKey);
+    }, [activeGame, onClose]);
 
     if (!activeGame) return null;
 
@@ -9537,21 +9734,26 @@ const EasterEggModal = ({ activeGame, onClose, onSelectGame }) => {
     
     if (activeGame === 'sign') {
         return (
-            <div className="fixed inset-0 z-50 bg-black/90 backdrop-blur-sm flex items-center justify-center p-4">
-                <div className="relative max-w-3xl w-full flex flex-col items-center">
+            <div onClick={(e) => { if (e.target === e.currentTarget) onClose(); }} className="fixed inset-0 z-50 bg-black/90 backdrop-blur-sm flex items-center justify-center p-4">
+                <div role="dialog" aria-modal="true" aria-label="Easter Egg Sign" className="relative max-w-3xl w-full flex flex-col items-center">
                     <button
+                        type="button"
+                        aria-label="Close"
                         onClick={onClose}
-                        className="absolute -top-12 right-0 w-10 h-10 rounded-full bg-white/[0.08] text-white hover:bg-white/[0.15] flex items-center justify-center transition-colors text-xl"
+                        className="absolute -top-12 right-0 w-11 h-11 rounded-full bg-white/[0.08] text-white hover:bg-white/[0.15] flex items-center justify-center transition-colors text-xl"
                     >
                         <i className="fas fa-times"></i>
                     </button>
                     <img 
                         src="data:image/jpeg;base64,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" 
                         alt="No Easter Eggs" 
-                        className="w-full h-auto rounded-xl cursor-pointer hover:scale-[1.02] transition-transform shadow-2xl border border-white/[0.1]"
+                        role="button"
+                        tabIndex={0}
+                        onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onSelectGame('menu'); } }}
+                        className="w-full h-auto rounded-xl cursor-pointer hover:scale-[1.02] transition-transform shadow-2xl border border-white/[0.1] focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                         onClick={() => onSelectGame('menu')}
                     />
-                    <p className="text-slate-400 mt-4 text-sm animate-pulse">Click the sign to reveal secrets...</p>
+                    <p className="text-slate-400 mt-4 text-sm">Click the sign to reveal secrets...</p>
                 </div>
             </div>
         );
@@ -9559,11 +9761,13 @@ const EasterEggModal = ({ activeGame, onClose, onSelectGame }) => {
 
     if (activeGame === 'menu') {
         return (
-            <div className="fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-4">
-                <div className="bg-[#050505]/95 backdrop-blur-xl border border-white/[0.12] rounded-2xl max-w-sm w-full p-6 shadow-2xl relative text-center">
+            <div onClick={(e) => { if (e.target === e.currentTarget) onClose(); }} className="fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-4">
+                <div role="dialog" aria-modal="true" aria-label="Easter Egg Menu" className="bg-[#050505]/95 border border-white/[0.12] rounded-2xl max-w-sm w-full p-6 shadow-2xl relative text-center">
                     <button
+                        type="button"
+                        aria-label="Close"
                         onClick={onClose}
-                        className="absolute top-4 right-4 text-slate-400 hover:text-white text-sm"
+                        className="absolute top-3 right-3 w-11 h-11 sm:w-8 sm:h-8 flex items-center justify-center rounded text-slate-400 hover:text-white text-sm"
                     >
                         <i className="fas fa-times"></i>
                     </button>
@@ -9653,19 +9857,19 @@ const EasterEggModal = ({ activeGame, onClose, onSelectGame }) => {
     } else if (activeGame === 'doom_e1m1') {
         persistDoomMode('e1m1');
         iframeSrc = '/easter eggs/Delicia Mod/delicia_doom.html?mode=e1m1#e1m1';
-        gameTitle = 'The Ultimate DOOM — E1M1: Hangar [Phobos] (UZDoom)';
+        gameTitle = 'The Ultimate DOOM - E1M1: Hangar [Phobos] (UZDoom)';
     } else if (activeGame === 'doom_e2m1') {
         persistDoomMode('e2m1');
         iframeSrc = '/easter eggs/Delicia Mod/delicia_doom.html?mode=e2m1#e2m1';
-        gameTitle = 'The Ultimate DOOM — E2M1: Deimos Anomaly [Deimos] (UZDoom)';
+        gameTitle = 'The Ultimate DOOM - E2M1: Deimos Anomaly [Deimos] (UZDoom)';
     } else if (activeGame === 'doom_2') {
         persistDoomMode('doom2');
         iframeSrc = '/easter eggs/Delicia Mod/delicia_doom.html?mode=doom2#doom2';
-        gameTitle = 'DOOM II: Hell on Earth — MAP01: Entryway [Earth] (UZDoom)';
+        gameTitle = 'DOOM II: Hell on Earth - MAP01: Entryway [Earth] (UZDoom)';
     }
 
     return (
-        <div className="fixed inset-0 z-[120] bg-black/95 flex flex-col">
+        <div role="dialog" aria-modal="true" aria-label={gameTitle} className="fixed inset-0 z-[120] bg-black/95 flex flex-col">
             {/* Top Bar for Game */}
             <div className="h-12 bg-[#050505]/95 backdrop-blur-md border-b border-white/[0.1] px-4 flex items-center justify-between shrink-0">
                 <div className="flex items-center gap-2 text-sm font-bold text-white font-mono">
@@ -9707,7 +9911,7 @@ const EasterEggModal = ({ activeGame, onClose, onSelectGame }) => {
     );
 };
 
-// --- PREFERENCES & SETTINGS MODAL ---
+// PREFERENCES & SETTINGS MODAL
 const SettingsModal = ({
     isOpen,
     onClose,
@@ -9718,6 +9922,13 @@ const SettingsModal = ({
     setLang,
     isGalaxyMapActive = false
 }) => {
+    useEffect(() => {
+        if (!isOpen) return;
+        const onKey = (e) => { if (e.key === 'Escape') { e.preventDefault(); onClose(); } };
+        window.addEventListener('keydown', onKey);
+        return () => window.removeEventListener('keydown', onKey);
+    }, [isOpen, onClose]);
+
     if (!isOpen) return null;
 
     const t = (key) => {
@@ -9750,8 +9961,8 @@ const SettingsModal = ({
     );
 
     return (
-        <div className="fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
-            <div className="bg-[#050505]/95 backdrop-blur-xl border border-white/[0.12] rounded-xl max-w-lg w-full shadow-2xl overflow-hidden font-sans text-slate-200 my-auto max-h-[92vh] flex flex-col">
+        <div onClick={(e) => { if (e.target === e.currentTarget) onClose(); }} className="fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
+            <div role="dialog" aria-modal="true" aria-label={t('settings.title')} className="bg-[#050505]/95 border border-white/[0.12] rounded-xl max-w-lg w-full shadow-2xl overflow-hidden font-sans text-slate-200 my-auto max-h-[92vh] flex flex-col">
                 
                 {/* Header */}
                 <div className="px-5 py-3.5 border-b border-white/[0.08] flex items-center justify-between bg-black/60 shrink-0">
@@ -9762,8 +9973,9 @@ const SettingsModal = ({
                         </h3>
                     </div>
                     <button
+                        type="button"
                         onClick={onClose}
-                        className="w-7 h-7 rounded text-slate-400 hover:text-white hover:bg-white/[0.08] flex items-center justify-center transition-colors"
+                        className="w-11 h-11 sm:w-7 sm:h-7 rounded text-slate-400 hover:text-white hover:bg-white/[0.08] flex items-center justify-center transition-colors"
                         aria-label="Close"
                     >
                         <i className="fas fa-times text-xs"></i>
@@ -9791,7 +10003,7 @@ const SettingsModal = ({
                                     onClick={() => { onUpdateSetting('defaultLang', 'pt'); setLang('pt'); }}
                                     className={`px-3 py-1 rounded text-xs font-mono font-medium transition-colors ${
                                         (settings.defaultLang === 'pt' || settings.defaultLanguage === 'pt')
-                                            ? 'bg-primary text-white shadow-sm'
+                                            ? 'bg-primary text-slate-950 font-bold shadow-sm'
                                             : 'text-slate-400 hover:text-white'
                                     }`}
                                 >
@@ -9802,7 +10014,7 @@ const SettingsModal = ({
                                     onClick={() => { onUpdateSetting('defaultLang', 'en'); setLang('en'); }}
                                     className={`px-3 py-1 rounded text-xs font-mono font-medium transition-colors ${
                                         (settings.defaultLang === 'en' || settings.defaultLanguage === 'en')
-                                            ? 'bg-primary text-white shadow-sm'
+                                            ? 'bg-primary text-slate-950 font-bold shadow-sm'
                                             : 'text-slate-400 hover:text-white'
                                     }`}
                                 >
@@ -10110,33 +10322,32 @@ const SettingsModal = ({
                                 ariaLabel={t('settings.easterSign')}
                             />
                         </div>
+
+                        {/* Reset Defaults Row */}
+                        <div className="flex items-center justify-between py-2.5 pt-3">
+                            <div className="font-medium text-slate-200">{t('settings.reset')}</div>
+                            <button
+                                type="button"
+                                onClick={onResetDefaults}
+                                className="px-3 py-1.5 rounded-md bg-white/[0.05] hover:bg-white/[0.1] border border-white/[0.1] text-xs text-slate-300 hover:text-white flex items-center gap-1.5 transition-colors cursor-pointer"
+                            >
+                                <i className="fas fa-rotate-left text-[10px]"></i>
+                                <span>{lang === 'pt' ? 'Restaurar' : 'Reset'}</span>
+                            </button>
+                        </div>
                     </div>
 
                 </div>
 
                 {/* Footer */}
-                <div className="px-5 py-3 bg-[#0e1424] border-t border-slate-800 flex items-center justify-between shrink-0">
+                <div className="px-5 py-3 bg-[#0e1424] border-t border-slate-800 flex items-center justify-end shrink-0">
                     <button
                         type="button"
-                        onClick={onResetDefaults}
-                        className="text-xs text-slate-400 hover:text-white flex items-center gap-1.5 transition-colors p-1"
+                        onClick={onClose}
+                        className="px-3.5 py-1.5 rounded-md bg-white/[0.08] hover:bg-white/[0.15] border border-white/[0.1] text-white text-xs font-medium transition-colors"
                     >
-                        <i className="fas fa-rotate-left text-[10px]"></i>
-                        <span>{t('settings.reset')}</span>
+                        {t('settings.close')}
                     </button>
-                    <div className="flex items-center gap-3">
-                        <div className="flex items-center gap-1.5 text-[11px] text-slate-400">
-                            <span className="w-1.5 h-1.5 rounded-full bg-primary"></span>
-                            <span>{t('settings.savedLocally')}</span>
-                        </div>
-                        <button
-                            type="button"
-                            onClick={onClose}
-                            className="px-3.5 py-1.5 rounded-md bg-white/[0.08] hover:bg-white/[0.15] border border-white/[0.1] text-white text-xs font-medium transition-colors"
-                        >
-                            {t('settings.close')}
-                        </button>
-                    </div>
                 </div>
 
             </div>
@@ -10144,7 +10355,7 @@ const SettingsModal = ({
     );
 };
 
-// --- INTERACTIVE TERMINAL CLI (SpetTerm) ---
+// INTERACTIVE TERMINAL CLI (SpetTerm)
 const TerminalModal = ({ isOpen, onClose, onOpenCV, onOpenEaster, onMusicCommand, activeMusicTrack, onOpenSettings, onOpen3DViewer, onNavigateJournal, initialMessage, isGalaxyMapActive }) => {
     const [history, setHistory] = useState(() => {
         const base = [
@@ -10171,6 +10382,13 @@ const TerminalModal = ({ isOpen, onClose, onOpenCV, onOpenEaster, onMusicCommand
     useEffect(() => {
         if (bottomRef.current) bottomRef.current.scrollIntoView({ behavior: 'smooth' });
     }, [history]);
+
+    useEffect(() => {
+        if (!isOpen) return;
+        const onKey = (e) => { if (e.key === 'Escape') { e.preventDefault(); onClose(); } };
+        window.addEventListener('keydown', onKey);
+        return () => window.removeEventListener('keydown', onKey);
+    }, [isOpen, onClose]);
 
     if (!isOpen) return null;
 
@@ -10212,17 +10430,17 @@ const TerminalModal = ({ isOpen, onClose, onOpenCV, onOpenEaster, onMusicCommand
             const track = onMusicCommand ? onMusicCommand('me', 0) : null;
             newHistory.push({
                 type: 'output',
-                text: `[ALLIANCE NETWORK // N7 SPECTRE TERMINAL — COMMANDER SHEPARD]
+                text: `[ALLIANCE NETWORK // N7 SPECTRE TERMINAL - COMMANDER SHEPARD]
 ============================================================
-"Does this unit have a soul?" — Keelah se'lai, BioWare (1995–2026)
+"Does this unit have a soul?" - Keelah se'lai, BioWare (1995–2026)
 
 Em tributo à BioWare e à trilogia Mass Effect:
 • Todo o design visual do spet01.dev (paleta de cores, HUD de telemetria, áudio procedural Web Audio API e atmosfera espacial) foi profundamente inspirado em Mass Effect.
 • Construímos até mesmo um GALAXY MAP 3D interativo imitando o mapa galáctico da SSV Normandy SR-2! (Pressione [Q] ou digite '/galaxymap' para explorar).
 • Leia a entrada especial de tributo no Technical Journal:
-  ➔ /journal/Tribute-To-BioWare-And-Mass-Effect/
+  -> /journal/Tribute-To-BioWare-And-Mass-Effect/
 
-[🎵 N7 OST JUKEBOX INITIALIZED — 13 CLASSIC TRACKS]:
+[~♪~] N7 OST JUKEBOX INITIALIZED - 13 CLASSIC TRACKS]:
 ▶ Playing: "${track ? track.title : 'Uncharted Worlds (Galaxy Map Theme)'}"
   Game: ${track ? track.game : 'Mass Effect'} (${track ? track.year : '2007'}) · Composer: ${track ? track.composer : 'Jack Wall & Sam Hulick'}
   Inclui: Uncharted Worlds (Galaxy Map), Leaving Earth, The Illusive Man, Suicide Mission, Vigil, An End Once and For All, Normandy, M4 Part II & mais!
@@ -10294,9 +10512,9 @@ Em tributo à BioWare e à trilogia Mass Effect:
             if (nextState) {
                 newHistory.push({
                     type: 'output',
-                    text: `[🚀🐔 SPACE CHICKEN PROTOCOL ENGAGED! 🐔🚀]
+                    text: `[~*~ SPACE CHICKEN PROTOCOL ENGAGED! ~*~]
    \\
-    \\   🐔
+    \\
      \\  (o>
      \\\\_//)
       \\_/_)
@@ -10304,7 +10522,7 @@ Em tributo à BioWare e à trilogia Mass Effect:
 
 BWAAAWK! Cosmic anomaly engaged!
 All cosmic asteroids in the 3D space background have transformed into Space Chickens!
-Look at the deep space canvas — interstellar chickens are now tumbling through the void!
+Look at the deep space canvas: interstellar chickens are now tumbling through the void!
 
 Quick Commands:
 • Type 'MORE' for critical poultry overload (spinning Chicken Moon)!
@@ -10316,7 +10534,7 @@ Quick Commands:
                 window.dispatchEvent(new CustomEvent('spet:moon-chicken-toggle', { detail: { enabled: false } }));
                 newHistory.push({
                     type: 'output',
-                    text: `[🪨 Asteroids & Moon Restored]
+                    text: `[#] Asteroids & Moon Restored
 Space chickens safely returned to the coop. Classic asteroid field and lunar orbit resumed.`
                 });
             }
@@ -10367,9 +10585,9 @@ Space chickens safely returned to the coop. Classic asteroid field and lunar orb
             if (nextMoonState) {
                 newHistory.push({
                     type: 'output',
-                    text: `[🌕🐔 CRITICAL OVERLOAD: THE MOON IS NOW A SPINNING MEGA CHICKEN! 🐔🌕]
+                    text: `[(*) CRITICAL OVERLOAD: THE MOON IS NOW A SPINNING MEGA CHICKEN! (*)]
    \\
-    \\   🐔  *BWAAAAAAAWK!!*
+    \\       *BWAAAAAAAWK!!*
      \\  (O>
      \\\\_//)
       \\_/_)
@@ -10386,7 +10604,7 @@ Commands:
             } else {
                 newHistory.push({
                     type: 'output',
-                    text: `[🌕 Moon Restored]
+                    text: `[(*)] Moon Restored
 Celestial Mega-Chicken recalled. Natural lunar orbit and gravitational tides restored.`
                 });
             }
@@ -10483,7 +10701,7 @@ Celestial Mega-Chicken recalled. Natural lunar orbit and gravitational tides res
             if (nextDeliciaState) {
                 newHistory.push({
                     type: 'output',
-                    text: `[🍊 AI QUE DELÍCIA, CARA! 🍊]
+                    text: `[(O) AI QUE DELÍCIA, CARA! (O)]
    \\
     \\   ( ͡° ͜ʖ ͡°)  *ERA ESSA A PEÇA QUE VOCÊ QUERIA?*
 
@@ -10500,7 +10718,7 @@ Comandos secretos:
             } else {
                 newHistory.push({
                     type: 'output',
-                    text: `[🌕 Gravidade & Órbita Lunar Restauradas]
+                    text: `[(*)] Gravidade & Órbita Lunar Restauradas
 O suco de laranja acabou! A lua e os asteroides retornaram à órbita natural. Trilha sonora finalizada.`
                 });
             }
@@ -10550,16 +10768,16 @@ O suco de laranja acabou! A lua e os asteroides retornaram à órbita natural. T
             if (nextMarsState) {
                 newHistory.push({
                     type: 'output',
-                    text: `[🔴 UAC MARS TELEMETRY ONLINE — RIP AND TEAR! 🔴]
+                    text: `[(O) UAC MARS TELEMETRY ONLINE - RIP AND TEAR!]
 ============================================================
 • PLANETARY SHIFT : A Lua transformou-se em MARTE com Phobos e Deimos em órbita!
 • SECTOR EARTH    : A TERRA (com a Lua orbitando) surgiu no setor direito!
 • TETHER UNIT     : O astronauta do foguete transformou-se no DOOM SLAYER!
 
-[🎮 INTERACTIVE ORBITAL LAUNCHERS (UZDoom WebAssembly)]:
-• Clique em PHOBOS (lua de Marte) ➔ Inicia DOOM (E1M1: Hangar)
-• Clique em DEIMOS (lua de Marte) ➔ Inicia DOOM (E2M1: Deimos Anomaly)
-• Clique na TERRA (setor direito) ➔ Inicia DOOM II: Hell on Earth (MAP01)
+[[+=+] INTERACTIVE ORBITAL LAUNCHERS (UZDoom WebAssembly)]:
+• Clique em PHOBOS (lua de Marte) -> Inicia DOOM (E1M1: Hangar)
+• Clique em DEIMOS (lua de Marte) -> Inicia DOOM (E2M1: Deimos Anomaly)
+• Clique na TERRA (setor direito) -> Inicia DOOM II: Hell on Earth (MAP01)
   (Os IWADs são baixados sob demanda e salvos no cache IndexedDB do navegador)
 
 Comandos extras:
@@ -10569,7 +10787,7 @@ Comandos extras:
             } else {
                 newHistory.push({
                     type: 'output',
-                    text: `[🌕 UAC Mars Telemetry Offline]
+                    text: `[(*)] UAC Mars Telemetry Offline
 Órbita lunar padrão e astronauta restaurados.`
                 });
             }
@@ -10696,7 +10914,7 @@ CLI Controls: 'music next', 'music prev', 'music random', 'music ff', 'music cod
 [6]  Cold War (Main Theme) - Call of Duty: Black Ops Cold War (2020)
 [7]  Infinite Warfare (Main Theme) - Call of Duty: Infinite Warfare (2016)
 
-=== [MASS EFFECT TRILOGY OST — BIOWARE TRIBUTE (13 Tracks)] ===
+=== [MASS EFFECT TRILOGY OST - BIOWARE TRIBUTE (13 Tracks)] ===
 [1]  Uncharted Worlds (Galaxy Map Theme) - Mass Effect (2007)
 [2]  Leaving Earth - Mass Effect 3 (2012)
 [3]  The Illusive Man - Mass Effect 2 (2010)
@@ -10894,8 +11112,8 @@ Scripting: Python, PowerShell, Electron, Git`
     };
 
     return (
-        <div className="fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-4">
-            <div className="bg-[#050505]/95 backdrop-blur-xl border border-white/[0.12] rounded-xl max-w-xl w-full h-[400px] shadow-2xl flex flex-col overflow-hidden font-mono text-xs">
+        <div onClick={(e) => { if (e.target === e.currentTarget) onClose(); }} className="fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-4">
+            <div role="dialog" aria-modal="true" aria-label="spetaterm.exe" className="bg-[#050505]/95 border border-white/[0.12] rounded-xl max-w-xl w-full h-[400px] shadow-2xl flex flex-col overflow-hidden font-mono text-xs">
                 
                 {/* Header */}
                 <div className="h-8 bg-black/60 border-b border-white/[0.08] px-3 flex items-center justify-between text-slate-400">
@@ -10912,7 +11130,7 @@ Scripting: Python, PowerShell, Electron, Git`
                                 <span className="truncate max-w-[150px]">{activeMusicTrack.title}</span>
                             </div>
                         )}
-                        <button onClick={onClose} className="hover:text-white">
+                        <button type="button" aria-label="Close terminal" onClick={onClose} className="w-11 h-11 sm:w-7 sm:h-7 flex items-center justify-center rounded text-slate-400 hover:text-white">
                             <i className="fas fa-times text-xs"></i>
                         </button>
                     </div>
@@ -10921,7 +11139,7 @@ Scripting: Python, PowerShell, Electron, Git`
                 {/* History */}
                 <div className="flex-1 p-4 overflow-y-auto space-y-1.5 text-slate-300">
                     {history.map((h, idx) => (
-                        <div key={idx} className={`${h.type === 'error' ? 'text-rose-400' : h.type === 'user' ? 'text-primary font-bold' : h.type === 'prompt_special' ? 'text-orange-400 font-bold pt-1' : h.type === 'system' ? 'text-slate-500' : 'text-slate-300'} whitespace-pre-wrap`}>
+                        <div key={idx} className={`${h.type === 'error' ? 'text-rose-400' : h.type === 'user' ? 'text-primary font-bold' : h.type === 'prompt_special' ? 'text-orange-400 font-bold pt-1' : h.type === 'system' ? 'text-slate-400' : 'text-slate-300'} whitespace-pre-wrap`}>
                             {h.text}
                         </div>
                     ))}
@@ -10938,7 +11156,7 @@ Scripting: Python, PowerShell, Electron, Git`
                         onChange={(e) => setInputVal(e.target.value)}
                         onKeyDown={handleCommand}
                         placeholder="Type 'help'..."
-                        className="flex-1 bg-transparent text-white focus:outline-none placeholder-slate-600"
+                        className="flex-1 bg-transparent text-white focus:outline-none focus-visible:ring-1 focus-visible:ring-primary/60 rounded px-1 placeholder-slate-400"
                     />
                 </div>
 
@@ -10947,7 +11165,7 @@ Scripting: Python, PowerShell, Electron, Git`
     );
 };
 
-// --- COMPANION MASCOT CHATBOT (ASTRO) ---
+// COMPANION MASCOT CHATBOT (ASTRO)
 const MascotCompanion = ({ isOpen, setIsOpen, lang, disableWelcome = false, onToggleWelcome }) => {
     // Welcome message toggle setting persisted in localStorage
     const [welcomeEnabled, setWelcomeEnabled] = useState(() => {
@@ -11158,8 +11376,8 @@ const MascotCompanion = ({ isOpen, setIsOpen, lang, disableWelcome = false, onTo
                 id: Date.now(),
                 role: 'model',
                 text: lang === 'pt' 
-                    ? ('⚠️ Erro de conexão com o Mascot: ' + err.message + '. Verifique a conexão e tente novamente.')
-                    : ('⚠️ Connection error with Mascot: ' + err.message + '. Please check connection and try again.'),
+                    ? ('[!] Erro de conexão com o Mascot: ' + err.message + '. Verifique a conexão e tente novamente.')
+                    : ('[!] Connection error with Mascot: ' + err.message + '. Please check connection and try again.'),
                 isError: true,
                 reaction: null,
                 time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
@@ -11200,7 +11418,7 @@ const MascotCompanion = ({ isOpen, setIsOpen, lang, disableWelcome = false, onTo
             {/* Mascot Floating Toggle Button & Welcome Teaser */}
             <div className="fixed bottom-6 right-6 z-50 flex items-end flex-col gap-2">
                 {!isOpen && welcomeEnabled && showTeaser && (
-                    <div className="relative max-w-xs p-3.5 bg-[#050505]/95 border border-cyan-500/40 text-slate-200 text-xs rounded-2xl shadow-xl shadow-cyan-950/50 animate-fade-in">
+                    <div className="relative max-w-xs p-3.5 bg-[#050505]/95 border border-white/[0.15] text-slate-200 text-xs rounded-2xl shadow-xl shadow-black/60 animate-fade-in">
                         <button
                             onClick={(e) => { e.stopPropagation(); setShowTeaser(false); }}
                             className="absolute top-2 right-2 text-slate-400 hover:text-white transition-colors"
@@ -11210,9 +11428,9 @@ const MascotCompanion = ({ isOpen, setIsOpen, lang, disableWelcome = false, onTo
                             <i className="fas fa-times text-[10px]"></i>
                         </button>
                         <div className="flex items-start gap-2.5 pr-3">
-                            <span className="text-lg">👨‍🚀</span>
+                            <img src="/assets/icons/msg_information-0.png" alt="Astro" className="w-5 h-5 pixelated shrink-0 mt-0.5" />
                             <div>
-                                <div className="font-semibold text-cyan-400 mb-0.5">Astro · Mascot</div>
+                                <div className="font-semibold text-primary mb-0.5">Astro</div>
                                 <p className="text-slate-300 leading-snug">
                                     {lang === 'pt' 
                                         ? 'Olá! Recrutador ou dev? Clique aqui para um resumo das minhas habilidades e projetos!' 
@@ -11232,7 +11450,7 @@ const MascotCompanion = ({ isOpen, setIsOpen, lang, disableWelcome = false, onTo
                                     </button>
                                     <button
                                         onClick={() => setIsOpen(true)}
-                                        className="text-[10px] text-cyan-400 hover:text-cyan-300 font-semibold flex items-center gap-1"
+                                        className="text-[10px] text-primary hover:underline font-semibold flex items-center gap-1"
                                     >
                                         <span>{lang === 'pt' ? 'Abrir chat' : 'Open chat'}</span>
                                         <i className="fas fa-arrow-right text-[9px]"></i>
@@ -11245,17 +11463,14 @@ const MascotCompanion = ({ isOpen, setIsOpen, lang, disableWelcome = false, onTo
 
                 <button
                     onClick={() => setIsOpen(!isOpen)}
-                    aria-label={isOpen ? 'Close Astro Mascot' : 'Open Astro Mascot'}
-                    title="Astro - Recruiter & Tech AI Mascot"
-                    className={'relative group w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-gradient-to-br from-slate-900 via-slate-800 to-cyan-950 text-white border-2 transition-all duration-300 transform hover:scale-105 active:scale-95 flex items-center justify-center cursor-pointer clickable shadow-xl ' + (
+                    aria-label={isOpen ? 'Fechar Astro' : 'Abrir Astro'}
+                    title="Astro"
+                    className={'relative w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-[#050505]/95 text-white border transition-colors flex items-center justify-center cursor-pointer clickable shadow-lg shadow-black/60 ' + (
                         isOpen 
-                            ? 'border-cyan-400 shadow-cyan-500/40' 
-                            : 'border-cyan-500/50 hover:border-cyan-400 shadow-cyan-500/25'
+                            ? 'border-primary/60' 
+                            : 'border-white/[0.15] hover:border-primary/60'
                     )}
                 >
-                    <span className="absolute -inset-1 rounded-full bg-cyan-500/20 animate-ping opacity-60 pointer-events-none"></span>
-                    <span className="absolute top-0 right-0 w-3.5 h-3.5 rounded-full bg-primary border-2 border-slate-950 shadow-sm shadow-primary/80"></span>
-
                     {hasUnread && !isOpen && (
                         <span className="absolute -top-1 -left-1 w-4 h-4 rounded-full bg-rose-500 text-[10px] font-bold flex items-center justify-center border border-white">
                             !
@@ -11263,41 +11478,26 @@ const MascotCompanion = ({ isOpen, setIsOpen, lang, disableWelcome = false, onTo
                     )}
 
                     {isOpen ? (
-                        <i className="fas fa-times text-xl text-cyan-300 transition-transform"></i>
+                        <i className="fas fa-times text-lg text-slate-200"></i>
                     ) : (
-                        <div className="relative flex items-center justify-center astro-float">
-                            <svg className="w-8 h-8 sm:w-9 sm:h-9 text-cyan-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
-                                <path d="M12 2a5 5 0 0 0-5 5v3a5 5 0 0 0 10 0V7a5 5 0 0 0-5-5z"/>
-                                <rect x="9" y="5" width="6" height="4" rx="2" fill="#00aaff" fillOpacity="0.4" stroke="#38bdf8"/>
-                                <path d="M4 11a2 2 0 0 1 2-2h1"/>
-                                <path d="M17 9h1a2 2 0 0 1 2 2"/>
-                                <path d="M6 14v4a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2v-4"/>
-                                <circle cx="12" cy="16" r="1.5" fill="#38bdf8"/>
-                            </svg>
-                        </div>
+                        <img src="/assets/icons/msg_information-0.png" alt="" className="w-7 h-7 pixelated" />
                     )}
                 </button>
             </div>
 
             {/* Mascot Chat Window */}
             {isOpen && (
-                <div className="fixed bottom-24 right-4 sm:right-6 w-[94vw] sm:w-[440px] max-h-[82vh] h-[640px] z-50 flex flex-col rounded-2xl bg-[#050505]/95 border border-white/[0.12] shadow-2xl shadow-cyan-950/40 backdrop-blur-xl overflow-hidden">
+                <div className="fixed bottom-24 right-4 sm:right-6 w-[94vw] sm:w-[440px] max-h-[82vh] h-[640px] z-50 flex flex-col rounded-2xl bg-[#050505]/95 border border-white/[0.12] shadow-2xl overflow-hidden">
                     {/* Header */}
                     <div className="px-4 py-3.5 bg-black/60 border-b border-white/[0.1] flex items-center justify-between">
                         <div className="flex items-center gap-3">
-                            <div className="relative w-9 h-9 rounded-xl bg-cyan-950/80 border border-cyan-500/40 flex items-center justify-center text-cyan-400 shadow-inner">
-                                <span className="text-lg">👨‍🚀</span>
-                                <span className="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-primary border border-slate-950"></span>
+                            <div className="w-9 h-9 rounded-xl bg-white/[0.04] border border-white/[0.1] flex items-center justify-center">
+                                <img src="/assets/icons/msg_information-0.png" alt="Astro" className="w-5 h-5 pixelated shrink-0" />
                             </div>
                             <div>
-                                <div className="flex items-center gap-1.5">
-                                    <h3 className="font-bold text-sm text-white tracking-wide">Astro</h3>
-                                    <span className="text-[10px] font-semibold tracking-wider uppercase px-1.5 py-0.5 rounded bg-cyan-500/20 text-cyan-300 border border-cyan-500/30">
-                                        Mascot
-                                    </span>
-                                </div>
+                                <h3 className="font-bold text-sm text-white tracking-wide">Astro</h3>
                                 <p className="text-[11px] text-slate-400">
-                                    {lang === 'pt' ? 'Guia do Portfólio · Gemini 3.1 Flash Lite' : 'Portfolio AI Guide · Gemini 3.1 Flash Lite'}
+                                    {lang === 'pt' ? 'Guia do Portfólio' : 'Portfolio Guide'}
                                 </p>
                             </div>
                         </div>
@@ -11338,8 +11538,8 @@ const MascotCompanion = ({ isOpen, setIsOpen, lang, disableWelcome = false, onTo
                         <div className="p-3.5 bg-[#050505]/95 border-b border-white/[0.08] text-xs">
                             <div className="flex items-center justify-between mb-2.5">
                                 <span className="font-semibold text-white flex items-center gap-1.5 text-xs">
-                                    <i className="fas fa-sliders-h text-cyan-400"></i>
-                                    {lang === 'pt' ? 'Preferências do Mascote' : 'Mascot Preferences'}
+                                    <i className="fas fa-sliders-h text-primary"></i>
+                                    {lang === 'pt' ? 'Preferências' : 'Preferences'}
                                 </span>
                                 <button
                                     onClick={() => setShowSettings(false)}
@@ -11353,17 +11553,16 @@ const MascotCompanion = ({ isOpen, setIsOpen, lang, disableWelcome = false, onTo
                             {/* Welcome message toggle row */}
                             <div className="p-2.5 rounded-xl bg-black/60 border border-white/[0.08] flex items-center justify-between gap-3">
                                 <div className="flex-1 pr-2">
-                                    <div className="font-medium text-slate-200 text-xs flex items-center gap-1.5">
-                                        <span>{lang === 'pt' ? 'Mensagem de Boas-vindas Inicial' : 'Initial Mascot Welcome Message'}</span>
+                                    <div className="font-medium text-slate-200 text-xs">
+                                        {lang === 'pt' ? 'Mensagem de boas-vindas' : 'Welcome message'}
                                     </div>
                                     <p className="text-[11px] text-slate-400 leading-snug mt-0.5">
                                         {lang === 'pt' 
-                                            ? 'Exibir balão e saudação automática do Astro ao entrar no portfólio'
-                                            : 'Show Astro\'s teaser bubble & automatic greeting when entering portfolio'}
+                                            ? 'Exibir saudação automática do Astro ao entrar'
+                                            : 'Show Astro greeting when opening the site'}
                                     </p>
                                 </div>
 
-                                {/* Toggle Switch Button */}
                                 <button
                                     type="button"
                                     role="switch"
@@ -11372,8 +11571,8 @@ const MascotCompanion = ({ isOpen, setIsOpen, lang, disableWelcome = false, onTo
                                     title={welcomeEnabled 
                                         ? (lang === 'pt' ? 'Clique para desativar' : 'Click to disable') 
                                         : (lang === 'pt' ? 'Clique para reativar' : 'Click to re-enable')}
-                                    className={'relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none ' + (
-                                        welcomeEnabled ? 'bg-cyan-500 shadow-sm shadow-cyan-500/50' : 'bg-slate-700'
+                                    className={'relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none focus-visible:ring-2 focus-visible:ring-primary ' + (
+                                        welcomeEnabled ? 'bg-primary' : 'bg-slate-700'
                                     )}
                                 >
                                     <span
@@ -11383,21 +11582,6 @@ const MascotCompanion = ({ isOpen, setIsOpen, lang, disableWelcome = false, onTo
                                         )}
                                     />
                                 </button>
-                            </div>
-
-                            {/* Status and persistence note */}
-                            <div className="mt-2.5 flex items-center justify-between text-[11px] px-0.5 text-slate-400">
-                                <span className="flex items-center gap-1.5">
-                                    <span className={'w-2 h-2 rounded-full ' + (welcomeEnabled ? 'bg-primary animate-pulse' : 'bg-slate-500')}></span>
-                                    <span className="font-medium">
-                                        {welcomeEnabled 
-                                            ? (lang === 'pt' ? 'Boas-vindas: Ativadas' : 'Welcome Message: Enabled') 
-                                            : (lang === 'pt' ? 'Boas-vindas: Desativadas' : 'Welcome Message: Disabled')}
-                                    </span>
-                                </span>
-                                <span className="text-[10px] text-slate-500">
-                                    {lang === 'pt' ? 'Salvo no navegador' : 'Saved in browser'}
-                                </span>
                             </div>
                         </div>
                     )}
@@ -11437,7 +11621,7 @@ const MascotCompanion = ({ isOpen, setIsOpen, lang, disableWelcome = false, onTo
                                 className={'flex flex-col ' + (m.role === 'user' ? 'items-end mascot-bubble-user' : 'items-start mascot-bubble-ai' + (m.isNew ? ' new-arrival' : ''))}
                             >
                                 <div className="flex items-center gap-2 mb-1 px-1">
-                                    <span className="text-[10px] text-slate-500">
+                                    <span className="text-[10px] text-slate-400">
                                         {(m.role === 'user' ? (lang === 'pt' ? 'Você' : 'You') : 'Astro')} · {m.time}
                                     </span>
                                     {m.isTyping && (
@@ -11558,21 +11742,20 @@ const MascotCompanion = ({ isOpen, setIsOpen, lang, disableWelcome = false, onTo
                             </div>
                         ))}
 
-                        {/* Subtle Thinking Indicator with Wave Animation */}
+                        {/* Thinking Indicator */}
                         {loading && (
                             <div className="flex flex-col items-start mascot-bubble-ai">
-                                <span className="text-[10px] text-slate-500 mb-1 px-1 flex items-center gap-1">
+                                <span className="text-[10px] text-slate-400 mb-1 px-1 flex items-center gap-1">
                                     <span>Astro</span>
-                                    <span className="text-cyan-400 font-medium">{lang === 'pt' ? 'formulando resposta...' : 'formulating answer...'}</span>
                                 </span>
-                                <div className="p-3.5 rounded-2xl rounded-bl-sm bg-[#050505]/95 backdrop-blur-xl border border-cyan-500/40 flex items-center gap-2.5 text-cyan-400 shadow-lg shadow-cyan-950/40">
+                                <div className="p-3.5 rounded-2xl rounded-bl-sm bg-[#050505]/95 border border-white/[0.12] flex items-center gap-2.5 text-primary shadow-lg">
                                     <div className="flex items-center gap-1.5 py-0.5">
-                                        <span className="w-2 h-2 rounded-full bg-cyan-400 typing-dot-1"></span>
-                                        <span className="w-2 h-2 rounded-full bg-cyan-400 typing-dot-2"></span>
-                                        <span className="w-2 h-2 rounded-full bg-cyan-400 typing-dot-3"></span>
+                                        <span className="w-2 h-2 rounded-full bg-primary typing-dot-1"></span>
+                                        <span className="w-2 h-2 rounded-full bg-primary typing-dot-2"></span>
+                                        <span className="w-2 h-2 rounded-full bg-primary typing-dot-3"></span>
                                     </div>
                                     <span className="text-xs text-slate-300 ml-1">
-                                        {lang === 'pt' ? 'Consultando detalhes do portfólio...' : 'Analyzing portfolio details...'}
+                                        {lang === 'pt' ? 'Consultando detalhes...' : 'Checking details...'}
                                     </span>
                                 </div>
                             </div>
@@ -11582,7 +11765,7 @@ const MascotCompanion = ({ isOpen, setIsOpen, lang, disableWelcome = false, onTo
                     </div>
 
                     {/* Input Bar */}
-                    <div className="p-3 bg-black/70 backdrop-blur-xl border-t border-white/[0.08]">
+                    <div className="p-3 bg-black/70 border-t border-white/[0.08]">
                         <form
                             onSubmit={(e) => {
                                 e.preventDefault();
@@ -11600,21 +11783,17 @@ const MascotCompanion = ({ isOpen, setIsOpen, lang, disableWelcome = false, onTo
                                         : 'Ask about projects, C++, Unity, or hiring Eduardo...'
                                 }
                                 disabled={loading}
-                                className="flex-1 bg-black/60 text-white text-xs sm:text-sm px-3.5 py-2.5 rounded-xl border border-white/[0.12] focus:border-cyan-400 focus:outline-none placeholder-slate-500 transition-colors"
+                                className="flex-1 bg-black/60 text-white text-xs sm:text-sm px-3.5 py-2.5 rounded-xl border border-white/[0.12] focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary/50 placeholder-slate-400 transition-colors"
                             />
                             <button
                                 type="submit"
                                 disabled={loading || !input.trim()}
                                 aria-label="Send message"
-                                className="w-10 h-10 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-white flex items-center justify-center transition-all disabled:opacity-40 disabled:cursor-not-allowed shadow-md shadow-cyan-950/50"
+                                className="w-10 h-10 rounded-xl bg-primary hover:bg-primaryHover text-slate-950 font-bold flex items-center justify-center transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
                             >
                                 <i className="fas fa-paper-plane text-xs"></i>
                             </button>
                         </form>
-                        <div className="mt-1.5 flex items-center justify-between text-[10px] text-slate-500 px-1">
-                            <span>{lang === 'pt' ? 'Responde em Português & Inglês' : 'Responds in English & Portuguese'}</span>
-                            <span>SpetDev Galaxy</span>
-                        </div>
                     </div>
 
                 </div>
@@ -11624,7 +11803,7 @@ const MascotCompanion = ({ isOpen, setIsOpen, lang, disableWelcome = false, onTo
 };
 
 
-// --- EASTER EGG: FINAL FANTASY CLASSIC OST JUKEBOX (CLI "music" COMMAND) ---
+// EASTER EGG: FINAL FANTASY CLASSIC OST JUKEBOX (CLI "music" COMMAND)
 const FF_CLASSIC_TRACKS = [
     {
         id: "ZwcvoY4ehOI",
@@ -11778,7 +11957,7 @@ const FF_CLASSIC_TRACKS = [
     }
 ];
 
-// --- COD MENU OST TRACKLIST ---
+// COD MENU OST TRACKLIST
 const COD_MENU_TRACKS = [
     {
         id: "YmKKMsqhLDI",
@@ -12259,6 +12438,13 @@ const FinalFantasyJukebox = ({
         return () => clearInterval(interval);
     }, [state.isActive, sendPlayerCommand]);
 
+    React.useEffect(() => {
+        if (!state.isOpen) return;
+        const onKey = (e) => { if (e.key === 'Escape') { e.preventDefault(); onMinimize(); } };
+        window.addEventListener('keydown', onKey);
+        return () => window.removeEventListener('keydown', onKey);
+    }, [state.isOpen, onMinimize]);
+
     if (!state.isActive) return null;
 
     const isCod = activePlaylistKey === 'cod';
@@ -12336,7 +12522,7 @@ const FinalFantasyJukebox = ({
                             <button
                                 onClick={toggleMute}
                                 title={isMuted ? "Unmute" : "Mute"}
-                                className={`text-slate-400 hover:${isCod ? 'text-amber-400' : isMe ? 'text-rose-400' : 'text-cyan-400'} transition-colors focus:outline-none cursor-pointer`}
+                                className={`text-slate-400 hover:${isCod ? 'text-amber-400' : isMe ? 'text-rose-400' : 'text-cyan-400'} transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded cursor-pointer`}
                             >
                                 <i className={`fas ${isMuted || volume === 0 ? 'fa-volume-xmark text-rose-400' : volume < 50 ? (isCod ? 'fa-volume-low text-amber-400' : isMe ? 'fa-volume-low text-rose-400' : 'fa-volume-low text-cyan-400') : (isCod ? 'fa-volume-high text-amber-400' : isMe ? 'fa-volume-high text-rose-400' : 'fa-volume-high text-cyan-400')} text-xs`}></i>
                             </button>
@@ -12373,7 +12559,7 @@ const FinalFantasyJukebox = ({
                     ? "fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-3 sm:p-4 overflow-y-auto"
                     : "fixed -bottom-[9999px] left-0 w-[320px] h-[180px] opacity-[0.001] pointer-events-none -z-50 overflow-hidden"
             }>
-                <div className={`bg-[#050505]/95 backdrop-blur-xl border rounded-2xl max-w-2xl w-full overflow-hidden flex flex-col my-auto max-h-[92vh] ${
+                <div role={state.isOpen ? 'dialog' : undefined} aria-modal={state.isOpen ? 'true' : undefined} aria-label="OST Jukebox" className={`bg-[#050505]/95 border rounded-2xl max-w-2xl w-full overflow-hidden flex flex-col my-auto max-h-[92vh] ${
                     isCod
                         ? 'border-amber-500/30 shadow-[0_0_50px_rgba(245,158,11,0.25)]'
                         : isMe
@@ -12548,7 +12734,7 @@ const FinalFantasyJukebox = ({
                                     <button
                                         type="button"
                                         onClick={toggleMute}
-                                        className={`text-slate-400 hover:${isCod ? 'text-amber-400' : isMe ? 'text-rose-400' : 'text-cyan-400'} transition-colors focus:outline-none cursor-pointer`}
+                                        className={`text-slate-400 hover:${isCod ? 'text-amber-400' : isMe ? 'text-rose-400' : 'text-cyan-400'} transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded cursor-pointer`}
                                         title={isMuted ? "Unmute" : "Mute"}
                                         aria-label="Toggle mute"
                                     >
@@ -12875,6 +13061,13 @@ const ZarathustraEasterEgg = ({ isOpen, onClose, isMinimized, setIsMinimized }) 
         }
     };
 
+    useEffect(() => {
+        if (!isOpen || isMinimized) return;
+        const onKey = (e) => { if (e.key === 'Escape') { e.preventDefault(); onClose(); } };
+        window.addEventListener('keydown', onKey);
+        return () => window.removeEventListener('keydown', onKey);
+    }, [isOpen, isMinimized, onClose]);
+
     if (!isOpen) return null;
 
     // MINIMIZED DOCKED PLAYER (Clean, technical bottom-left dock)
@@ -12890,7 +13083,7 @@ const ZarathustraEasterEgg = ({ isOpen, onClose, isMinimized, setIsMinimized }) 
                         <i className={`fas fa-${isPlaying ? 'pause' : 'play'} text-[10px] ${isPlaying ? '' : 'ml-0.5'}`}></i>
                     </button>
 
-                    <div className="flex flex-col cursor-pointer pr-1" onClick={() => setIsMinimized(false)}>
+                    <div role="button" tabIndex={0} onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setIsMinimized(false); } }} className="flex flex-col cursor-pointer pr-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded" onClick={() => setIsMinimized(false)}>
                         <div className="flex items-center gap-1.5 font-medium text-slate-200 text-xs">
                             <i className="fas fa-compact-disc text-primary text-[11px]"></i>
                             <span>Also sprach Zarathustra</span>
@@ -12923,8 +13116,8 @@ const ZarathustraEasterEgg = ({ isOpen, onClose, isMinimized, setIsMinimized }) 
 
     // CLEAN, PROFESSIONAL TECHNICAL AUDIO MODAL (No vibecoded slop)
     return (
-        <div className="fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-4">
-            <div className="bg-[#050505]/95 backdrop-blur-xl border border-white/[0.12] rounded-2xl max-w-md w-full p-6 shadow-2xl relative text-left">
+        <div onClick={(e) => { if (e.target === e.currentTarget) onClose(); }} className="fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-4">
+            <div role="dialog" aria-modal="true" aria-label="Also sprach Zarathustra Player" className="bg-[#050505]/95 border border-white/[0.12] rounded-2xl max-w-md w-full p-6 shadow-2xl relative text-left">
                 {/* Header */}
                 <div className="flex items-center justify-between pb-3 mb-4 border-b border-white/[0.08]">
                     <div className="flex items-center gap-2 text-xs font-mono text-slate-400">
@@ -12933,16 +13126,20 @@ const ZarathustraEasterEgg = ({ isOpen, onClose, isMinimized, setIsMinimized }) 
                     </div>
                     <div className="flex items-center gap-1">
                         <button
+                            type="button"
+                            aria-label="Minimize"
                             onClick={() => setIsMinimized(true)}
                             title="Minimizar para dock"
-                            className="w-7 h-7 rounded text-slate-400 hover:text-white hover:bg-white/[0.06] transition-colors flex items-center justify-center text-xs"
+                            className="w-11 h-11 sm:w-7 sm:h-7 rounded text-slate-400 hover:text-white hover:bg-white/[0.06] transition-colors flex items-center justify-center text-xs"
                         >
                             <i className="fas fa-minus"></i>
                         </button>
                         <button
+                            type="button"
+                            aria-label="Close"
                             onClick={onClose}
                             title="Fechar"
-                            className="w-7 h-7 rounded text-slate-400 hover:text-white hover:bg-white/[0.06] transition-colors flex items-center justify-center text-xs"
+                            className="w-11 h-11 sm:w-7 sm:h-7 rounded text-slate-400 hover:text-white hover:bg-white/[0.06] transition-colors flex items-center justify-center text-xs"
                         >
                             <i className="fas fa-times"></i>
                         </button>
@@ -13137,7 +13334,7 @@ const DeliciaPlayer = ({ isActive, onClose, lang }) => {
     );
 };
 
-// --- GISCUS COMMENTS WIDGET FOR JOURNAL ENTRIES ---
+// GISCUS COMMENTS WIDGET FOR JOURNAL ENTRIES
 const JournalComments = ({ articleSlug, articleTitle, lang }) => {
     const containerRef = useRef(null);
 
@@ -13208,7 +13405,7 @@ const JournalComments = ({ articleSlug, articleTitle, lang }) => {
     );
 };
 
-// --- FULL INTEGRATED TECHNICAL JOURNAL VIEW (SPA) ---
+// FULL INTEGRATED TECHNICAL JOURNAL VIEW (SPA)
 const normalizePostId = (id) => {
     if (!id) return id;
     if (id === 'shame_for_the_leakers' || id === 'entry_0003') return 'Document-Explaining-Leaks';
@@ -13684,13 +13881,13 @@ const JournalView = ({ activePostId, onSelectPost, onBackToHome, onOpenPatreon }
                     {/* Search filter & Sort dropdown */}
                     <div className="py-3 space-y-2.5">
                         <div className="relative">
-                            <i className="fas fa-search absolute left-3 top-1/2 -translate-y-1/2 text-slate-500 text-xs pointer-events-none"></i>
+                            <i className="fas fa-search absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs pointer-events-none"></i>
                             <input
                                 type="text"
                                 value={searchFilter}
                                 onChange={(e) => setSearchFilter(e.target.value)}
                                 placeholder={lang === 'pt' ? 'Filtrar artigos...' : 'Filter articles...'}
-                                className="w-full pl-8 pr-3 py-1.5 rounded-lg bg-black/50 border border-white/[0.1] text-xs text-white placeholder-slate-500 focus:outline-none focus:border-primary/60 transition-colors"
+                                className="w-full pl-8 pr-3 py-1.5 rounded-lg bg-black/50 border border-white/[0.1] text-xs text-white placeholder-slate-400 focus:outline-none focus:border-primary/60 focus:ring-1 focus:ring-primary/50 transition-colors"
                             />
                         </div>
 
@@ -13699,7 +13896,7 @@ const JournalView = ({ activePostId, onSelectPost, onBackToHome, onOpenPatreon }
                             <select
                                 value={sortBy}
                                 onChange={(e) => { playSoftClick(); setSortBy(e.target.value); }}
-                                className="flex-1 px-2.5 py-1.5 rounded-lg bg-black/50 border border-white/[0.1] text-xs text-white font-mono focus:outline-none focus:border-primary/60 transition-colors cursor-pointer clickable"
+                                className="flex-1 px-2.5 py-1.5 rounded-lg bg-black/50 border border-white/[0.1] text-xs text-white font-mono focus:outline-none focus:border-primary/60 focus:ring-1 focus:ring-primary/50 transition-colors cursor-pointer clickable"
                             >
                                 <option value="popular" className="bg-[#0a0f1d] text-white">
                                     {lang === 'pt' ? 'Popularidade' : 'Popularity'}
@@ -13747,7 +13944,7 @@ const JournalView = ({ activePostId, onSelectPost, onBackToHome, onOpenPatreon }
                                             <span className={`truncate ${isSelected ? 'text-primary font-bold' : 'text-slate-400'}`}>
                                                 {e.category || (isEntryLocked ? 'Classified Research' : 'Article')}
                                             </span>
-                                            <div className="flex items-center gap-2 shrink-0 text-[10px] text-slate-500">
+                                            <div className="flex items-center gap-2 shrink-0 text-[10px] text-slate-400">
                                                 {itemViews !== null && (
                                                     <span className="text-slate-400">
                                                         <i className="far fa-eye mr-0.5 text-[9px]"></i> {itemViews}
@@ -13894,7 +14091,7 @@ const JournalView = ({ activePostId, onSelectPost, onBackToHome, onOpenPatreon }
                             <>
                                 <div
                                     id="journal-reader"
-                                    className="markdown-body leading-relaxed text-slate-300 selection:bg-primary selection:text-white"
+                                    className="markdown-body leading-relaxed text-slate-300 selection:bg-primary selection:text-slate-950"
                                     dangerouslySetInnerHTML={{
                                         __html: displayedMarkdown
                                             ? (window.DOMPurify 
@@ -13916,7 +14113,7 @@ const JournalView = ({ activePostId, onSelectPost, onBackToHome, onOpenPatreon }
                     </div>
 
                     {/* Footer citation inside Journal */}
-                    <div className="pt-8 mt-12 border-t border-white/[0.08] flex flex-wrap items-center justify-between gap-4 text-xs text-slate-500">
+                    <div className="pt-8 mt-12 border-t border-white/[0.08] flex flex-wrap items-center justify-between gap-4 text-xs text-slate-400">
                         <div>
                             <span>Eduardo Gelain (SpetDev) · Research Papers</span>
                         </div>
@@ -13936,7 +14133,7 @@ const JournalView = ({ activePostId, onSelectPost, onBackToHome, onOpenPatreon }
     );
 };
 
-// --- FULL INTEGRATED PRIVACY STATEMENT VIEW (SPA) ---
+// FULL INTEGRATED PRIVACY STATEMENT VIEW (SPA)
 const PrivacyView = ({ onBackToHome }) => {
     const { lang } = useContext(LanguageContext);
 
@@ -13963,7 +14160,7 @@ const PrivacyView = ({ onBackToHome }) => {
                     <h1 className="text-2xl sm:text-3xl font-bold text-white mb-2">
                         {lang === 'pt' ? 'Política de Privacidade & Cookies' : 'Privacy Policy & Cookie Statement'}
                     </h1>
-                    <p className="text-xs font-mono text-slate-500">
+                    <p className="text-xs font-mono text-slate-400">
                         {lang === 'pt' ? 'Última atualização: Setembro 2026' : 'Last updated: September 2026'}
                     </p>
                 </div>
@@ -13976,7 +14173,7 @@ const PrivacyView = ({ onBackToHome }) => {
                     <p className="text-sm leading-relaxed text-slate-400">
                         {lang === 'pt'
                             ? 'Este portfólio é hospedado como um site estático no GitHub Pages e utiliza Cloudflare Workers na borda para funcionalidades de backend (contador de visitas e inteligência artificial).'
-                            : 'This portfolio is hosted as a static website on GitHub Pages and leverages Cloudflare Workers at the edge for backend functionality.'}
+                            : 'This portfolio is hosted as a static website on GitHub Pages and uses Cloudflare Workers at the edge for backend functionality.'}
                     </p>
                     <p className="text-sm leading-relaxed text-slate-400">
                         {lang === 'pt'
@@ -14033,7 +14230,7 @@ const PrivacyView = ({ onBackToHome }) => {
     );
 };
 
-// --- REAL-TIME FPS & GPU TELEMETRY HUD (Triggered via CLI 'fps' command) ---
+// Real-time FPS & GPU Telemetry HUD (triggered via CLI 'fps' command)
 const FpsTelemetryHud = ({ isActive, onClose }) => {
     const fpsValRef = useRef(null);
     const minValRef = useRef(null);
@@ -14158,7 +14355,7 @@ const FpsTelemetryHud = ({ isActive, onClose }) => {
     );
 };
 
-// --- ROOT APPLICATION COMPONENT ---
+// ROOT APPLICATION COMPONENT
 const App = () => {
     const STORAGE_KEY = 'spet_portfolio_settings';
     const DEFAULT_SETTINGS = {
@@ -14361,6 +14558,7 @@ const App = () => {
         const handleGlobalKeys = (e) => {
             const tag = e.target?.tagName?.toLowerCase();
             if (tag === 'input' || tag === 'textarea' || e.target?.isContentEditable) return;
+            if (document.querySelector('[role="dialog"][aria-modal="true"]')) return;
 
             if (e.key === 'q' || e.key === 'Q') {
                 e.preventDefault();
@@ -14374,7 +14572,7 @@ const App = () => {
         return () => window.removeEventListener('keydown', handleGlobalKeys);
     }, [isGalaxyMapActive, triggerGalaxyMapTransition]);
 
-    // --- ROUTING STATE (SPA: Home / Journal / Privacy) ---
+    // ROUTING STATE (SPA: Home / Journal / Privacy)
     const parseRoute = () => {
         try {
             const path = window.location.pathname.replace(/\/index\.html$/, '');
@@ -14481,7 +14679,7 @@ const App = () => {
         }
     }, [initialRoute?.section]);
 
-    // --- LOADING SCREEN STATE ---
+    // LOADING SCREEN STATE
     const isSearchBot = useMemo(() => (
         typeof navigator !== 'undefined' &&
         /bot|googlebot|crawler|spider|robot|crawling|bingbot|gptbot|claudebot|perplexitybot|applebot|lighthouse/i.test(navigator.userAgent || '')
@@ -14493,7 +14691,7 @@ const App = () => {
     );
     const [isFadeOut, setIsFadeOut] = useState(false);
 
-    // Seamlessly hand off from the static pre-hydration HTML placeholder to React's dynamic 3D asset loading overlay
+    // Hand off from static pre-hydration HTML placeholder to React 3D asset loading overlay
     useLayoutEffect(() => {
         const initScreen = document.getElementById('initial-loading-screen');
         if (initScreen && initScreen.parentNode) {
@@ -14555,6 +14753,12 @@ const App = () => {
     const [isTerminalOpen, setIsTerminalOpen] = useState(false);
     const [terminalInitialMessage, setTerminalInitialMessage] = useState(null);
     const [showPatreonModal, setShowPatreonModal] = useState(false);
+    useEffect(() => {
+        if (!showPatreonModal) return;
+        const onKey = (e) => { if (e.key === 'Escape') { e.preventDefault(); setShowPatreonModal(false); } };
+        window.addEventListener('keydown', onKey);
+        return () => window.removeEventListener('keydown', onKey);
+    }, [showPatreonModal]);
     const [easterGame, setEasterGame] = useState(() => {
         try {
             const path = window.location.pathname.toLowerCase();
@@ -14980,10 +15184,10 @@ const App = () => {
                     <div className="relative z-10 flex items-center justify-between">
                         <div className="flex items-center gap-2.5">
                             <span className="text-sm font-bold tracking-tight text-white">Eduardo Gelain</span>
-                            <span className="text-slate-600 text-xs">/</span>
+                            <span aria-hidden="true" className="text-slate-600 text-xs">/</span>
                             <span className="text-xs text-slate-400">SpetDev</span>
                         </div>
-                        <div className="text-xs text-slate-500 font-mono hidden sm:block">
+                        <div className="text-xs text-slate-400 font-mono hidden sm:block">
                             {lang === 'pt' ? 'Espaço 1.0 Interativo' : 'Interactive Space 1.0'}
                         </div>
                     </div>
@@ -15040,7 +15244,7 @@ const App = () => {
                             <img src="/favicon.svg" alt="SpetDev" className="w-5 h-5 rounded-md shrink-0 shadow-sm" />
                             <span className="text-sm font-bold tracking-tight text-white font-mono">Galaxy Map</span>
                         </div>
-                        <div className="text-xs text-slate-500 font-mono hidden sm:block">
+                        <div className="text-xs text-slate-400 font-mono hidden sm:block">
                             {galaxyLoading.isExiting ? 'RELAY: DOCKED' : '55,000 BODIES'}
                         </div>
                     </div>
@@ -15059,7 +15263,7 @@ const App = () => {
                         <div className="text-xs font-mono font-semibold tracking-wider text-cyan-300 uppercase">
                             {galaxyLoading.statusText}
                         </div>
-                        <div className="text-[11px] font-mono text-slate-500">
+                        <div className="text-[11px] font-mono text-slate-400">
                             {galaxyLoading.isExiting 
                                 ? (lang === 'pt' ? 'Restaurando viewport padrão e buffers gráficos...' : 'Restoring standard viewport and graphic buffers...')
                                 : (lang === 'pt' ? 'Compilando shaders estelares & malhas orbitais Three.js...' : 'Compiling stellar shaders & Three.js orbital meshes...')}
@@ -15177,7 +15381,7 @@ const App = () => {
                     onClick={scrollToTop}
                     aria-label={lang === 'pt' ? 'Voltar ao topo' : 'Scroll to top'}
                     title={lang === 'pt' ? 'Voltar ao topo' : 'Scroll to top'}
-                    className={`fixed bottom-6 right-6 z-40 w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-[#050505]/90 hover:bg-primary text-slate-300 hover:text-white border border-white/[0.15] hover:border-primary/60 shadow-xl shadow-black/70 hover:shadow-primary/30 backdrop-blur-xl flex items-center justify-center transition-all duration-300 transform group clickable cursor-pointer ${
+                    className={`fixed bottom-6 right-6 z-40 w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-[#050505]/90 hover:bg-primary text-slate-300 hover:text-slate-950 border border-white/[0.15] hover:border-primary/60 shadow-xl shadow-black/70 hover:shadow-primary/30 backdrop-blur-xl flex items-center justify-center transition-all duration-300 transform group clickable cursor-pointer ${
                         showScrollTop
                             ? 'opacity-100 translate-y-0 pointer-events-auto'
                             : 'opacity-0 translate-y-4 pointer-events-none'
@@ -15295,8 +15499,8 @@ const App = () => {
             {showPatreonModal && (
                 <div className="fixed inset-0 z-[100] flex items-center justify-center p-4">
                     <div className="absolute inset-0 bg-black/85 backdrop-blur-md" onClick={() => setShowPatreonModal(false)}></div>
-                    <div className="relative bg-[#050505]/95 backdrop-blur-xl border border-white/[0.12] p-8 rounded-2xl max-w-md w-full shadow-2xl text-center">
-                        <button onClick={() => setShowPatreonModal(false)} className="absolute top-4 right-4 text-slate-400 hover:text-white transition-colors">
+                    <div role="dialog" aria-modal="true" aria-label="Patreon Unlock" className="relative bg-[#050505]/95 border border-white/[0.12] p-8 rounded-2xl max-w-md w-full shadow-2xl text-center">
+                        <button type="button" aria-label="Close" onClick={() => setShowPatreonModal(false)} className="absolute top-3 right-3 w-11 h-11 sm:w-8 sm:h-8 flex items-center justify-center rounded text-slate-400 hover:text-white transition-colors">
                             <i className="fas fa-times"></i>
                         </button>
                         <i className="fab fa-patreon text-[#FF424D] text-6xl mb-6 drop-shadow-[0_0_15px_rgba(255,66,77,0.4)]"></i>

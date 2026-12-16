@@ -222,23 +222,29 @@
         body {
             background-color: #050505;
             color: #e2e8f0;
-            cursor: none !important;
             overflow-x: hidden;
         }
 
-        a,
-        button,
-        .clickable { cursor: none !important; }
+        html.custom-cursor-ready body,
+        html.custom-cursor-ready a,
+        html.custom-cursor-ready button,
+        html.custom-cursor-ready .clickable { cursor: none !important; }
+
+        html:not(.custom-cursor-ready) #custom-cursor { opacity: 0; }
+
+        @media (any-hover: none) and (any-pointer: coarse) {
+            #custom-cursor { display: none !important; }
+        }
 
         .glass-panel {
-            background: rgba(8, 10, 15, 0.88);
+            background: rgba(8, 10, 15, 0.82);
             border: 1px solid rgba(255, 255, 255, 0.08);
-            box-shadow: 0 8px 24px 0 rgba(0, 0, 0, 0.45);
+            box-shadow: 0 6px 18px 0 rgba(0, 0, 0, 0.4);
         }
 
         .glass-panel:hover {
-            border-color: rgba(0, 170, 255, 0.35);
-            box-shadow: 0 12px 35px -10px rgba(0, 170, 255, 0.18), 0 8px 24px -8px rgba(0, 0, 0, 0.5);
+            border-color: rgba(0, 170, 255, 0.45);
+            box-shadow: 0 10px 24px -8px rgba(0, 0, 0, 0.6);
         }
 
         /* Custom Scrollbar */
@@ -314,13 +320,9 @@
         }
 
         #projects article:hover {
-            transform: translateY(-6px);
-            border-color: rgba(0, 170, 255, 0.6) !important;
-            box-shadow: 
-                inset 0 0 0 1px rgba(0, 170, 255, 0.45),
-                inset 0 0 22px rgba(0, 170, 255, 0.15),
-                0 16px 36px -8px rgba(0, 170, 255, 0.24),
-                0 12px 28px -6px rgba(0, 0, 0, 0.65) !important;
+            transform: translateY(-4px);
+            border-color: rgba(0, 170, 255, 0.45) !important;
+            box-shadow: 0 10px 24px -8px rgba(0, 0, 0, 0.6) !important;
         }
 
         @media (prefers-reduced-motion: reduce) {
@@ -354,15 +356,6 @@
         #custom-cursor[data-hover="1"] {
             background-color: rgba(0, 170, 255, 0.2);
             border-color: #fff;
-        }
-
-        /* Mascot Companion styles */
-        @keyframes astroFloat {
-            0%, 100% { transform: translateY(0px) rotate(0deg); }
-            50% { transform: translateY(-5px) rotate(-1.5deg); }
-        }
-        .astro-float {
-            animation: astroFloat 3.5s ease-in-out infinite;
         }
 
         /* Subtle bubble entrance animations and transitions */
@@ -449,9 +442,9 @@
             animation: walk-back-and-forth 12s linear infinite;
             cursor: pointer;
             display: inline-block;
-            font-size: 1.6rem;
+            font-size: 0.95rem;
+            white-space: nowrap;
             margin-left: 1rem;
-            filter: drop-shadow(0 0 5px rgba(255,255,255,0.3));
         }
 
         /* Journal Markdown Reader Styles */
@@ -521,13 +514,13 @@
     </script>
 </head>
 
-<body class="antialiased selection:bg-primary selection:text-white">
+<body class="antialiased selection:bg-primary selection:text-slate-950">
     <div id="custom-cursor"></div>
     <!-- Pre-hydration initial loading overlay -->
     <div id="initial-loading-screen" data-nosnippet="true" aria-hidden="true" class="fixed inset-0 z-[99998] bg-[#050505] flex flex-col justify-between p-8 sm:p-12 select-none transition-opacity duration-700 ease-out" style="background-color: #050505;">
         <div class="flex items-center gap-2.5">
             <span class="text-sm font-semibold tracking-tight text-white">Eduardo Gelain</span>
-            <span class="text-slate-600">/</span>
+            <span class="text-slate-600" aria-hidden="true">/</span>
             <span class="text-xs text-slate-400">SpetDev</span>
         </div>
 
@@ -601,16 +594,16 @@
 <blockquote>
 <p><strong>Technical Summary / Quick Reference:</strong>  </p>
 <ul>
-<li><strong>What is <code>online_tu17_mp.wad</code>?</strong> <strong><code>online_tu17_mp.wad</code> is NOT a DOOM or Zandronum mod.</strong> It is an official, proprietary <strong>Call of Duty: Black Ops II (T6 — Title Update 17)</strong> online configuration container downloaded from <strong>Activision / Demonware Publisher Storage</strong> (<code>18397\pub\online_tu17_mp.wad</code>). It uses <strong>Treyarch&#39;s <code>T3WAD</code> binary format</strong> (magic header <strong><code>0x543377AB</code></strong> / <code>&quot;T3w\xAB&quot;</code>) and bundles 8 zlib-compressed lumps (<code>playlists_mp.info</code>, <code>codtv-mp.json</code>, <code>voting-mp.json</code>, <code>motd-mp-english.json</code>, <code>leagues.info</code>, <code>message_encryption.dat</code>, <code>entitlements.info</code>, and <code>youtube.info</code>).  </li>
+<li><strong>What is <code>online_tu17_mp.wad</code>?</strong> <strong><code>online_tu17_mp.wad</code> is NOT a DOOM or Zandronum mod.</strong> It is an official, proprietary <strong>Call of Duty: Black Ops II (T6, Title Update 17)</strong> online configuration container downloaded from <strong>Activision / Demonware Publisher Storage</strong> (<code>18397\pub\online_tu17_mp.wad</code>). It uses <strong>Treyarch&#39;s <code>T3WAD</code> binary format</strong> (magic header <strong><code>0x543377AB</code></strong> / <code>&quot;T3w\xAB&quot;</code>) and bundles 8 zlib-compressed lumps (<code>playlists_mp.info</code>, <code>codtv-mp.json</code>, <code>voting-mp.json</code>, <code>motd-mp-english.json</code>, <code>leagues.info</code>, <code>message_encryption.dat</code>, <code>entitlements.info</code>, and <code>youtube.info</code>).  </li>
 <li><strong>What is <code>online_tu17_zm.wad</code>?</strong> The <em>Call of Duty: Black Ops II</em> Zombies Title Update 17 Demonware WAD container (<code>playlists_zm.info</code>, <code>codtv-zm.json</code>, <code>voting-zm.json</code>, <code>motd-zm-english.json</code>).  </li>
-<li><strong>What are <code>online_tu14_mp_english.wad</code> &amp; <code>online_tu14_sp_english.wad</code>?</strong> The <em>Call of Duty: Black Ops 1</em> (T5 — Title Update 14) Demonware Publisher Storage WAD containers (<code>18301\pub\</code>) for Multiplayer and Singleplayer/Zombies.  </li>
-<li><strong>Is this limited to Treyarch or across the Call of Duty engine family?</strong> Aggregated Demonware Publisher Storage containers (<code>.wad</code> and <code>.aggr</code>) were used across both <strong>Treyarch (T-Engine)</strong> and <strong>Infinity Ward (IW Engine)</strong> codebases in general. While Treyarch formalized the <code>0x543377AB</code> (<code>T3WAD</code>) format in T5/T6, Infinity Ward titles like <em>Modern Warfare 3</em> (IW5 — <code>18409\pub\</code>) likewise download compressed aggregate Publisher Storage containers (<code>playlists_tuXX.aggr</code> and online WAD lumps) to minimize LSP round-trips.</li>
+<li><strong>What are <code>online_tu14_mp_english.wad</code> &amp; <code>online_tu14_sp_english.wad</code>?</strong> The <em>Call of Duty: Black Ops 1</em> (T5, Title Update 14) Demonware Publisher Storage WAD containers (<code>18301\pub\</code>) for Multiplayer and Singleplayer/Zombies.  </li>
+<li><strong>Is this limited to Treyarch or across the Call of Duty engine family?</strong> Aggregated Demonware Publisher Storage containers (<code>.wad</code> and <code>.aggr</code>) were used across both <strong>Treyarch (T-Engine)</strong> and <strong>Infinity Ward (IW Engine)</strong> codebases in general. While Treyarch formalized the <code>0x543377AB</code> (<code>T3WAD</code>) format in T5/T6, Infinity Ward titles like <em>Modern Warfare 3</em> (IW5, <code>18409\pub\</code>) likewise download compressed aggregate Publisher Storage containers (<code>playlists_tuXX.aggr</code> and online WAD lumps) to minimize LSP round-trips.</li>
 </ul>
-<p><img src="/assets/bo1_zpgdk_wad_download_runtime_log.png" alt="Demonware WAD Download in Call of Duty: Black Ops 1 MS Store Console"><br><em>Figure: Live engine console in ZPGDK (<code>t5s.exe</code> — Call of Duty: Black Ops 1 Microsoft Store) downloading and mounting <code>online_tu14_sp_english.wad</code> from Demonware Publisher Storage: <code>^3WAD: Big-endian WAD on Small-endian machine — Got Online WAD. 3 entries</code>.</em></p>
+<p><img src="/assets/bo1_zpgdk_wad_download_runtime_log.png" alt="Demonware WAD Download in Call of Duty: Black Ops 1 MS Store Console"><br><em>Figure: Live engine console in ZPGDK (<code>t5s.exe</code>, Call of Duty: Black Ops 1 Microsoft Store) downloading and mounting <code>online_tu14_sp_english.wad</code> from Demonware Publisher Storage: <code>^3WAD: Big-endian WAD on Small-endian machine</code> / <code>Got Online WAD. 3 entries</code>.</em></p>
 </blockquote>
 <p>If you have ever modded classic <em>DOOM</em>, inspected old <em>Quake</em> or <em>Half-Life</em> textures, or poked around the local cache folders of <em>Call of Duty</em> clients like <strong>Plutonium</strong> or <strong>ZPGDK (msclients)</strong>, you have inevitably run into the <code>.wad</code> file extension.</p>
-<p>Most developers know the famous trivia: <strong>WAD</strong> stands for <strong>&quot;Where&#39;s All the Data?&quot;</strong> — the legendary container format designed by John Carmack at id Software in 1993 for <em>DOOM</em> (id Tech 1).</p>
-<p>What almost <strong>no one</strong> knows — and what has <strong>zero public documentation on Google</strong> — is why <em>Call of Duty</em> titles (like <em>Black Ops 1</em> and <em>Black Ops 2</em>) still download <code>.wad</code> files (<code>online_tu14_mp_english.wad</code>, <code>online_tu17_mp.wad</code>, <code>online_tu17_zm.wad</code>) from <strong>Demonware&#39;s Publisher Storage</strong>, what binary format those mystery <code>.wad</code> files actually use, and how <strong>id Tech 7 &amp; id Tech 8</strong> (<em>DOOM Eternal</em> and <em>DOOM: The Dark Ages</em>) handle <code>.wad</code> files over 30 years later.</p>
+<p>Most developers know the famous trivia: <strong>WAD</strong> stands for <strong>&quot;Where&#39;s All the Data?&quot;</strong>, the legendary container format designed by John Carmack at id Software in 1993 for <em>DOOM</em> (id Tech 1).</p>
+<p>What almost <strong>no one</strong> knows, and what has <strong>zero public documentation on Google</strong>, is why <em>Call of Duty</em> titles (like <em>Black Ops 1</em> and <em>Black Ops 2</em>) still download <code>.wad</code> files (<code>online_tu14_mp_english.wad</code>, <code>online_tu17_mp.wad</code>, <code>online_tu17_zm.wad</code>) from <strong>Demonware&#39;s Publisher Storage</strong>, what binary format those mystery <code>.wad</code> files actually use, and how <strong>id Tech 7 &amp; id Tech 8</strong> (<em>DOOM Eternal</em> and <em>DOOM: The Dark Ages</em>) handle <code>.wad</code> files over 30 years later.</p>
 <p>In this deep dive, we will trace the entire architectural lineage of the WAD format, <strong>reverse-engineer Treyarch&#39;s undocumented <code>0x543377AB</code> Demonware <code>.wad</code> binary format byte-by-byte</strong>, unpack its hidden payloads, and examine how modern engines evolved the concept.</p>
 <hr>
 <h2>Part 1: Where&#39;s All the Data? (1993 id Tech 1 WAD Architecture)</h2>
@@ -644,7 +637,7 @@ struct filelump_t {
 <li><strong><code>PWAD</code> (Patch WAD):</strong> Contains custom overrides (custom maps, custom sprites, custom sounds).</li>
 </ul>
 <p>When you launch DOOM or UZDoom with <code>-iwad doom2.wad -file mymod.wad</code>, the engine concatenates <code>mymod.wad</code>&#39;s directory entries <strong>after</strong> <code>doom2.wad</code>&#39;s directory entries in a single global array (<code>lumpinfo[]</code>).</p>
-<p>When the engine requests an asset by name (e.g., <code>W_CheckNumForName(&quot;TITLEPIC&quot;)</code> or <code>W_GetNumForName(&quot;D_RUNNIN&quot;)</code>), <strong>it scans the directory array backwards from the last index down to <code>0</code></strong> (or uses a hash chain built in reverse order). Because the <code>PWAD</code> was loaded last, its lumps are found first — automatically shadowing the original <code>IWAD</code> assets in memory without ever touching the base game file on disk!</p>
+<p>When the engine requests an asset by name (e.g., <code>W_CheckNumForName(&quot;TITLEPIC&quot;)</code> or <code>W_GetNumForName(&quot;D_RUNNIN&quot;)</code>), <strong>it scans the directory array backwards from the last index down to <code>0</code></strong> (or uses a hash chain built in reverse order). Because the <code>PWAD</code> was loaded last, its lumps are found first, automatically shadowing the original <code>IWAD</code> assets in memory without ever touching the base game file on disk!</p>
 <hr>
 <h2>Part 2: The Evolutionary Tree (Quake, GoldSrc &amp; IW Engine)</h2>
 <p>As 3D hardware accelerated and engines grew, the WAD format branched across the entire <strong>id Tech family tree</strong>:</p>
@@ -660,17 +653,17 @@ struct filelump_t {
                 ├──► .IWD (ZIP VFS) &amp; .FF (FastFiles - precompiled zone streams)
                 └──► Demonware Publisher Storage: online_tuXX_*.wad (Treyarch T3WAD!)
 </code></pre>
-<p>Wait — look at that last branch. Why on earth does <em>Call of Duty</em> have <code>.wad</code> files inside its <strong>Demonware</strong> networking cache?</p>
+<p>Wait: look at that last branch. Why on earth does <em>Call of Duty</em> have <code>.wad</code> files inside its <strong>Demonware</strong> networking cache?</p>
 <hr>
 <h2>Part 3: Reverse-Engineering Call of Duty&#39;s Undocumented Demonware <code>.wad</code> Files</h2>
 <p>If you inspect the local Demonware Publisher Storage cache dumped by <em>Call of Duty</em> clients such as <strong>Plutonium</strong> (<code>%LOCALAPPDATA%\Plutonium\storage\demonware\&lt;title_id&gt;\pub\</code>), you will find files with <code>.wad</code> extensions sitting right next to FastFiles (<code>.ff</code>):</p>
 <ul>
-<li><code>18301\pub\online_tu14_mp_english.wad</code> (<em>Call of Duty: Black Ops 1</em> — Multiplayer)</li>
-<li><code>18301\pub\online_tu14_sp_english.wad</code> (<em>Call of Duty: Black Ops 1</em> — Singleplayer / Zombies)</li>
-<li><code>18397\pub\online_tu17_mp.wad</code> (<em>Call of Duty: Black Ops 2</em> — Multiplayer, Title Update 17)</li>
-<li><code>18397\pub\online_tu17_zm.wad</code> (<em>Call of Duty: Black Ops 2</em> — Zombies, Title Update 17)</li>
+<li><code>18301\pub\online_tu14_mp_english.wad</code> (<em>Call of Duty: Black Ops 1</em>, Multiplayer)</li>
+<li><code>18301\pub\online_tu14_sp_english.wad</code> (<em>Call of Duty: Black Ops 1</em>, Singleplayer / Zombies)</li>
+<li><code>18397\pub\online_tu17_mp.wad</code> (<em>Call of Duty: Black Ops 2</em>, Multiplayer, Title Update 17)</li>
+<li><code>18397\pub\online_tu17_zm.wad</code> (<em>Call of Duty: Black Ops 2</em>, Zombies, Title Update 17)</li>
 </ul>
-<h3>What is <code>online_tu17_mp.wad</code> and <code>online_tu17_zm.wad</code>? (Call of Duty: Black Ops 2 — Title Update 17)</h3>
+<h3>What is <code>online_tu17_mp.wad</code> and <code>online_tu17_zm.wad</code>? (Call of Duty: Black Ops 2, Title Update 17)</h3>
 <p><strong><code>online_tu17_mp.wad</code></strong> is the official, proprietary <strong>Demonware Publisher Storage</strong> container downloaded by <strong><em>Call of Duty: Black Ops II</em> (Treyarch T6 engine)</strong> under <strong>Title Update 17 (TU17)</strong>. It is <strong>not</strong> a classic DOOM PWAD or a Zandronum multiplayer patch; it is a custom Treyarch binary archive (<code>0x543377AB</code> / <code>T3WAD</code> header) stored in <code>%LOCALAPPDATA%\Plutonium\storage\demonware\18397\pub\online_tu17_mp.wad</code> (or fetched directly from Demonware&#39;s LSP/HTTP servers on Steam and Microsoft Store / Xbox PC builds).</p>
 <p>When <em>Black Ops II</em> connects online, it downloads <code>online_tu17_mp.wad</code> (for Multiplayer) and <code>online_tu17_zm.wad</code> (for Zombies) into RAM to mount 8 zlib-compressed configuration lumps:</p>
 <ul>
@@ -683,13 +676,13 @@ struct filelump_t {
 <li><code>entitlements.info</code> (Season Pass &amp; DLC bitmask checks)</li>
 <li><code>youtube.info</code> (YouTube Data API v2 key for BO2&#39;s built-in livestreaming)</li>
 </ul>
-<h3>What is <code>online_tu14_mp_english.wad</code> and <code>online_tu14_sp_english.wad</code>? (Call of Duty: Black Ops 1 — Title Update 14)</h3>
-<p><strong><code>online_tu14_mp_english.wad</code></strong> (Multiplayer) and <strong><code>online_tu14_sp_english.wad</code></strong> (Singleplayer / Zombies) are the official Demonware Publisher Storage archives utilized by <strong><em>Call of Duty: Black Ops 1</em> (Treyarch T5 engine)</strong> under <strong>Title Update 14 (TU14)</strong>.</p>
+<h3>What is <code>online_tu14_mp_english.wad</code> and <code>online_tu14_sp_english.wad</code>? (Call of Duty: Black Ops 1, Title Update 14)</h3>
+<p><strong><code>online_tu14_mp_english.wad</code></strong> (Multiplayer) and <strong><code>online_tu14_sp_english.wad</code></strong> (Singleplayer / Zombies) are the official Demonware Publisher Storage archives used by <strong><em>Call of Duty: Black Ops 1</em> (Treyarch T5 engine)</strong> under <strong>Title Update 14 (TU14)</strong>.</p>
 <p>When the Black Ops 1 client connects to Activision/Demonware online services (on Steam, MS Store / ZPGDK, or community clients like Plutonium), it downloads this <code>.wad</code> file to initialize online multiplayer playlists (<code>playlists_mp.inf</code>), Mercenary contracts (<code>contracts.dat</code>), geographic matchmaking regions (<code>geogroups.info</code>), remote DVAR ACL limits (<code>restrict_access_wad_mp.csv</code>), and localized English Message of the Day strings (<code>motd-mp-english.txt</code>) in a single compressed stream.</p>
 <p>If you search Google for <code>online_tu17_mp.wad</code> or <code>online_tu14_mp_english.wad</code>, AI Overviews and forum threads often misidentify them as DOOM / Zandronum server WADs solely because of the <code>.wad</code> file extension. In reality, they use Treyarch&#39;s custom <code>0x543377AB</code> binary container format.</p>
 <p>Let&#39;s open a hex editor and prove it byte-by-byte.</p>
 <h3>1. Why Does Demonware Use <code>.wad</code> Files?</h3>
-<p>In <em>Call of Duty</em>, <strong>Demonware</strong> handles authentication, matchmaking, stats, and <strong>Publisher Storage (<code>/pub/</code>)</strong> — a cloud key-value file store that the game client queries on boot via <code>bdTitleUtilities</code> / <code>DWFileTask</code> to fetch live-service configurations without requiring a binary patch.</p>
+<p>In <em>Call of Duty</em>, <strong>Demonware</strong> handles authentication, matchmaking, stats, and <strong>Publisher Storage (<code>/pub/</code>)</strong>, a cloud key-value file store that the game client queries on boot via <code>bdTitleUtilities</code> / <code>DWFileTask</code> to fetch live-service configurations without requiring a binary patch.</p>
 <p>During the 7th-generation console era (Xbox 360 / PS3 / PC), millions of concurrent players logging into <em>Black Ops 1</em> (T5) and <em>Black Ops 2</em> (T6) needed to download up to <strong>8 separate configuration files</strong> before entering a lobby (playlists, contracts, Message of the Day, COD TV menus, League Play divisions, voting polls, and DVAR restrictions).</p>
 <p>Issuing 8 separate Demonware LSP/HTTP file-transfer RPCs per player created massive transaction overhead on Demonware&#39;s backend.</p>
 <ul>
@@ -706,7 +699,7 @@ struct filelump_t {
 00000030: 00 b5 9f 00 03 69 2e 00 00 01 70 63 6f 64 74 76  |.....i....pcodtv|
 </code></pre>
 <p>Look closely at the first 4 bytes: <code>AB 77 33 54</code>.
-When read as a 32-bit Little-Endian integer, that is <strong><code>0x543377AB</code></strong> — which in ASCII is <strong><code>&quot;T3w\xAB&quot;</code></strong> (<strong>Treyarch WAD</strong>)!</p>
+When read as a 32-bit Little-Endian integer, that is <strong><code>0x543377AB</code></strong>, which in ASCII is <strong><code>&quot;T3w\xAB&quot;</code></strong> (<strong>Treyarch WAD</strong>)!</p>
 <p>Even more fascinating is a classic 7th-gen console engineering quirk inside this file: <strong>Hybrid Endianness</strong>. While the 16-byte file header is stored in <strong>Little-Endian (LE)</strong>, the integers inside each 44-byte directory entry (<code>compSize</code>, <code>decompSize</code>, <code>filePos</code>) are stored in <strong>Big-Endian (BE)</strong> (network byte order / Xbox 360 PowerPC &amp; PS3 Cell BE native byte order)!</p>
 <p>Here is the exact reverse-engineered C struct definition for Treyarch&#39;s Demonware WAD format:</p>
 <pre><code class="language-c">#include &lt;stdint.h&gt;
@@ -743,7 +736,7 @@ struct T3WadLumpEntry {
 [Game-Engine] Read 40 bytes of file spstatsCompressed. (750ms)
 [Game-Engine] Stats blob received from Demonware for controller 0.
 </code></pre>
-<p>Notice the three groundbreaking confirmations in this log:</p>
+<p>Notice the three concrete confirmations in this log:</p>
 <ol>
 <li><strong>The Live Download (<code>565ms</code>)</strong>: The client fetches <code>online_tu14_sp_english.wad</code> (3,493 bytes) directly from the official Activision/Demonware storage servers upon initialization.</li>
 <li><strong>The Endianness Warning</strong>: <code>^3WAD: Big-endian WAD on Small-endian machine</code>! The engine&#39;s low-level filesystem parser explicitly verifies that the WAD was compiled in Big-Endian format (PowerPC Xbox 360 / Cell BE) and executes runtime byte-swapping routines (<code>_byteswap_ulong</code>) to unpack it on modern x86/x64 Small-Endian CPU architecture.</li>
@@ -752,7 +745,7 @@ struct T3WadLumpEntry {
 <hr>
 <h3>4. What is Actually Inside Those Demonware <code>.wad</code> Files?</h3>
 <p>By writing a parser for <code>T3WadHeader</code> and inflating each <code>zlib</code> stream at <code>filePos</code>, we can extract every single lump from the <code>.wad</code> files in <code>/storage/demonware/</code>:</p>
-<h4><code>online_tu14_mp_english.wad</code> (<em>Black Ops 1</em> / T5 — Built Oct 1, 2015 / May 1, 2012)</h4>
+<h4><code>online_tu14_mp_english.wad</code> (<em>Black Ops 1</em> / T5, Built Oct 1, 2015 / May 1, 2012)</h4>
 <table>
 <thead>
 <tr>
@@ -806,7 +799,7 @@ struct T3WadLumpEntry {
 <li>In the 2015 custom client WAD (<code>18301</code>), the old T5M developers repacked the WAD so <code>motd-mp-english.txt</code> reads <code>&quot;T5M got ^5REKT&quot;</code> and <code>motd-sp-english.txt</code> reads <code>&quot;^5Demynnfire ^7loves you ^1&lt;3^6&lt;3 This just in: Leaderboards! Zombies are fun!&quot;</code></li>
 </ul>
 </blockquote>
-<h4><code>online_tu17_mp.wad</code> &amp; <code>online_tu17_zm.wad</code> (<em>Black Ops 2</em> / T6 — Title Update 17)</h4>
+<h4><code>online_tu17_mp.wad</code> &amp; <code>online_tu17_zm.wad</code> (<em>Black Ops 2</em> / T6, Title Update 17)</h4>
 <table>
 <thead>
 <tr>
@@ -921,18 +914,18 @@ function unpackTreyarchWad(wadPath) {
 </ol>
 <hr>
 <h2>Part 4: How id Tech 7 &amp; id Tech 8 Handle WADs Today</h2>
-<p>What about id Software itself — the birthplace of the WAD? How do modern <strong>id Tech 7</strong> (<em>DOOM Eternal</em>) and <strong>id Tech 8</strong> (<em>DOOM: The Dark Ages</em>) treat <code>.wad</code> files?</p>
+<p>What about id Software itself, the birthplace of the WAD? How do modern <strong>id Tech 7</strong> (<em>DOOM Eternal</em>) and <strong>id Tech 8</strong> (<em>DOOM: The Dark Ages</em>) treat <code>.wad</code> files?</p>
 <p>There are two sides to the story: <strong>literal legacy <code>.wad</code> support</strong> and <strong>the modern <code>.resources</code> / <code>.streamdb</code> architecture</strong>.</p>
 <h3>1. Literal <code>.wad</code> Execution Inside id Tech 7 (<code>base/classicwads/</code>)</h3>
 <p>If you browse the installation directory of <em>DOOM Eternal</em> (id Tech 7), you will find a folder that looks straight out of 1994:</p>
 <pre><code class="language-text">DOOM Eternal/
  └── base/
       └── classicwads/
-           ├── doom.wad    (The Ultimate DOOM IWAD)
+           ├── doom.wad    (1995 4-episode DOOM IWAD)
            └── doom2.wad   (DOOM II: Hell on Earth IWAD)
 </code></pre>
-<p>Why are unmodified 1993/1994 <code>.wad</code> files sitting inside a cutting-edge Vulkan engine?
-Inside the <strong>Fortress of Doom</strong> (the Doom Slayer&#39;s orbital hub — located in the Mars/Earth system!), there is an old 1990s CRT computer on the Slayer&#39;s desk. When you interact with it, <strong>id Tech 7 boots a native, embedded classic DOOM engine instance</strong> that renders directly into a virtual CRT texture inside the 3D scene and reads <code>base/classicwads/doom.wad</code> and <code>doom2.wad</code> using the classic <code>wadinfo_t</code> / <code>filelump_t</code> lump loader!</p>
+<p>Why are unmodified 1993/1994 <code>.wad</code> files sitting inside a modern Vulkan engine?
+Inside the <strong>Fortress of Doom</strong> (the Doom Slayer&#39;s orbital hub, located in the Mars/Earth system!), there is an old 1990s CRT computer on the Slayer&#39;s desk. When you interact with it, <strong>id Tech 7 boots a native, embedded classic DOOM engine instance</strong> that renders directly into a virtual CRT texture inside the 3D scene and reads <code>base/classicwads/doom.wad</code> and <code>doom2.wad</code> using the classic <code>wadinfo_t</code> / <code>filelump_t</code> lump loader!</p>
 <p>In fact, PC modders quickly discovered that because id Tech 7&#39;s embedded emulator uses standard <code>W_Init</code> lump parsing, you can replace or drop custom vanilla-compatible <code>.wad</code> files into <code>base/classicwads/</code> and play custom DOOM levels on the Doom Slayer&#39;s computer inside <em>DOOM Eternal</em>.</p>
 <h3>2. From <code>.wad</code> to <code>.resources</code> &amp; <code>.streamdb</code> (The 64-Bit Spiritual Successor)</h3>
 <p>For its own native assets, id Tech 7 and id Tech 8 no longer use <code>.wad</code> or <code>.pk4</code>. Instead, they split the archive system into two specialized container types:</p>
@@ -953,15 +946,15 @@ Inside the <strong>Fortress of Doom</strong> (the Doom Slayer&#39;s orbital hub 
 </ol>
 <hr>
 <h2>Conclusion</h2>
-<p>From a 12-byte header and 8-character lump names in 1993 <em>DOOM</em>, to Treyarch&#39;s undocumented <code>0x543377AB</code> (<code>T3w\xAB</code>) Demonware <code>.wad</code> containers (<code>online_tu17_mp.wad</code>, <code>online_tu17_zm.wad</code>, <code>online_tu14_mp_english.wad</code>, <code>online_tu14_sp_english.wad</code>) powering <em>Call of Duty: Black Ops 1 &amp; 2</em> live-service playlists, to <code>base/classicwads/</code> and 64-bit <code>.resources</code> tables in <em>DOOM Eternal</em> — the <strong>WAD</strong> is one of the longest-living architectural patterns in video game history.</p>
+<p>From a 12-byte header and 8-character lump names in 1993 <em>DOOM</em>, to Treyarch&#39;s undocumented <code>0x543377AB</code> (<code>T3w\xAB</code>) Demonware <code>.wad</code> containers (<code>online_tu17_mp.wad</code>, <code>online_tu17_zm.wad</code>, <code>online_tu14_mp_english.wad</code>, <code>online_tu14_sp_english.wad</code>) powering <em>Call of Duty: Black Ops 1 &amp; 2</em> live-service playlists, to <code>base/classicwads/</code> and 64-bit <code>.resources</code> tables in <em>DOOM Eternal</em>: the <strong>WAD</strong> is one of the longest-living architectural patterns in video game history.</p>
 <hr>
 <h2>Frequently Asked Questions (FAQ): <code>online_tu17_mp.wad</code> &amp; Demonware WADs</h2>
 <h3>What is <code>online_tu17_mp.wad</code>? (O que é o arquivo <code>online_tu17_mp.wad</code>?)</h3>
-<p><strong>EN:</strong> <code>online_tu17_mp.wad</code> is <strong>NOT</strong> a DOOM or Zandronum multiplayer mod. It is an official <strong>Call of Duty: Black Ops II (T6 — Title Update 17)</strong> online configuration container downloaded from <strong>Activision / Demonware Publisher Storage</strong> (<code>18397\pub\online_tu17_mp.wad</code>). Compiled using Treyarch&#39;s custom <code>T3WAD</code> binary format (magic bytes <code>AB 77 33 54</code> / <code>0x543377AB</code>), it bundles 8 zlib-compressed lumps (<code>playlists_mp.info</code>, <code>codtv-mp.json</code>, <code>voting-mp.json</code>, <code>motd-mp-english.json</code>, <code>leagues.info</code>, <code>message_encryption.dat</code>, <code>entitlements.info</code>, and <code>youtube.info</code>) into a single network transfer.<br><strong>PT-BR:</strong> O arquivo <strong><code>online_tu17_mp.wad</code> NÃO é um mod de DOOM ou Zandronum</strong>. Ele é um pacote binário oficial de configuração online de <strong>Call of Duty: Black Ops II (T6 — Title Update 17)</strong> baixado dos servidores <strong>Demonware Publisher Storage</strong> da Activision (<code>18397\pub\online_tu17_mp.wad</code>). Ele utiliza o formato proprietário <code>T3WAD</code> da Treyarch (assinatura mágica <code>0x543377AB</code> / <code>&quot;T3w\xAB&quot;</code>) e agrupa 8 arquivos comprimidos com <code>zlib</code> (playlists do multiplayer <code>playlists_mp.info</code>, configurações da League Play <code>leagues.info</code>, COD TV <code>codtv-mp.json</code>, votações, Message of the Day e chaves de telemetria) em um único download ao iniciar o modo online.</p>
+<p><strong>EN:</strong> <code>online_tu17_mp.wad</code> is <strong>NOT</strong> a DOOM or Zandronum multiplayer mod. It is an official <strong>Call of Duty: Black Ops II (T6, Title Update 17)</strong> online configuration container downloaded from <strong>Activision / Demonware Publisher Storage</strong> (<code>18397\pub\online_tu17_mp.wad</code>). Compiled using Treyarch&#39;s custom <code>T3WAD</code> binary format (magic bytes <code>AB 77 33 54</code> / <code>0x543377AB</code>), it bundles 8 zlib-compressed lumps (<code>playlists_mp.info</code>, <code>codtv-mp.json</code>, <code>voting-mp.json</code>, <code>motd-mp-english.json</code>, <code>leagues.info</code>, <code>message_encryption.dat</code>, <code>entitlements.info</code>, and <code>youtube.info</code>) into a single network transfer.<br><strong>PT-BR:</strong> O arquivo <strong><code>online_tu17_mp.wad</code> NÃO é um mod de DOOM ou Zandronum</strong>. Ele é um pacote binário oficial de configuração online de <strong>Call of Duty: Black Ops II (T6, Title Update 17)</strong> baixado dos servidores <strong>Demonware Publisher Storage</strong> da Activision (<code>18397\pub\online_tu17_mp.wad</code>). Ele utiliza o formato proprietário <code>T3WAD</code> da Treyarch (assinatura mágica <code>0x543377AB</code> / <code>&quot;T3w\xAB&quot;</code>) e agrupa 8 arquivos comprimidos com <code>zlib</code> (playlists do multiplayer <code>playlists_mp.info</code>, configurações da League Play <code>leagues.info</code>, COD TV <code>codtv-mp.json</code>, votações, Message of the Day e chaves de telemetria) em um único download ao iniciar o modo online.</p>
 <h3>What is <code>online_tu17_zm.wad</code>?</h3>
 <p><code>online_tu17_zm.wad</code> is the Zombies equivalent of <code>online_tu17_mp.wad</code> in <em>Call of Duty: Black Ops II</em> (Title Update 17). It uses the same <code>0x543377AB</code> (<code>T3WAD</code>) header and stores 4 zlib-compressed lumps for Zombies online matchmaking: <code>playlists_zm.info</code>, <code>codtv-zm.json</code>, <code>voting-zm.json</code>, and <code>motd-zm-english.json</code>.</p>
 <h3>What are <code>online_tu14_mp_english.wad</code> and <code>online_tu14_sp_english.wad</code>?</h3>
-<p>They are the <em>Call of Duty: Black Ops 1</em> (T5 — Title Update 14) Demonware Publisher Storage WAD containers (<code>18301\pub\</code>). <code>online_tu14_mp_english.wad</code> carries <code>contracts.dat</code>, <code>geogroups.info</code>, <code>motd-mp-english.txt</code>, <code>playlists_mp.info</code>, and <code>restrict_access_wad_mp.csv</code>, while <code>online_tu14_sp_english.wad</code> carries Singleplayer/Zombies online configuration lumps.</p>
+<p>They are the <em>Call of Duty: Black Ops 1</em> (T5, Title Update 14) Demonware Publisher Storage WAD containers (<code>18301\pub\</code>). <code>online_tu14_mp_english.wad</code> carries <code>contracts.dat</code>, <code>geogroups.info</code>, <code>motd-mp-english.txt</code>, <code>playlists_mp.info</code>, and <code>restrict_access_wad_mp.csv</code>, while <code>online_tu14_sp_english.wad</code> carries Singleplayer/Zombies online configuration lumps.</p>
 <h3>How can I open or extract <code>online_tu17_mp.wad</code> or <code>online_tu14_mp_english.wad</code>?</h3>
 <p>You can open, inspect, and extract Treyarch <code>0x543377AB</code> Demonware <code>.wad</code> files directly in your browser using <strong><a href="/tools/universal-file/">Spet&#39;s Universal Game File Opener</a></strong> (100% client-side, zero uploads), or by running the Node.js <code>unpackTreyarchWad</code> script provided in Part 3 of this article.</p>
 <blockquote>
@@ -972,7 +965,7 @@ Inside the <strong>Fortress of Doom</strong> (the Doom Slayer&#39;s orbital hub 
             </article>
         </main>
 
-        <footer class="py-8 border-t border-white/[0.08] text-center text-xs text-slate-500">
+        <footer class="py-8 border-t border-white/[0.08] text-center text-xs text-slate-400">
             <p>Eduardo Gelain · SpetDev. All rights reserved.</p>
             <p class="mt-1">
                 <a href="/sitemap.xml" class="hover:underline text-slate-400">Sitemap</a> · 
@@ -990,39 +983,61 @@ Inside the <strong>Fortress of Doom</strong> (the Doom Slayer&#39;s orbital hub 
 
     <script defer src="/app.min.js"></script>
     <script>
-        document.addEventListener('DOMContentLoaded', () => {
-            const cursor = document.getElementById('custom-cursor');
-            if (!cursor) return;
+        (() => {
+            const initCustomCursor = () => {
+                const cursor = document.getElementById('custom-cursor');
+                if (!cursor) return;
+                const isTouchOnly = window.matchMedia && window.matchMedia('(any-hover: none) and (any-pointer: coarse)').matches;
+                if (isTouchOnly) return;
 
-            let cx = -100, cy = -100;
-            let lastTarget = null;
-            let isHover = false;
-            let rafPending = false;
+                document.documentElement.classList.add('custom-cursor-ready');
 
-            const updateCursor = () => {
-                rafPending = false;
-                const nextHover = Boolean(
-                    lastTarget &&
-                    lastTarget.closest &&
-                    lastTarget.closest('a, button, .clickable')
-                );
-                if (nextHover !== isHover) {
-                    isHover = nextHover;
-                    cursor.dataset.hover = isHover ? '1' : '0';
-                }
-                cursor.style.transform = `translate3d(${cx}px, ${cy}px, 0) translate(-50%, -50%) scale(${isHover ? 1.5 : 1})`;
+                let cx = -100, cy = -100;
+                let lastTarget = null;
+                let isHover = false;
+                let rafPending = false;
+
+                const updateCursor = () => {
+                    rafPending = false;
+                    const nextHover = Boolean(
+                        lastTarget &&
+                        lastTarget.closest &&
+                        lastTarget.closest('a, button, .clickable')
+                    );
+                    if (nextHover !== isHover) {
+                        isHover = nextHover;
+                        cursor.dataset.hover = isHover ? '1' : '0';
+                    }
+                    cursor.style.transform = `translate3d(${cx}px, ${cy}px, 0) translate(-50%, -50%) scale(${isHover ? 1.5 : 1})`;
+                };
+
+                const onMove = (e) => {
+                    if (e.pointerType === 'touch') {
+                        document.documentElement.classList.remove('custom-cursor-ready');
+                        return;
+                    }
+                    if (!document.documentElement.classList.contains('custom-cursor-ready')) {
+                        document.documentElement.classList.add('custom-cursor-ready');
+                    }
+                    cx = e.clientX;
+                    cy = e.clientY;
+                    lastTarget = e.target;
+                    if (!rafPending) {
+                        rafPending = true;
+                        requestAnimationFrame(updateCursor);
+                    }
+                };
+
+                window.addEventListener('pointermove', onMove, { passive: true });
+                window.addEventListener('mousemove', onMove, { passive: true });
             };
 
-            window.addEventListener('mousemove', (e) => {
-                cx = e.clientX;
-                cy = e.clientY;
-                lastTarget = e.target;
-                if (!rafPending) {
-                    rafPending = true;
-                    requestAnimationFrame(updateCursor);
-                }
-            }, { passive: true });
-        });
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', initCustomCursor);
+            } else {
+                initCustomCursor();
+            }
+        })();
     </script>
 </body>
 </html>

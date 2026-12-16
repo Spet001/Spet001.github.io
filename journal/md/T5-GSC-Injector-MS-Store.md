@@ -8,7 +8,7 @@ While our initial research was inspired by the classic 32-bit findings documente
 
 ## 1. Runtime Plain-Text Compilation vs. Bytecode Trees
 
-Unlike *Black Ops II* (T6)—which pre-compiles scripts offline into binary bytecode blobs (`ASSET_TYPE_SCRIPT_PARSETREE`, Type `48`)—*Black Ops 1* (T5) stores `.gsc` scripts inside FastFiles (`.ff`) as plain-text source code wrapped inside **`ASSET_TYPE_RAWFILE` (Type `36` / `0x24`)** assets.
+Unlike *Black Ops II* (T6), which pre-compiles scripts offline into binary bytecode blobs (`ASSET_TYPE_SCRIPT_PARSETREE`, Type `48`), *Black Ops 1* (T5) stores `.gsc` scripts inside FastFiles (`.ff`) as plain-text source code wrapped inside **`ASSET_TYPE_RAWFILE` (Type `36` / `0x24`)** assets.
 
 When a level initializes, the engine queries `DB_FindXAssetHeader` for the target script, decompresses its payload in memory, and passes the raw text buffer directly to the internal runtime compiler (`Scr_CompileText` at `base + 0x4B43F0` and `Scr_PostCompileScripts` at `base + 0x4B8290`).
 
@@ -94,7 +94,7 @@ bool RegisterCustomScript(const std::wstring& filePath, const std::string& targe
 
 ## 4. Solving the `frontend.d3dbsp` Trap in Singleplayer & Zombies
 
-During testing on `BlackOps.exe`, we encountered a classic T5 engine quirk: **the main menu in Black Ops 1 is not a static 2D UI—it is an actual 3D level (`frontend.d3dbsp`)** where Mason is strapped to the interrogation chair in the room of televisions.
+During testing on `BlackOps.exe`, we encountered a classic T5 engine quirk: **the main menu in Black Ops 1 is not a static 2D UI; it is an actual 3D level (`frontend.d3dbsp`)** where Mason is strapped to the interrogation chair in the room of televisions.
 
 Because `frontend` boots the full scripting VM, the engine queries `DB_FindXAssetHeader` for shared scripts while still in the main menu. If the injector prematurely swaps in a Zombies mod script during the `frontend` load, the script references Zombies-specific functions that do not exist in `frontend.ff`, crashing the game before the menu even renders.
 

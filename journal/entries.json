@@ -1,5 +1,12 @@
 [
     {
+        "id": "entry_0023",
+        "title": "Building @WinM: Custom Windows 11 Taskbar, Explorer & Task Manager Without Windhawk or DLL Injection",
+        "date": "Dec 16, 2026",
+        "category": "Systems Programming & Windows Internals",
+        "file": "Building-Custom-Windows-Shell-WinM-DotNet10.md"
+    },
+    {
         "id": "entry_0022",
         "title": "Microsoft's New OG Xbox PC Backcompat Is Actually an Xbox 360 AOT Recomp (And Why Pre-Haswell CPUs Crash)",
         "date": "Nov 12, 2026",
@@ -43,7 +50,7 @@
     },
     {
         "id": "entry_0016",
-        "title": "DEVLOG: Rebuilding Outcaster from Scratch in Unity 6 — Live 3D HUD Tooling & Zombies Survival",
+        "title": "DEVLOG: Rebuilding Outcaster from Scratch in Unity 6: Live 3D HUD Tooling & Zombies Survival",
         "date": "Oct 16, 2026",
         "category": "Game Dev & Engine Tooling",
         "file": "DEVLOG-Outcaster-Unity-6.md"

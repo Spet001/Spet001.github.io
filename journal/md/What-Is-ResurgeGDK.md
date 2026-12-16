@@ -1,6 +1,6 @@
 # What is ResurgeGDK? Architectural Deep Dive: Steam-to-GDK Conversion, Workshop Support & Telemetry
 
-An engineering investigation into the architecture of **ResurgeGDK**—a systems compatibility layer, runtime bridge, and preservation ecosystem for *Call of Duty: Black Ops III* (Treyarch T7 Engine) operating across the Microsoft Game Development Kit (GDK), Windows Store AppX environments, and the Steam ecosystem.
+An engineering investigation into the architecture of **ResurgeGDK**: a systems compatibility layer, runtime bridge, and preservation ecosystem for *Call of Duty: Black Ops III* (Treyarch T7 Engine) operating across the Microsoft Game Development Kit (GDK), Windows Store AppX environments, and the Steam ecosystem.
 
 Official repository mirror: [ResurgeGDK Mirror on GitLab](https://gitlab.com/Spet001/resurgegdkbackup)
 
@@ -8,20 +8,20 @@ Official repository mirror: [ResurgeGDK Mirror on GitLab](https://gitlab.com/Spe
 
 ## 1. Overview & Architectural Scope
 
-When *Call of Duty: Black Ops III* was released in late 2015, the PC version was architected around standard Win32 execution patterns and Valve's Steamworks API. Over the following decade, the game accumulated a massive modding community, driven primarily by the Steam Workshop ecosystem—tens of thousands of custom Zombies maps, gameplay overhauls, and community asset packs.
+When *Call of Duty: Black Ops III* was released in late 2015, the PC version was architected around standard Win32 execution patterns and Valve's Steamworks API. Over the following decade, the game accumulated a massive modding community, driven primarily by the Steam Workshop ecosystem: tens of thousands of custom Zombies maps, gameplay overhauls, and community asset packs.
 
-However, modern distribution on the Microsoft Store and Xbox PC app introduced a distinct platform architecture. Rather than relying on standard Win32 execution, modern Store releases utilize the **Microsoft Game Development Kit (GDK)**. In this runtime environment:
+However, modern distribution on the Microsoft Store and Xbox PC app introduced a distinct platform architecture. Rather than relying on standard Win32 execution, modern Store releases use the **Microsoft Game Development Kit (GDK)**. In this runtime environment:
 
 * The executable binds to Microsoft Gaming Services (`xgameruntime.dll`).
 * User authentication and identity delegate to Xbox Live (`XUser`, `XStore`).
 * Filesystem access operates within AppX packaging manifests and sandboxed virtual stores.
-* Crucially, the build possesses **zero native integration with the Steamworks SDK** (`steam_api64.dll` is absent by default).
+* The GDK build possesses **zero native integration with the Steamworks SDK** (`steam_api64.dll` is absent by default).
 
 As a direct consequence, players on the Microsoft Store release were isolated: Steam Workshop mods could not be mounted, custom Zombies maps could not be natively selected, and matchmaking across servers was fragmented.
 
 ![Resurge Client Interface](/assets/resurge.png)
 
-**ResurgeGDK** was engineered to eliminate this platform divide. Rather than requiring separate, redundant game installations, ResurgeGDK establishes **cross-platform file compatibility**: it packages the necessary Steam dependencies (`steam_api64.dll`) alongside native GDK libraries, installing both the GDK executable (`Resurge Beta.exe`) and the standard Steam executable (`BlackOps3.exe`). This dual-runtime model allows players to run either the GDK Xbox PC version, the standard Steam version, or community dedicated servers via the bundled Ezz BOIII client from a single shared directory—while supporting Steam Workshop content via the BOIIIWD companion tool, Demonware telemetry interception for 999x GobbleGums, Serious' T7 Patch security protections, and an integrated GSC script injector.
+**ResurgeGDK** was engineered to eliminate this platform divide. Rather than requiring separate, redundant game installations, ResurgeGDK establishes **cross-platform file compatibility**: it packages the necessary Steam dependencies (`steam_api64.dll`) alongside native GDK libraries, installing both the GDK executable (`Resurge Beta.exe`) and the standard Steam executable (`BlackOps3.exe`). This dual-runtime model allows players to run either the GDK Xbox PC version, the standard Steam version, or community dedicated servers via the bundled Ezz BOIII client from a single shared directory, while supporting Steam Workshop content via the BOIIIWD companion tool, Demonware telemetry interception for 999x GobbleGums, Serious' T7 Patch security protections, and an integrated GSC script injector.
 
 ```text
 ┌────────────────────────────────────────────────────────────────────────┐
@@ -135,7 +135,7 @@ namespace resurge::entitlement {
         bool is_valid;
     };
 
-    // Detours Store entitlement checks to ensure installed DLC assets mount seamlessly
+    // Detours Store entitlement checks so installed DLC assets mount without license errors
     bool ValidateAndMountDlcPackage(const char* package_id, PackageMountInfo* out_info) {
         if (!out_info) return false;
         out_info->handle_id = 0x1000 + HashPackageId(package_id);
@@ -151,7 +151,7 @@ This ensures that pre-installed DLC maps and assets load without container initi
 
 ## 4. Steam Workshop via BOIIIWD & Bundled Ezz BOIII Client
 
-Because the Microsoft Store version does not interface with the Steam client, it lacks native access to the Steam Workshop subscription API. Furthermore, official server matchmaking is fragmented across platforms. ResurgeGDK overcomes both challenges through community tooling and client bundling:
+Because the Microsoft Store version does not interface with the Steam client, it lacks native access to the Steam Workshop subscription API. Official server matchmaking is also fragmented across platforms. ResurgeGDK overcomes both challenges through community tooling and client bundling:
 
 ### Steam Workshop Content via BOIIIWD Companion
 

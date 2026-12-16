@@ -4,12 +4,12 @@
 > Ever felt that standard web portfolios with flat cards and static lists get a little repetitive? I certainly did. Today, I'm thrilled to open-source and release the **Space 3.0 Interactive Galaxy Map (BETA)** directly inside my portfolio!  
 > If you love space exploration, sci-fi classics like *Mass Effect*, WebGL 3D graphics, or discovering hidden gaming easter eggs, **I warmly invite you to go test out the Galaxy Map right now on the main page!**
 >
-> 👉 **[Launch the 3D Galaxy Map Experience](https://spet01.dev/)** *(or press **Q** / type `/galaxymap` in the built-in CLI!)*
+> **[Launch the 3D Galaxy Map Experience](https://spet01.dev/)** *(or press **Q** / type `/galaxymap` in the built-in CLI!)*
 
 ---
 
 <div style="margin: 2rem 0; padding: 1.5rem; background: linear-gradient(135deg, rgba(6, 182, 212, 0.12) 0%, rgba(0, 0, 0, 0.7) 100%); border: 1px solid rgba(6, 182, 212, 0.35); border-radius: 1rem; text-align: center; box-shadow: 0 15px 35px rgba(0,0,0,0.5);">
-    <h3 style="color: #38bdf8; font-size: 1.5rem; font-weight: 800; margin-bottom: 0.5rem; text-transform: uppercase; letter-spacing: 0.05em;">🌌 Welcome to the SpetDev Galactic Cluster 🌌</h3>
+    <h3 style="color: #38bdf8; font-size: 1.5rem; font-weight: 800; margin-bottom: 0.5rem; text-transform: uppercase; letter-spacing: 0.05em;">Welcome to the SpetDev Galactic Cluster</h3>
     <p style="color: #cbd5e1; font-size: 0.95rem; max-width: 650px; margin: 0 auto 1.25rem;">Transforming static engineering projects into explorable celestial bodies with true 3D orbital physics, ambient audio channels, and secret sectors.</p>
     <a href="https://spet01.dev/" target="_blank" rel="noreferrer" style="display: inline-flex; align-items: center; gap: 0.6rem; padding: 0.8rem 1.8rem; background: #0284c7; color: #ffffff; text-decoration: none; border-radius: 0.75rem; font-weight: 800; font-size: 1rem; box-shadow: 0 8px 20px rgba(2, 132, 199, 0.4); transition: transform 0.2s, background 0.2s;">
         <i class="fas fa-compass" style="font-size: 1.25rem;"></i> Explore the Galaxy Map!
@@ -47,10 +47,10 @@ Every planet features a dynamic procedural surface shader and hosts **authentic 
 
 ### 3. Spatial Audio & Sector-Specific Soundtrack Streaming
 What is space flight without atmosphere? The Galaxy Map integrates a zero-bloat dynamic audio system streaming sector-specific ambient soundtracks:
-- **Galaxy Map Core**: *Mass Effect — Uncharted Worlds Theme*
-- **Low-Level & Reversing**: *Mass Effect 2 — The Illusive Man Theme*
-- **Game Dev Sector**: *Starfield OST — Into the Starfield*
-- **Solar System (UAC)**: *DOOM (1993) — At Doom's Gate (E1M1)*
+- **Galaxy Map Core**: *Mass Effect - Uncharted Worlds Theme*
+- **Low-Level & Reversing**: *Mass Effect 2 - The Illusive Man Theme*
+- **Game Dev Sector**: *Starfield OST - Into the Starfield*
+- **Solar System (UAC)**: *DOOM (1993) - At Doom's Gate (E1M1)*
 - **Secret Sectors**: Classic retro themes and dynamic muting whenever playable mini-games are launched!
 
 ---

@@ -17,6 +17,8 @@ const MASTER_JOURNAL_INDEX = path.join(JOURNAL_DIR, 'index.html');
 
 // Accurate SEO descriptions for each entry
 const ENTRY_DESCRIPTIONS = {
+    'Building-Custom-Windows-Shell-WinM-DotNet10': 'Architecture of @WinM, an out-of-process Windows 11 custom shell suite in C# / .NET 10 built without Windhawk or DLL injection: split floating taskbar islands with static and animated wallpapers, multi-tab pitch-black File Explorer with @Term and Everything IPC integration, WinM.Watchdog recovery, and WIP native NTDLL Task Manager.',
+    'entry_0023': 'Architecture of @WinM, an out-of-process Windows 11 custom shell suite in C# / .NET 10 built without Windhawk or DLL injection: split floating taskbar islands with static and animated wallpapers, multi-tab pitch-black File Explorer with @Term and Everything IPC integration, WinM.Watchdog recovery, and WIP native NTDLL Task Manager.',
     'Xbox-Backcompat-PC-Fusion-AOT': 'Reverse engineering Microsoft\'s PC Xbox backward compatibility runtime (Emu.exe / Project Fusion): static Phoenix (Phx) AOT recompilation of the Xbox 360 kernel and OG Xbox titles, MOVBE and AVX2 instruction audits on xeo3/xefu DLLs, and testing an XmlLite.dll IAT LoadLibraryW proxy on an Intel Core i5-3470.',
     'entry_0022': 'Reverse engineering Microsoft\'s PC Xbox backward compatibility runtime (Emu.exe / Project Fusion): static Phoenix (Phx) AOT recompilation of the Xbox 360 kernel and OG Xbox titles, MOVBE and AVX2 instruction audits on xeo3/xefu DLLs, and testing an XmlLite.dll IAT LoadLibraryW proxy on an Intel Core i5-3470.',
     'Building-Custom-Windows-Terminal-Cpp20': 'Why build a custom Windows terminal emulator from scratch? Architectural deep dive into Spet@term: pure C++20, Win32 ConPTY subsystem integration, Direct2D/DirectWrite sub-millisecond rendering, DXVA hardware-decoded video wallpapers, in-process Git tree resolution, and built-in micro-IDE tooling in a ~1.6 MB standalone binary consuming only ~3.6 MB idle RAM.',
@@ -41,7 +43,7 @@ const ENTRY_DESCRIPTIONS = {
     'entry_0012': 'A step-by-step practical guide to fixing stuttering and crashes in classic DirectX games using Spet\'s 4gb Patch Online (PE32/PE32+ Large Address Aware Studio) and DXVK Vulkan translation layer.',
     'Open-Source-3D-Assets': 'Releasing all original low-poly 3D models from the portfolio simulation and game prototypes: Jet, Astronaut, Rocket, Paratrooper, Space Chicken, Jailson Mendes, Cop, and the RuTracker test Moon.',
     'entry_0011': 'Releasing all original low-poly 3D models from the portfolio simulation and game prototypes: Jet, Astronaut, Rocket, Paratrooper, Space Chicken, Jailson Mendes, Cop, and the RuTracker test Moon.',
-    'What-Is-GSC': 'Comprehensive architectural guide to Game Scripting C (GSC), the bytecode VM engine behind Call of Duty titles by Eduardo Gelain.',
+    'What-Is-GSC': 'Full architectural guide to Game Scripting C (GSC), the bytecode VM engine behind Call of Duty titles by Eduardo Gelain.',
     'Cloudflare-Workers-Backend': 'Architecting zero-cost serverless backend APIs, rate limiters, and OAuth handlers for static GitHub Pages sites with Cloudflare Workers.',
     'T6-Open-Source-GSC-Mods': 'Open-sourcing custom game modes for Call of Duty: Black Ops 2 (T6) to preserve community game modifications.',
     'UWPCOD-GDK-DLC-Unlocker': 'Architectural research into UWP/GDK sandbox entitlement tokens, license verification routines, and runtime memory hooks for legacy software preservation.',
@@ -57,6 +59,7 @@ const ENTRY_DESCRIPTIONS = {
 };
 
 const ENTRY_KEYWORDS = {
+    'Building-Custom-Windows-Shell-WinM-DotNet10': '@WinM, WinM Shell, Custom Windows 11 Taskbar, Custom Windows Explorer, Without Windhawk, .NET 10 Windows Shell, Animated Taskbar Wallpaper, Anti-Ghosting Taskbar, NtQuerySystemInformation Task Manager, Spet@term Companion, Everything IPC, Eduardo Gelain, SpetDev',
     'Xbox-Backcompat-PC-Fusion-AOT': 'Xbox Backward Compatibility PC, Emu.exe, Project Fusion, Phoenix Compiler Phx, xeo3 DLL, xefu DLL, MOVBE AVX2 Ivy Bridge, XmlLite.dll IAT Proxy, Xbox 360 Static Recompilation, XenonRecomp, KOTOR II Microsoft Store, Eduardo Gelain, SpetDev',
     'Building-Custom-Windows-Terminal-Cpp20': 'Spet@term, Custom Windows Terminal, C++20 Terminal Emulator, Windows ConPTY API, Direct2D Terminal, DirectWrite Subpixel ClearType, Micro-IDE, Win32 Terminal, Win98 Workspace Explorer, DXVA Video Wallpaper, Low Memory Terminal, Eduardo Gelain, SpetDev',
     'What-Is-A-WAD-Modern-Games': 'online_tu17_mp.wad, online_tu17_zm.wad, online_tu14_mp_english.wad, online_tu14_sp_english.wad, T3WAD, 0x543377AB, Demonware Publisher Storage, Call of Duty Black Ops 2 WAD, Call of Duty Black Ops 1 WAD, Plutonium demonware pub wad, ZPGDK, What is a WAD, DOOM IWAD PWAD, id Tech 7 resources, Eduardo Gelain, SpetDev',
@@ -66,6 +69,36 @@ const ENTRY_KEYWORDS = {
 };
 
 const ENTRY_FAQ_SCHEMA = {
+    'Building-Custom-Windows-Shell-WinM-DotNet10': {
+        "@type": "FAQPage",
+        "@id": "https://spet01.dev/journal/Building-Custom-Windows-Shell-WinM-DotNet10/#faq",
+        "mainEntity": [
+            {
+                "@type": "Question",
+                "name": "What is @WinM?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "@WinM is a modular Windows 11 shell replacement and customization suite written in C# and .NET 10 as a companion to Spet@term. It replaces the stock taskbar with customizable floating islands (supporting static images, GIFs, and video wallpapers), adds a pitch-black multi-tab File Explorer, and includes an out-of-process Task Manager (currently WIP)."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "Does @WinM require Windhawk or DLL injection into explorer.exe?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "No. @WinM runs completely out-of-process via Win32, DWM, Shell, and NTDLL P/Invoke calls, backed by a standalone pure-Win32 WinM.Watchdog supervisor that immediately restores Shell_TrayWnd and Shell_SecondaryTrayWnd if the shell host exits unexpectedly."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "Where is the @WinM source code and current build status?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "The Taskbar and File Explorer modules are 100% functional today, while the native NTDLL Task Manager is actively WIP. Once Task Manager features and remaining bugfixes are complete, the full source code will be published on GitHub."
+                }
+            }
+        ]
+    },
     'Xbox-Backcompat-PC-Fusion-AOT': {
         "@type": "FAQPage",
         "@id": "https://spet01.dev/journal/Xbox-Backcompat-PC-Fusion-AOT/#faq",
@@ -75,7 +108,7 @@ const ENTRY_FAQ_SCHEMA = {
                 "name": "How does Microsoft's new OG Xbox backward compatibility on PC work?",
                 "acceptedAnswer": {
                     "@type": "Answer",
-                    "text": "The PC release runs Emu.exe (Project Fusion), a ~1 MB host/micro-hypervisor that emulates the Xbox 360 environment rather than Original Xbox hardware directly. All PowerPC code—including xb1krnl.exe, the Xbox 360 HUD, and the game—is statically AOT-compiled by Microsoft's Phoenix (Phx) compiler into native x86-64 DLLs (xeo3_*.dll and xefu_*.dll)."
+                    "text": "The PC release runs Emu.exe (Project Fusion), a ~1 MB host/micro-hypervisor that emulates the Xbox 360 environment rather than Original Xbox hardware directly. All PowerPC code (including xb1krnl.exe, the Xbox 360 HUD, and the game) is statically AOT-compiled by Microsoft's Phoenix (Phx) compiler into native x86-64 DLLs (xeo3_*.dll and xefu_*.dll)."
                 }
             },
             {
@@ -121,7 +154,7 @@ const ENTRY_FAQ_SCHEMA = {
                 "name": "Does Spet@term support full-screen interactive console applications like diskpart, vim, and python?",
                 "acceptedAnswer": {
                     "@type": "Answer",
-                    "text": "Yes. Spet@term integrates directly with the native Windows ConPTY (CreatePseudoConsole) API and maintains alternate screen buffers (VT100 escape sequences like \\x1b[?1049h), enabling seamless execution of diskpart, vim, python, and interactive CLI programs without scrollback corruption."
+                    "text": "Yes. Spet@term integrates directly with the native Windows ConPTY (CreatePseudoConsole) API and maintains alternate screen buffers (VT100 escape sequences like \\x1b[?1049h), enabling direct execution of diskpart, vim, python, and interactive CLI programs without scrollback corruption."
                 }
             }
         ]
@@ -255,7 +288,7 @@ const ENTRY_FAQ_SCHEMA = {
                 "name": "How did Mass Effect inspire Eduardo Gelain's 3D portfolio?",
                 "acceptedAnswer": {
                     "@type": "Answer",
-                    "text": "The entire 3D interface of spet01.dev—including the Three.js Galaxy Map, holographic orbit rings, star clusters, and Systems Alliance blue-orange HUD typography—was directly inspired by the Normandy CIC Galaxy Map and BioWare's Mass Effect trilogy."
+                    "text": "The entire 3D interface of spet01.dev (including the Three.js Galaxy Map, holographic orbit rings, star clusters, and Systems Alliance blue-orange HUD typography) was directly inspired by the Normandy CIC Galaxy Map and BioWare's Mass Effect trilogy."
                 }
             },
             {
@@ -277,7 +310,7 @@ const ENTRY_FAQ_SCHEMA = {
                 "name": "How does UWP Dumper inject code into restricted Windows 10/11 AppContainer sandboxes?",
                 "acceptedAnswer": {
                     "@type": "Answer",
-                    "text": "UWP Dumper leverages the Windows process creation lifecycle by spawning the target UWP package in a suspended state (DEBUG_PROCESS), modifying thread tokens and memory rights before AppContainer isolation takes effect, and safely injecting native C/C++ DLLs."
+                    "text": "UWP Dumper uses the Windows process creation lifecycle by spawning the target UWP package in a suspended state (DEBUG_PROCESS), modifying thread tokens and memory rights before AppContainer isolation takes effect, and safely injecting native C/C++ DLLs."
                 }
             },
             {
@@ -914,7 +947,7 @@ ${articleHtml}
         const slug = getSlug(e);
         const desc = ENTRY_DESCRIPTIONS[slug] || ENTRY_DESCRIPTIONS[e.id] || `${e.title} - Research paper.`;
         return `                    <article class="p-5 rounded-xl bg-white/[0.03] hover:bg-white/[0.06] border border-white/[0.08] hover:border-primary/40 transition-colors">
-                        <time class="text-xs font-mono text-slate-500 mb-2 block">${e.date}</time>
+                        <time class="text-xs font-mono text-slate-400 mb-2 block">${e.date}</time>
                         <h2 class="text-base font-bold text-white mb-2">
                             <a href="/journal/${slug}/" class="hover:text-primary transition-colors">${e.title}</a>
                         </h2>
@@ -972,7 +1005,7 @@ ${journalCardsHtml}
                 <h1 class="text-2xl sm:text-4xl font-bold text-white mb-2">Privacy Policy &amp; Cookie Statement</h1>
                 <p class="text-xs text-slate-400 font-mono mb-6">Last updated: September 2026</p>
                 <div class="space-y-4 text-sm text-slate-300 leading-relaxed">
-                    <p>This portfolio is hosted as a static website on GitHub Pages and leverages Cloudflare Workers at the edge for backend functionality.</p>
+                    <p>This portfolio is hosted as a static website on GitHub Pages and uses Cloudflare Workers at the edge for backend functionality.</p>
                     <p>This website does not use third-party tracking cookies and does not store personally identifiable information (PII) on your device without explicit consent.</p>
                 </div>
             </section>

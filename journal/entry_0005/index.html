@@ -206,23 +206,29 @@
         body {
             background-color: #050505;
             color: #e2e8f0;
-            cursor: none !important;
             overflow-x: hidden;
         }
 
-        a,
-        button,
-        .clickable { cursor: none !important; }
+        html.custom-cursor-ready body,
+        html.custom-cursor-ready a,
+        html.custom-cursor-ready button,
+        html.custom-cursor-ready .clickable { cursor: none !important; }
+
+        html:not(.custom-cursor-ready) #custom-cursor { opacity: 0; }
+
+        @media (any-hover: none) and (any-pointer: coarse) {
+            #custom-cursor { display: none !important; }
+        }
 
         .glass-panel {
-            background: rgba(8, 10, 15, 0.88);
+            background: rgba(8, 10, 15, 0.82);
             border: 1px solid rgba(255, 255, 255, 0.08);
-            box-shadow: 0 8px 24px 0 rgba(0, 0, 0, 0.45);
+            box-shadow: 0 6px 18px 0 rgba(0, 0, 0, 0.4);
         }
 
         .glass-panel:hover {
-            border-color: rgba(0, 170, 255, 0.35);
-            box-shadow: 0 12px 35px -10px rgba(0, 170, 255, 0.18), 0 8px 24px -8px rgba(0, 0, 0, 0.5);
+            border-color: rgba(0, 170, 255, 0.45);
+            box-shadow: 0 10px 24px -8px rgba(0, 0, 0, 0.6);
         }
 
         /* Custom Scrollbar */
@@ -298,13 +304,9 @@
         }
 
         #projects article:hover {
-            transform: translateY(-6px);
-            border-color: rgba(0, 170, 255, 0.6) !important;
-            box-shadow: 
-                inset 0 0 0 1px rgba(0, 170, 255, 0.45),
-                inset 0 0 22px rgba(0, 170, 255, 0.15),
-                0 16px 36px -8px rgba(0, 170, 255, 0.24),
-                0 12px 28px -6px rgba(0, 0, 0, 0.65) !important;
+            transform: translateY(-4px);
+            border-color: rgba(0, 170, 255, 0.45) !important;
+            box-shadow: 0 10px 24px -8px rgba(0, 0, 0, 0.6) !important;
         }
 
         @media (prefers-reduced-motion: reduce) {
@@ -338,15 +340,6 @@
         #custom-cursor[data-hover="1"] {
             background-color: rgba(0, 170, 255, 0.2);
             border-color: #fff;
-        }
-
-        /* Mascot Companion styles */
-        @keyframes astroFloat {
-            0%, 100% { transform: translateY(0px) rotate(0deg); }
-            50% { transform: translateY(-5px) rotate(-1.5deg); }
-        }
-        .astro-float {
-            animation: astroFloat 3.5s ease-in-out infinite;
         }
 
         /* Subtle bubble entrance animations and transitions */
@@ -433,9 +426,9 @@
             animation: walk-back-and-forth 12s linear infinite;
             cursor: pointer;
             display: inline-block;
-            font-size: 1.6rem;
+            font-size: 0.95rem;
+            white-space: nowrap;
             margin-left: 1rem;
-            filter: drop-shadow(0 0 5px rgba(255,255,255,0.3));
         }
 
         /* Journal Markdown Reader Styles */
@@ -505,13 +498,13 @@
     </script>
 </head>
 
-<body class="antialiased selection:bg-primary selection:text-white">
+<body class="antialiased selection:bg-primary selection:text-slate-950">
     <div id="custom-cursor"></div>
     <!-- Pre-hydration initial loading overlay -->
     <div id="initial-loading-screen" data-nosnippet="true" aria-hidden="true" class="fixed inset-0 z-[99998] bg-[#050505] flex flex-col justify-between p-8 sm:p-12 select-none transition-opacity duration-700 ease-out" style="background-color: #050505;">
         <div class="flex items-center gap-2.5">
             <span class="text-sm font-semibold tracking-tight text-white">Eduardo Gelain</span>
-            <span class="text-slate-600">/</span>
+            <span class="text-slate-600" aria-hidden="true">/</span>
             <span class="text-xs text-slate-400">SpetDev</span>
         </div>
 
@@ -582,7 +575,7 @@
                     <p class="text-slate-300 text-sm leading-relaxed">Building the first 100% open-source C++ GSC injector for Black Ops 2 Microsoft Store edition with inline execution detours.</p>
                 </header>
                 <div id="content" class="markdown-body" data-prerendered="T6-GSC-Injector-MS-Store">
-<p>Writing a custom GSC (Game Script Code) injector for <em>Call of Duty: Black Ops II</em> (T6) on PC is a notoriously difficult challenge. For years, the community has relied on closed-source tools like <em>GSC Studio</em>, which makes learning and porting mods to new environments—like the modern UWP / Microsoft Store release of the game—virtually impossible.</p>
+<p>Writing a custom GSC (Game Script Code) injector for <em>Call of Duty: Black Ops II</em> (T6) on PC is a notoriously difficult challenge. For years, the community has relied on closed-source tools like <em>GSC Studio</em>, which makes learning and porting mods to new environments (like the modern UWP / Microsoft Store release of the game) virtually impossible.</p>
 <p>Determined to break this barrier, I set out to build a <strong>100% open-source GSC Injector</strong> specifically tailored for the Black Ops 2 Microsoft Store version (as no BO2 GSC PC Injectors are open source lol). Here&#39;s the deep-dive story of how it evolved from a simple database hook to a full-blown inline execution detour and x86-to-x64 bytecode transpiler.</p>
 <hr>
 <h2>Iteration 1: The Experimental Hook</h2>
@@ -617,7 +610,7 @@ uint64_t Hash64(const std::string&amp; str) {
 <p>After studying my findings from Black Ops 1 (T5), I realized that hooking the asset database was too low-level. To achieve perfect execution timing, I needed to go straight to the scripting engine.</p>
 <p>I moved on to a second, fully functional iteration (<code>gsc_injector.cpp</code>) with a completely revamped architecture. This iteration bypasses <code>DB_FindXAssetHeaderInternal</code> entirely and hooks directly into the core script loading and execution thread dispatchers.</p>
 <h3>1. Dynamic Code Caves (<code>Scr_LoadScript</code> &amp; <code>Scr_ExecThread</code>)</h3>
-<p>To seamlessly intercept the game&#39;s script execution flow, I built dynamic <strong>Code Caves</strong> using <code>VirtualAlloc</code> near the engine&#39;s execution <code>.text</code> section (within the +/- 2GB jump limit). By writing pure x64 assembly trampolines (<code>ArmLoadCodeCave</code> and <code>ArmDispatcherCodeCave</code>), I hooked into:</p>
+<p>To intercept the game&#39;s script execution flow inline, I built dynamic <strong>Code Caves</strong> using <code>VirtualAlloc</code> near the engine&#39;s execution <code>.text</code> section (within the +/- 2GB jump limit). By writing pure x64 assembly trampolines (<code>ArmLoadCodeCave</code> and <code>ArmDispatcherCodeCave</code>), I hooked into:</p>
 <ul>
 <li><code>Scr_LoadScript</code> (<code>base + 0x506460</code>)</li>
 <li><code>Scr_ExecThread</code> (<code>base + 0x51dd10</code>)</li>
@@ -653,7 +646,7 @@ for (auto&amp; [name, asset] : g_InjectedAssets) {
     code[idx++] = 0xFF; code[idx++] = 0xD0; // call rax
 }
 </code></pre>
-<p>This implementation allows the injector to completely overwrite the compiled GSC buffer with a pristine copy on every map reload, avoiding dirty bytecode states, while utilizing the engine&#39;s native <code>Scr_LoadScript</code> function to parse it properly.</p>
+<p>This implementation allows the injector to completely overwrite the compiled GSC buffer with a pristine copy on every map reload, avoiding dirty bytecode states, while calling the engine&#39;s native <code>Scr_LoadScript</code> function to parse it properly.</p>
 <hr>
 <h3>2. The Final Boss: On-the-Fly Bytecode Transpiler (x86 -&gt; x64)</h3>
 <p>The absolute biggest hurdle for the MS Store release: most custom GSC mods available online (such as the massive Zombie mod menus) are compiled specifically for the 32-bit Steam version of BO2 using older compilers. </p>
@@ -703,7 +696,7 @@ for (auto&amp; [name, asset] : g_InjectedAssets) {
             </article>
         </main>
 
-        <footer class="py-8 border-t border-white/[0.08] text-center text-xs text-slate-500">
+        <footer class="py-8 border-t border-white/[0.08] text-center text-xs text-slate-400">
             <p>Eduardo Gelain · SpetDev. All rights reserved.</p>
             <p class="mt-1">
                 <a href="/sitemap.xml" class="hover:underline text-slate-400">Sitemap</a> · 
@@ -721,39 +714,61 @@ for (auto&amp; [name, asset] : g_InjectedAssets) {
 
     <script defer src="/app.min.js"></script>
     <script>
-        document.addEventListener('DOMContentLoaded', () => {
-            const cursor = document.getElementById('custom-cursor');
-            if (!cursor) return;
+        (() => {
+            const initCustomCursor = () => {
+                const cursor = document.getElementById('custom-cursor');
+                if (!cursor) return;
+                const isTouchOnly = window.matchMedia && window.matchMedia('(any-hover: none) and (any-pointer: coarse)').matches;
+                if (isTouchOnly) return;
 
-            let cx = -100, cy = -100;
-            let lastTarget = null;
-            let isHover = false;
-            let rafPending = false;
+                document.documentElement.classList.add('custom-cursor-ready');
 
-            const updateCursor = () => {
-                rafPending = false;
-                const nextHover = Boolean(
-                    lastTarget &&
-                    lastTarget.closest &&
-                    lastTarget.closest('a, button, .clickable')
-                );
-                if (nextHover !== isHover) {
-                    isHover = nextHover;
-                    cursor.dataset.hover = isHover ? '1' : '0';
-                }
-                cursor.style.transform = `translate3d(${cx}px, ${cy}px, 0) translate(-50%, -50%) scale(${isHover ? 1.5 : 1})`;
+                let cx = -100, cy = -100;
+                let lastTarget = null;
+                let isHover = false;
+                let rafPending = false;
+
+                const updateCursor = () => {
+                    rafPending = false;
+                    const nextHover = Boolean(
+                        lastTarget &&
+                        lastTarget.closest &&
+                        lastTarget.closest('a, button, .clickable')
+                    );
+                    if (nextHover !== isHover) {
+                        isHover = nextHover;
+                        cursor.dataset.hover = isHover ? '1' : '0';
+                    }
+                    cursor.style.transform = `translate3d(${cx}px, ${cy}px, 0) translate(-50%, -50%) scale(${isHover ? 1.5 : 1})`;
+                };
+
+                const onMove = (e) => {
+                    if (e.pointerType === 'touch') {
+                        document.documentElement.classList.remove('custom-cursor-ready');
+                        return;
+                    }
+                    if (!document.documentElement.classList.contains('custom-cursor-ready')) {
+                        document.documentElement.classList.add('custom-cursor-ready');
+                    }
+                    cx = e.clientX;
+                    cy = e.clientY;
+                    lastTarget = e.target;
+                    if (!rafPending) {
+                        rafPending = true;
+                        requestAnimationFrame(updateCursor);
+                    }
+                };
+
+                window.addEventListener('pointermove', onMove, { passive: true });
+                window.addEventListener('mousemove', onMove, { passive: true });
             };
 
-            window.addEventListener('mousemove', (e) => {
-                cx = e.clientX;
-                cy = e.clientY;
-                lastTarget = e.target;
-                if (!rafPending) {
-                    rafPending = true;
-                    requestAnimationFrame(updateCursor);
-                }
-            }, { passive: true });
-        });
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', initCustomCursor);
+            } else {
+                initCustomCursor();
+            }
+        })();
     </script>
 </body>
 </html>

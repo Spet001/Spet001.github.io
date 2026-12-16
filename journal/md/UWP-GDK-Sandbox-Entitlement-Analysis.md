@@ -2,7 +2,7 @@
 
 When the *Call of Duty* titles started appearing on the Microsoft Store (such as *Advanced Warfare* and *WWII*), the community quickly noticed a major shift in how DLCs were handled. In the Steam era, buying a DLC meant downloading gigabytes of new maps and assets. On the UWP / Microsoft Store ecosystem, the reality is entirely different.
 
-The "DLC" you purchase on the MS Store is nothing more than a 10MB dummy package. All the actual DLC assets—maps, zombie modes, weapons—are **already pre-installed natively** inside the massive 100GB+ base game download. The 10MB package simply acts as a cryptographic "Activator" or license token for the Windows to validate.
+The "DLC" you purchase on the MS Store is nothing more than a 10MB dummy package. All the actual DLC assets (maps, zombie modes, weapons) are **already pre-installed natively** inside the massive 100GB+ base game download. The 10MB package simply acts as a cryptographic "Activator" or license token for the Windows to validate.
 
 I developed a module that dynamically emulates the Microsoft GDK (Game Development Kit) API. This allows custom clients, offline users, or anyone with the base game files to unlock all DLCs without tampering with the game's executable.
 

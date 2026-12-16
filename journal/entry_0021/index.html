@@ -122,7 +122,7 @@
           "name": "Does Spet@term support full-screen interactive console applications like diskpart, vim, and python?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. Spet@term integrates directly with the native Windows ConPTY (CreatePseudoConsole) API and maintains alternate screen buffers (VT100 escape sequences like \\x1b[?1049h), enabling seamless execution of diskpart, vim, python, and interactive CLI programs without scrollback corruption."
+            "text": "Yes. Spet@term integrates directly with the native Windows ConPTY (CreatePseudoConsole) API and maintains alternate screen buffers (VT100 escape sequences like \\x1b[?1049h), enabling direct execution of diskpart, vim, python, and interactive CLI programs without scrollback corruption."
           }
         }
       ]
@@ -214,23 +214,29 @@
         body {
             background-color: #050505;
             color: #e2e8f0;
-            cursor: none !important;
             overflow-x: hidden;
         }
 
-        a,
-        button,
-        .clickable { cursor: none !important; }
+        html.custom-cursor-ready body,
+        html.custom-cursor-ready a,
+        html.custom-cursor-ready button,
+        html.custom-cursor-ready .clickable { cursor: none !important; }
+
+        html:not(.custom-cursor-ready) #custom-cursor { opacity: 0; }
+
+        @media (any-hover: none) and (any-pointer: coarse) {
+            #custom-cursor { display: none !important; }
+        }
 
         .glass-panel {
-            background: rgba(8, 10, 15, 0.88);
+            background: rgba(8, 10, 15, 0.82);
             border: 1px solid rgba(255, 255, 255, 0.08);
-            box-shadow: 0 8px 24px 0 rgba(0, 0, 0, 0.45);
+            box-shadow: 0 6px 18px 0 rgba(0, 0, 0, 0.4);
         }
 
         .glass-panel:hover {
-            border-color: rgba(0, 170, 255, 0.35);
-            box-shadow: 0 12px 35px -10px rgba(0, 170, 255, 0.18), 0 8px 24px -8px rgba(0, 0, 0, 0.5);
+            border-color: rgba(0, 170, 255, 0.45);
+            box-shadow: 0 10px 24px -8px rgba(0, 0, 0, 0.6);
         }
 
         /* Custom Scrollbar */
@@ -306,13 +312,9 @@
         }
 
         #projects article:hover {
-            transform: translateY(-6px);
-            border-color: rgba(0, 170, 255, 0.6) !important;
-            box-shadow: 
-                inset 0 0 0 1px rgba(0, 170, 255, 0.45),
-                inset 0 0 22px rgba(0, 170, 255, 0.15),
-                0 16px 36px -8px rgba(0, 170, 255, 0.24),
-                0 12px 28px -6px rgba(0, 0, 0, 0.65) !important;
+            transform: translateY(-4px);
+            border-color: rgba(0, 170, 255, 0.45) !important;
+            box-shadow: 0 10px 24px -8px rgba(0, 0, 0, 0.6) !important;
         }
 
         @media (prefers-reduced-motion: reduce) {
@@ -346,15 +348,6 @@
         #custom-cursor[data-hover="1"] {
             background-color: rgba(0, 170, 255, 0.2);
             border-color: #fff;
-        }
-
-        /* Mascot Companion styles */
-        @keyframes astroFloat {
-            0%, 100% { transform: translateY(0px) rotate(0deg); }
-            50% { transform: translateY(-5px) rotate(-1.5deg); }
-        }
-        .astro-float {
-            animation: astroFloat 3.5s ease-in-out infinite;
         }
 
         /* Subtle bubble entrance animations and transitions */
@@ -441,9 +434,9 @@
             animation: walk-back-and-forth 12s linear infinite;
             cursor: pointer;
             display: inline-block;
-            font-size: 1.6rem;
+            font-size: 0.95rem;
+            white-space: nowrap;
             margin-left: 1rem;
-            filter: drop-shadow(0 0 5px rgba(255,255,255,0.3));
         }
 
         /* Journal Markdown Reader Styles */
@@ -513,13 +506,13 @@
     </script>
 </head>
 
-<body class="antialiased selection:bg-primary selection:text-white">
+<body class="antialiased selection:bg-primary selection:text-slate-950">
     <div id="custom-cursor"></div>
     <!-- Pre-hydration initial loading overlay -->
     <div id="initial-loading-screen" data-nosnippet="true" aria-hidden="true" class="fixed inset-0 z-[99998] bg-[#050505] flex flex-col justify-between p-8 sm:p-12 select-none transition-opacity duration-700 ease-out" style="background-color: #050505;">
         <div class="flex items-center gap-2.5">
             <span class="text-sm font-semibold tracking-tight text-white">Eduardo Gelain</span>
-            <span class="text-slate-600">/</span>
+            <span class="text-slate-600" aria-hidden="true">/</span>
             <span class="text-xs text-slate-400">SpetDev</span>
         </div>
 
@@ -610,7 +603,7 @@
     </div>
     <h3 style="color: #ffffff; font-size: 1.35rem; font-weight: 800; margin-bottom: 0.5rem; letter-spacing: 0.01em;">"If you live inside the terminal every day, why settle for a boring, bloated CLI?"</h3>
     <p style="color: #cbd5e1; font-size: 0.95rem; line-height: 1.6; margin-bottom: 1.25rem;">
-        Whether you are partitioning storage arrays with <code>diskpart</code>, compiling C++ game engines with Clang/LLVM, inspecting reverse engineering dumps, or orchestrating local automation scripts, a software engineer spends a massive fraction of their professional life in front of a console prompt. We built <strong>Spet@term</strong> to unite sub-millisecond native performance with game developer workflows—inline code editing, sprite inspection, and retro Win98 workspace navigation—in a featherweight 1.6 MB executable.
+        Whether you are partitioning storage arrays with <code>diskpart</code>, compiling C++ game engines with Clang/LLVM, inspecting reverse engineering dumps, or orchestrating local automation scripts, a software engineer spends a massive fraction of their professional life in front of a console prompt. We built <strong>Spet@term</strong> to unite sub-millisecond native performance with game developer workflows (inline code editing, sprite inspection, and retro Win98 workspace navigation) in a featherweight 1.6 MB executable.
     </p>
     <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem;">
         <a href="https://apps.microsoft.com/store/detail/9P4DZWVXRXQW?cid=DevShareMCLPCS" target="_blank" rel="noopener noreferrer" style="display: inline-flex; align-items: center; text-decoration: none;" title="Get it from Microsoft Store">
@@ -625,7 +618,7 @@
     </div>
 </div><hr>
 <h2>1. The Genesis: Why Spend Weeks Building a Custom Terminal?</h2>
-<p>When you work deep inside Windows—from systems programming, game engine scripting (Unity, Unreal, custom C++ runtimes), reverse engineering PE binaries, and writing automation scripts, to low-level administrative tasks like managing disks with <code>diskpart</code> or troubleshooting network services—you spend hours every day inside a terminal shell.</p>
+<p>When you work deep inside Windows, doing systems programming, game engine scripting (Unity, Unreal, custom C++ runtimes), reverse engineering PE binaries, writing automation scripts, or handling low-level tasks like managing disks with <code>diskpart</code> and troubleshooting network services, you spend hours every day inside a terminal shell.</p>
 <p>Yet, Windows developers have historically been caught between two unsatisfactory extremes:</p>
 <ol>
 <li><strong>The Classic Consoles (<code>cmd.exe</code>, standard PowerShell console):</strong> Minimalist and reliable, but visually austere, devoid of modern developer ergonomia, lacking split tabs, modern font rendering, or contextual file awareness.</li>
@@ -633,23 +626,23 @@
 <li><strong>Windows Terminal:</strong> Highly capable, but still a generic container with no integrated workspace awareness, no inline asset inspection for game artists or developers, and requiring the Windows App SDK stack.</li>
 </ol>
 <blockquote>
-<p><em>&quot;If I have to spend hundreds of hours a month inside a terminal prompt, it shouldn&#39;t just be functional—it should be fast, gorgeous, and equipped with the exact tools I need to build software without constantly Alt-Tabbing away.&quot;</em></p>
+<p><em>&quot;If I have to spend hundreds of hours a month inside a terminal prompt, it shouldn&#39;t just be functional; it should be fast, gorgeous, and equipped with the exact tools I need to build software without constantly Alt-Tabbing away.&quot;</em></p>
 </blockquote>
 <p>That motivation sparked <strong>Spet@term</strong>: a standalone, native micro-IDE and terminal emulator written in <strong>C++20</strong> that couples the bare-metal speed of <strong>Direct2D</strong> with the <strong>Windows Pseudo Console (ConPTY)</strong> subsystem, consuming only <strong>~3.6 MB of idle RAM</strong> and compiling down to <strong>~1.6 MB</strong>.</p>
 <hr>
 <h2>2. Interface Tour: Beyond Just a Shell</h2>
 <p><img src="/assets/spetaterm_home.png" alt="Spet@term Terminal Home"></p>
 <p>Spet@term is engineered around developer velocity. Rather than requiring multiple external utilities to view code, inspect sprites, or track repositories, everything is accessible directly inside the host window:</p>
-<h3>📂 2.1. Collapsible Workspace Explorer (<code>Ctrl + B</code>)</h3>
+<h3>2.1. Collapsible Workspace Explorer (<code>Ctrl + B</code>)</h3>
 <p>A multi-tier filesystem drawer featuring nostalgic Win98-style iconography, breadcrumb navigation, and disk-watcher synchronization. You can explore source folders, right-click to copy paths, or launch files without opening Windows File Explorer.</p>
 <p><img src="/assets/spetaterm_workspace.png" alt="Workspace File Explorer"></p>
-<h3>📝 2.2. Built-in Code Editor</h3>
+<h3>2.2. Built-in Code Editor</h3>
 <p>Need to tweak a <code>.json</code> configuration, edit a <code>.py</code> script, or review a <code>.md</code> document? Pressing Enter on any supported text file opens an inline tab with line numbering, syntax highlighting, and unsaved state tracking. It completely eliminates the need to launch an external editor for quick changes.</p>
 <p><img src="/assets/spetaterm_editor.png" alt="Built-in Code Editor"></p>
-<h3>🖼️ 2.3. Inline Asset &amp; Image Viewer</h3>
+<h3>2.3. Inline Asset &amp; Image Viewer</h3>
 <p>For game developers and texture artists, verifying spritesheets or UI icons usually requires a photo viewer. Spet@term embeds a native WIC-powered image inspector supporting PNG, JPEG, BMP, and ICO formats, displaying exact pixel dimensions, transparent alpha-channel checkerboards, and centered zooming.</p>
 <p><img src="/assets/spetaterm_viewer.png" alt="Inline Asset Image Viewer"></p>
-<h3>🎨 2.4. Live Settings &amp; DXVA Hardware Video Wallpapers (<code>Ctrl + ,</code>)</h3>
+<h3>2.4. Live Settings &amp; DXVA Hardware Video Wallpapers (<code>Ctrl + ,</code>)</h3>
 <p>An integrated configuration modal allows live tweaking of theme palettes (Cyberpunk, Galaxy, Matrix, Nord), eye-care warmth adjustments, docked bottom vs. inline prompt layout (<code>Alt + P</code>), and <strong>hardware-decoded MP4 video backgrounds</strong> that automatically pause when unfocused to eliminate CPU/GPU drain.</p>
 <p><img src="/assets/spetaterm_settings.png" alt="Settings and Customization"></p>
 <hr>
@@ -693,7 +686,7 @@ CreateProcessW(
 </code></pre>
 <p>By maintaining a dual-buffer state (<code>primary</code> and <code>alternate</code>), VT100 escape sequences like <code>\x1b[?1049h</code> and <code>\x1b[?1049l</code> cleanly switch the rendering context without polluting scrollback history.</p>
 <h3>3.2. Sub-Millisecond Rendering with Direct2D &amp; DirectWrite</h3>
-<p>Text rendering in Spet@term utilizes <strong>Direct2D 1.1</strong> over <strong>DirectComposition</strong> backed by a <strong>Direct3D 11</strong> swap chain. Glyphs are formatted with <strong>DirectWrite</strong> using subpixel ClearType rendering:</p>
+<p>Text rendering in Spet@term uses <strong>Direct2D 1.1</strong> over <strong>DirectComposition</strong> backed by a <strong>Direct3D 11</strong> swap chain. Glyphs are formatted with <strong>DirectWrite</strong> using subpixel ClearType rendering:</p>
 <ul>
 <li>Zero intermediate bitmap copying.</li>
 <li>Glyph layout runs in under <strong>0.3 ms</strong> per frame.</li>
@@ -754,31 +747,31 @@ CreateProcessW(
 </tr>
 <tr>
 <td align="left"><strong>Integrated Workspace Explorer</strong></td>
-<td align="left">❌ No</td>
-<td align="left">❌ Plugin required</td>
-<td align="left">❌ No</td>
-<td align="left"><strong>✅ Yes (Win98 Drawer)</strong></td>
+<td align="left">No</td>
+<td align="left">No (Plugin required)</td>
+<td align="left">No</td>
+<td align="left"><strong>Yes (Win98 Drawer)</strong></td>
 </tr>
 <tr>
 <td align="left"><strong>Inline Code Editor</strong></td>
-<td align="left">❌ No</td>
-<td align="left">❌ No</td>
-<td align="left">❌ No</td>
-<td align="left"><strong>✅ Yes (Syntax-aware)</strong></td>
+<td align="left">No</td>
+<td align="left">No</td>
+<td align="left">No</td>
+<td align="left"><strong>Yes (Syntax-aware)</strong></td>
 </tr>
 <tr>
 <td align="left"><strong>Inline Image Viewer</strong></td>
-<td align="left">❌ No</td>
-<td align="left">❌ No</td>
-<td align="left">❌ Limited</td>
-<td align="left"><strong>✅ Yes (WIC Preview)</strong></td>
+<td align="left">No</td>
+<td align="left">No</td>
+<td align="left">Partial (Limited)</td>
+<td align="left"><strong>Yes (WIC Preview)</strong></td>
 </tr>
 <tr>
 <td align="left"><strong>DXVA Video Wallpaper Support</strong></td>
-<td align="left">❌ Background image only</td>
-<td align="left">⚠️ Heavy CSS Video</td>
-<td align="left">❌ No</td>
-<td align="left"><strong>✅ Yes (GPU Decoded)</strong></td>
+<td align="left">No (Background image only)</td>
+<td align="left">Partial (Heavy CSS Video)</td>
+<td align="left">No</td>
+<td align="left"><strong>Yes (GPU Decoded)</strong></td>
 </tr>
 </tbody></table>
 <hr>
@@ -796,7 +789,7 @@ CreateProcessW(
             </article>
         </main>
 
-        <footer class="py-8 border-t border-white/[0.08] text-center text-xs text-slate-500">
+        <footer class="py-8 border-t border-white/[0.08] text-center text-xs text-slate-400">
             <p>Eduardo Gelain · SpetDev. All rights reserved.</p>
             <p class="mt-1">
                 <a href="/sitemap.xml" class="hover:underline text-slate-400">Sitemap</a> · 
@@ -814,39 +807,61 @@ CreateProcessW(
 
     <script defer src="/app.min.js"></script>
     <script>
-        document.addEventListener('DOMContentLoaded', () => {
-            const cursor = document.getElementById('custom-cursor');
-            if (!cursor) return;
+        (() => {
+            const initCustomCursor = () => {
+                const cursor = document.getElementById('custom-cursor');
+                if (!cursor) return;
+                const isTouchOnly = window.matchMedia && window.matchMedia('(any-hover: none) and (any-pointer: coarse)').matches;
+                if (isTouchOnly) return;
 
-            let cx = -100, cy = -100;
-            let lastTarget = null;
-            let isHover = false;
-            let rafPending = false;
+                document.documentElement.classList.add('custom-cursor-ready');
 
-            const updateCursor = () => {
-                rafPending = false;
-                const nextHover = Boolean(
-                    lastTarget &&
-                    lastTarget.closest &&
-                    lastTarget.closest('a, button, .clickable')
-                );
-                if (nextHover !== isHover) {
-                    isHover = nextHover;
-                    cursor.dataset.hover = isHover ? '1' : '0';
-                }
-                cursor.style.transform = `translate3d(${cx}px, ${cy}px, 0) translate(-50%, -50%) scale(${isHover ? 1.5 : 1})`;
+                let cx = -100, cy = -100;
+                let lastTarget = null;
+                let isHover = false;
+                let rafPending = false;
+
+                const updateCursor = () => {
+                    rafPending = false;
+                    const nextHover = Boolean(
+                        lastTarget &&
+                        lastTarget.closest &&
+                        lastTarget.closest('a, button, .clickable')
+                    );
+                    if (nextHover !== isHover) {
+                        isHover = nextHover;
+                        cursor.dataset.hover = isHover ? '1' : '0';
+                    }
+                    cursor.style.transform = `translate3d(${cx}px, ${cy}px, 0) translate(-50%, -50%) scale(${isHover ? 1.5 : 1})`;
+                };
+
+                const onMove = (e) => {
+                    if (e.pointerType === 'touch') {
+                        document.documentElement.classList.remove('custom-cursor-ready');
+                        return;
+                    }
+                    if (!document.documentElement.classList.contains('custom-cursor-ready')) {
+                        document.documentElement.classList.add('custom-cursor-ready');
+                    }
+                    cx = e.clientX;
+                    cy = e.clientY;
+                    lastTarget = e.target;
+                    if (!rafPending) {
+                        rafPending = true;
+                        requestAnimationFrame(updateCursor);
+                    }
+                };
+
+                window.addEventListener('pointermove', onMove, { passive: true });
+                window.addEventListener('mousemove', onMove, { passive: true });
             };
 
-            window.addEventListener('mousemove', (e) => {
-                cx = e.clientX;
-                cy = e.clientY;
-                lastTarget = e.target;
-                if (!rafPending) {
-                    rafPending = true;
-                    requestAnimationFrame(updateCursor);
-                }
-            }, { passive: true });
-        });
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', initCustomCursor);
+            } else {
+                initCustomCursor();
+            }
+        })();
     </script>
 </body>
 </html>

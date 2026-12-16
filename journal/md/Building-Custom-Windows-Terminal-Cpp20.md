@@ -18,7 +18,7 @@
     </div>
     <h3 style="color: #ffffff; font-size: 1.35rem; font-weight: 800; margin-bottom: 0.5rem; letter-spacing: 0.01em;">"If you live inside the terminal every day, why settle for a boring, bloated CLI?"</h3>
     <p style="color: #cbd5e1; font-size: 0.95rem; line-height: 1.6; margin-bottom: 1.25rem;">
-        Whether you are partitioning storage arrays with <code>diskpart</code>, compiling C++ game engines with Clang/LLVM, inspecting reverse engineering dumps, or orchestrating local automation scripts, a software engineer spends a massive fraction of their professional life in front of a console prompt. We built <strong>Spet@term</strong> to unite sub-millisecond native performance with game developer workflows—inline code editing, sprite inspection, and retro Win98 workspace navigation—in a featherweight 1.6 MB executable.
+        Whether you are partitioning storage arrays with <code>diskpart</code>, compiling C++ game engines with Clang/LLVM, inspecting reverse engineering dumps, or orchestrating local automation scripts, a software engineer spends a massive fraction of their professional life in front of a console prompt. We built <strong>Spet@term</strong> to unite sub-millisecond native performance with game developer workflows (inline code editing, sprite inspection, and retro Win98 workspace navigation) in a featherweight 1.6 MB executable.
     </p>
     <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem;">
         <a href="https://apps.microsoft.com/store/detail/9P4DZWVXRXQW?cid=DevShareMCLPCS" target="_blank" rel="noopener noreferrer" style="display: inline-flex; align-items: center; text-decoration: none;" title="Get it from Microsoft Store">
@@ -37,7 +37,7 @@
 
 ## 1. The Genesis: Why Spend Weeks Building a Custom Terminal?
 
-When you work deep inside Windows—from systems programming, game engine scripting (Unity, Unreal, custom C++ runtimes), reverse engineering PE binaries, and writing automation scripts, to low-level administrative tasks like managing disks with `diskpart` or troubleshooting network services—you spend hours every day inside a terminal shell.
+When you work deep inside Windows, doing systems programming, game engine scripting (Unity, Unreal, custom C++ runtimes), reverse engineering PE binaries, writing automation scripts, or handling low-level tasks like managing disks with `diskpart` and troubleshooting network services, you spend hours every day inside a terminal shell.
 
 Yet, Windows developers have historically been caught between two unsatisfactory extremes:
 
@@ -45,7 +45,7 @@ Yet, Windows developers have historically been caught between two unsatisfactory
 2. **The Modern Web-Based "Terminals" (Electron / WebViews):** Flashy and customizable, but monstrously resource-heavy. Spawning a 300+ MB Chromium runtime just to run a PowerShell or Bash prompt is architectural overkill. They introduce input latency, dynamic memory allocations per keystroke, and heavy CPU spikes on heavy stream outputs.
 3. **Windows Terminal:** Highly capable, but still a generic container with no integrated workspace awareness, no inline asset inspection for game artists or developers, and requiring the Windows App SDK stack.
 
-> *"If I have to spend hundreds of hours a month inside a terminal prompt, it shouldn't just be functional—it should be fast, gorgeous, and equipped with the exact tools I need to build software without constantly Alt-Tabbing away."*
+> *"If I have to spend hundreds of hours a month inside a terminal prompt, it shouldn't just be functional; it should be fast, gorgeous, and equipped with the exact tools I need to build software without constantly Alt-Tabbing away."*
 
 That motivation sparked **Spet@term**: a standalone, native micro-IDE and terminal emulator written in **C++20** that couples the bare-metal speed of **Direct2D** with the **Windows Pseudo Console (ConPTY)** subsystem, consuming only **~3.6 MB of idle RAM** and compiling down to **~1.6 MB**.
 
@@ -57,22 +57,22 @@ That motivation sparked **Spet@term**: a standalone, native micro-IDE and termin
 
 Spet@term is engineered around developer velocity. Rather than requiring multiple external utilities to view code, inspect sprites, or track repositories, everything is accessible directly inside the host window:
 
-### 📂 2.1. Collapsible Workspace Explorer (`Ctrl + B`)
+### 2.1. Collapsible Workspace Explorer (`Ctrl + B`)
 A multi-tier filesystem drawer featuring nostalgic Win98-style iconography, breadcrumb navigation, and disk-watcher synchronization. You can explore source folders, right-click to copy paths, or launch files without opening Windows File Explorer.
 
 ![Workspace File Explorer](/assets/spetaterm_workspace.png)
 
-### 📝 2.2. Built-in Code Editor
+### 2.2. Built-in Code Editor
 Need to tweak a `.json` configuration, edit a `.py` script, or review a `.md` document? Pressing Enter on any supported text file opens an inline tab with line numbering, syntax highlighting, and unsaved state tracking. It completely eliminates the need to launch an external editor for quick changes.
 
 ![Built-in Code Editor](/assets/spetaterm_editor.png)
 
-### 🖼️ 2.3. Inline Asset & Image Viewer
+### 2.3. Inline Asset & Image Viewer
 For game developers and texture artists, verifying spritesheets or UI icons usually requires a photo viewer. Spet@term embeds a native WIC-powered image inspector supporting PNG, JPEG, BMP, and ICO formats, displaying exact pixel dimensions, transparent alpha-channel checkerboards, and centered zooming.
 
 ![Inline Asset Image Viewer](/assets/spetaterm_viewer.png)
 
-### 🎨 2.4. Live Settings & DXVA Hardware Video Wallpapers (`Ctrl + ,`)
+### 2.4. Live Settings & DXVA Hardware Video Wallpapers (`Ctrl + ,`)
 An integrated configuration modal allows live tweaking of theme palettes (Cyberpunk, Galaxy, Matrix, Nord), eye-care warmth adjustments, docked bottom vs. inline prompt layout (`Alt + P`), and **hardware-decoded MP4 video backgrounds** that automatically pause when unfocused to eliminate CPU/GPU drain.
 
 ![Settings and Customization](/assets/spetaterm_settings.png)
@@ -128,7 +128,7 @@ CreateProcessW(
 By maintaining a dual-buffer state (`primary` and `alternate`), VT100 escape sequences like `\x1b[?1049h` and `\x1b[?1049l` cleanly switch the rendering context without polluting scrollback history.
 
 ### 3.2. Sub-Millisecond Rendering with Direct2D & DirectWrite
-Text rendering in Spet@term utilizes **Direct2D 1.1** over **DirectComposition** backed by a **Direct3D 11** swap chain. Glyphs are formatted with **DirectWrite** using subpixel ClearType rendering:
+Text rendering in Spet@term uses **Direct2D 1.1** over **DirectComposition** backed by a **Direct3D 11** swap chain. Glyphs are formatted with **DirectWrite** using subpixel ClearType rendering:
 
 * Zero intermediate bitmap copying.
 * Glyph layout runs in under **0.3 ms** per frame.
@@ -157,10 +157,10 @@ Using **Windows Media Foundation** (`IMFSourceReader`) with DirectX Video Accele
 | **Executable Size** | ~35 MB | ~110 MB | ~45 MB | **~1.6 MB** |
 | **External DLL Dependencies** | Modern AppX / WinAppSDK | Full Chromium Framework | Multiple Bundled DLLs | **0 (Standard Win32)** |
 | **Idle Memory (Working Set)** | ~45 MB | ~320 MB | ~65 MB | **~3.6 MB – 18 MB** |
-| **Integrated Workspace Explorer** | ❌ No | ❌ Plugin required | ❌ No | **✅ Yes (Win98 Drawer)** |
-| **Inline Code Editor** | ❌ No | ❌ No | ❌ No | **✅ Yes (Syntax-aware)** |
-| **Inline Image Viewer** | ❌ No | ❌ No | ❌ Limited | **✅ Yes (WIC Preview)** |
-| **DXVA Video Wallpaper Support** | ❌ Background image only | ⚠️ Heavy CSS Video | ❌ No | **✅ Yes (GPU Decoded)** |
+| **Integrated Workspace Explorer** | No | No (Plugin required) | No | **Yes (Win98 Drawer)** |
+| **Inline Code Editor** | No | No | No | **Yes (Syntax-aware)** |
+| **Inline Image Viewer** | No | No | Partial (Limited) | **Yes (WIC Preview)** |
+| **DXVA Video Wallpaper Support** | No (Background image only) | Partial (Heavy CSS Video) | No | **Yes (GPU Decoded)** |
 
 ---
 

@@ -1,12 +1,12 @@
 # Quick Entry: How to Optimize Old Games Yourself with 4GB Patch and DXVK!
 
-Modern PC hardware is a beast — multicore CPUs, fast NVMe drives, and GPUs with 16GB+ of VRAM that can push hundreds of frames in modern ray-traced engines. Yet, when you install a classic PC title from the 2000s/2010s era (like *Fable III*, *Fallout: New Vegas*, *The Elder Scrolls IV: Oblivion*, *Dragon Age: Origins*, *The Sims 2*, *Mafia II*, or *Saints Row 2*), you often face a bizarre reality: **stuttering, micro-freezes, abysmal frame pacing, and random crashes to desktop (CTDs)**.
+Modern PC hardware is a beast, with multicore CPUs, fast NVMe drives, and GPUs with 16GB+ of VRAM that can push hundreds of frames in modern ray-traced engines. Yet, when you install a classic PC title from the 2000s/2010s era (like *Fable III*, *Fallout: New Vegas*, *The Elder Scrolls IV: Oblivion*, *Dragon Age: Origins*, *The Sims 2*, *Mafia II*, or *Saints Row 2*), you often face a bizarre reality: **stuttering, micro-freezes, abysmal frame pacing, and random crashes to desktop (CTDs)**.
 
-Earlier, I released [**Fable 3 Fixer**](https://www.nexusmods.com/fableIII/mods/27) on NexusMods — an automated Electron desktop app that packages a 4GB Large Address Aware patch, a custom Vulkan-based DXVK renderer, a hand-tuned ReShade preset, and Games for Windows Live (GFWL) compatibility. With **over 5,200 downloads (4,600+ unique)**, 23,000+ views, and dozens of endorsements, it proved just how hungry PC gamers are for modern fixes on abandoned classics.
+Earlier, I released [**Fable 3 Fixer**](https://www.nexusmods.com/fableIII/mods/27) on NexusMods, an automated Electron desktop app that packages a 4GB Large Address Aware patch, a custom Vulkan-based DXVK renderer, a hand-tuned ReShade preset, and Games for Windows Live (GFWL) compatibility. With **over 5,200 downloads (4,600+ unique)**, 23,000+ views, and dozens of endorsements, it proved just how hungry PC gamers are for modern fixes on abandoned classics.
 
 Here's the secret: **you don't need a dedicated installer for every old game.**
 
-The exact core combo that powers Fable 3 Fixer — the **4GB Memory Patch (Large Address Aware)** and **DXVK (DirectX-to-Vulkan)** — can be applied manually to almost **any 32-bit DirectX 9, 10, or 11 game** in less than 3 minutes. Here is the complete breakdown of why it works and how you can do it yourself!
+The exact core combo that powers Fable 3 Fixer, the **4GB Memory Patch (Large Address Aware)** and **DXVK (DirectX-to-Vulkan)**, can be applied manually to almost **any 32-bit DirectX 9, 10, or 11 game** in less than 3 minutes. Here is the complete breakdown of why it works and how you can do it yourself!
 
 ---
 
@@ -27,12 +27,12 @@ On a 64-bit operating system, when this bit is enabled, the Windows memory manag
 
 ### How to Apply It Manually:
 
-#### Option A: Spet's 4gb Patch Online — Zero-Install In-Browser Patcher (Fastest)
+#### Option A: Spet's 4gb Patch Online - Zero-Install In-Browser Patcher (Fastest)
 You don't even need to download an external `.exe` tool anymore! I built [**Spet's 4gb Patch Online**](/tools/4gb-patch/) right into this website:
 1. Open **[https://spet01.dev/tools/4gb-patch/](https://spet01.dev/tools/4gb-patch/)** in your browser.
-2. **Drag and drop** your game's executable (e.g., `Fable3.exe`, `FalloutNV.exe`, `Oblivion.exe`, `DAO.exe`) into the dropzone — or click **"Load real sample: Fable3.exe (27.7 MB) →"** to test the live PE32 patcher directly on *Fable III*'s executable!
-3. Everything runs **100% locally in your browser memory via `ArrayBuffer`** (zero server uploads — your file never leaves your PC).
-4. Ensure **4GB Patch (Large Address Aware — `0x0020`)** and **Recalculate PE Checksum** are checked. You can also inspect the exact byte diff (`FILE_HEADER.Characteristics` + `OPTIONAL_HEADER.CheckSum`), browse the PE sections/hex editor, or save an unmodified `.bak` backup copy with 1 click.
+2. **Drag and drop** your game's executable (e.g., `Fable3.exe`, `FalloutNV.exe`, `Oblivion.exe`, `DAO.exe`) into the dropzone, or click **"Load real sample: Fable3.exe (27.7 MB) →"** to test the live PE32 patcher directly on *Fable III*'s executable!
+3. Everything runs **100% locally in your browser memory via `ArrayBuffer`** (zero server uploads: your file never leaves your PC).
+4. Ensure **4GB Patch (Large Address Aware, `0x0020`)** and **Recalculate PE Checksum** are checked. You can also inspect the exact byte diff (`FILE_HEADER.Characteristics` + `OPTIONAL_HEADER.CheckSum`), browse the PE sections/hex editor, or save an unmodified `.bak` backup copy with 1 click.
 5. Click **Download Patched .EXE** and replace your original executable in the game folder.
 
 #### Option B: Classic Standalone 4GB Patch Utility (Desktop)

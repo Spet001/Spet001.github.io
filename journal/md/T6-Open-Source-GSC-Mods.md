@@ -10,7 +10,7 @@ https://github.com/Spet001/Open-Source-T6-GSC-Mods
 
 For a long time, the *Call of Duty: Black Ops 2* (T6) modding community has seen incredible custom game modes created using GSC (Game Script Code). However, many of these amazing mods were kept closed-source, heavily obfuscated, or simply lost to time when their creators moved on.
 
-In the spirit of preserving modding history and empowering the community to learn and build upon existing work, I am open-sourcing the raw GSC scripts for some of the most popular and complex custom game modes for Black Ops 2.
+In the spirit of preserving modding history and helping the community learn and build upon existing work, I am open-sourcing the raw GSC scripts for some of the most popular and complex custom game modes for Black Ops 2.
 
 ## The Repositories
 
@@ -22,7 +22,7 @@ Zombieland transforms the traditional multiplayer maps into a survival sandbox. 
 
 ### 2\. Deathrun
 
-A classic Garry's Mod and CS 1.6 staple brought to Black Ops 2. The code features intricate trigger management, physics manipulation for traps, player state handling for the "Activator" vs "Runners", and custom HUD elements to track rounds and surviving players.
+A classic Garry's Mod and CS 1.6 staple brought to Black Ops 2. The code features detailed trigger management, physics manipulation for traps, player state handling for the "Activator" vs "Runners", and custom HUD elements to track rounds and surviving players.
 
 ### 3\. Counter-Strike
 

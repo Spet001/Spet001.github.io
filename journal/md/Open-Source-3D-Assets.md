@@ -1,7 +1,7 @@
 # Open Source 3D Assets! (Low Poly & Game Models)
 
 > **License & Public Release Notice:**
-> All original 3D assets showcased and authored for this portfolio — from the low-poly space simulation to game prototypes like *Atirei o Pau no Gato* — are **100% Open Source and Free to Use**.
+> All original 3D assets showcased and authored for this portfolio (from the low-poly space simulation to game prototypes like *Atirei o Pau no Gato*) are **100% Open Source and Free to Use**.
 > You can download the `.glb` / `.gltf` files directly, import them into **Blender, Unity, Unreal Engine 5, Godot, or Three.js**, and use them in your games, web experiments, or hobby projects with zero restrictions.
 
 ---
@@ -44,7 +44,7 @@ Here is the origin story of each asset in the collection:
 ### 1. The Test Moon (`moon_test.glb`) vs. The Weird Russian Site (RuTracker)
 Before the current high-detail lunar surface model was added to the *Space 2.0* theme, I needed a lightweight celestial sphere to test orbital mechanics, lighting reflection vectors, and camera depth.
 
-That first test model is **`moon_test.glb`** — an unpretentious, clean low-poly lunar sphere.
+That first test model is **`moon_test.glb`**, an unpretentious, clean low-poly lunar sphere.
 
 Later on, while hunting for a more realistic lunar topology map that wouldn't crash browser WebGL contexts, I ended up down a deep internet rabbit hole on a bizarre Russian forum / torrent tracker (**RuTracker**). Among obscure archive threads from 2008, I found an authorless, raw topographic moon mesh that had the exact crater density I wanted! The footer of this portfolio still jokingly attributes the moon to: *"Moon by Unknown (Downloaded from a mysterious Russian site)"*. Both models are preserved here for modders and developers!
 
@@ -62,7 +62,7 @@ An unmistakable icon of Brazilian internet meme culture. Immortalized in low-pol
 ### 3. The Cop (`cop.glb`) from *Atirei o Pau no Gato*
 This character model was used in my Unreal Engine 5 FPS (First-Person Shooter) game, ***Atirei o Pau no Gato***, created for **GameJam+ 25/26**:
 
-- **Context**: An intentionally generic low-poly policeman model (not Brazilian — just the classic archetypal arcade cop) featured as one of the humorous adversaries in the chaotic jam shooter.
+- **Context**: An intentionally generic low-poly policeman model (not Brazilian, just the classic archetypal arcade cop) featured as one of the humorous adversaries in the chaotic jam shooter.
 - **Topology & Rig**: Clean low-poly vertex layout (1.84 MB) optimized for real-time skeletal mesh animation, low draw call overhead, and ragdoll physics in Unreal Engine 5.
 
 ---

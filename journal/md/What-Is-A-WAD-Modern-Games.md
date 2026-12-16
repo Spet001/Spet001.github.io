@@ -1,19 +1,19 @@
 # What is a WAD? From 1993 DOOM to Reverse-Engineering Undocumented Demonware WADs (`online_tu17_mp.wad` & `online_tu14_mp_english.wad`) in Call of Duty & id Tech 7/8
 
 > **Technical Summary / Quick Reference:**  
-> - **What is `online_tu17_mp.wad`?** **`online_tu17_mp.wad` is NOT a DOOM or Zandronum mod.** It is an official, proprietary **Call of Duty: Black Ops II (T6 — Title Update 17)** online configuration container downloaded from **Activision / Demonware Publisher Storage** (`18397\pub\online_tu17_mp.wad`). It uses **Treyarch's `T3WAD` binary format** (magic header **`0x543377AB`** / `"T3w\xAB"`) and bundles 8 zlib-compressed lumps (`playlists_mp.info`, `codtv-mp.json`, `voting-mp.json`, `motd-mp-english.json`, `leagues.info`, `message_encryption.dat`, `entitlements.info`, and `youtube.info`).  
+> - **What is `online_tu17_mp.wad`?** **`online_tu17_mp.wad` is NOT a DOOM or Zandronum mod.** It is an official, proprietary **Call of Duty: Black Ops II (T6, Title Update 17)** online configuration container downloaded from **Activision / Demonware Publisher Storage** (`18397\pub\online_tu17_mp.wad`). It uses **Treyarch's `T3WAD` binary format** (magic header **`0x543377AB`** / `"T3w\xAB"`) and bundles 8 zlib-compressed lumps (`playlists_mp.info`, `codtv-mp.json`, `voting-mp.json`, `motd-mp-english.json`, `leagues.info`, `message_encryption.dat`, `entitlements.info`, and `youtube.info`).  
 > - **What is `online_tu17_zm.wad`?** The *Call of Duty: Black Ops II* Zombies Title Update 17 Demonware WAD container (`playlists_zm.info`, `codtv-zm.json`, `voting-zm.json`, `motd-zm-english.json`).  
-> - **What are `online_tu14_mp_english.wad` & `online_tu14_sp_english.wad`?** The *Call of Duty: Black Ops 1* (T5 — Title Update 14) Demonware Publisher Storage WAD containers (`18301\pub\`) for Multiplayer and Singleplayer/Zombies.  
-> - **Is this limited to Treyarch or across the Call of Duty engine family?** Aggregated Demonware Publisher Storage containers (`.wad` and `.aggr`) were used across both **Treyarch (T-Engine)** and **Infinity Ward (IW Engine)** codebases in general. While Treyarch formalized the `0x543377AB` (`T3WAD`) format in T5/T6, Infinity Ward titles like *Modern Warfare 3* (IW5 — `18409\pub\`) likewise download compressed aggregate Publisher Storage containers (`playlists_tuXX.aggr` and online WAD lumps) to minimize LSP round-trips.
+> - **What are `online_tu14_mp_english.wad` & `online_tu14_sp_english.wad`?** The *Call of Duty: Black Ops 1* (T5, Title Update 14) Demonware Publisher Storage WAD containers (`18301\pub\`) for Multiplayer and Singleplayer/Zombies.  
+> - **Is this limited to Treyarch or across the Call of Duty engine family?** Aggregated Demonware Publisher Storage containers (`.wad` and `.aggr`) were used across both **Treyarch (T-Engine)** and **Infinity Ward (IW Engine)** codebases in general. While Treyarch formalized the `0x543377AB` (`T3WAD`) format in T5/T6, Infinity Ward titles like *Modern Warfare 3* (IW5, `18409\pub\`) likewise download compressed aggregate Publisher Storage containers (`playlists_tuXX.aggr` and online WAD lumps) to minimize LSP round-trips.
 > 
 > ![Demonware WAD Download in Call of Duty: Black Ops 1 MS Store Console](/assets/bo1_zpgdk_wad_download_runtime_log.png)  
-> *Figure: Live engine console in ZPGDK (`t5s.exe` — Call of Duty: Black Ops 1 Microsoft Store) downloading and mounting `online_tu14_sp_english.wad` from Demonware Publisher Storage: `^3WAD: Big-endian WAD on Small-endian machine — Got Online WAD. 3 entries`.*
+> *Figure: Live engine console in ZPGDK (`t5s.exe`, Call of Duty: Black Ops 1 Microsoft Store) downloading and mounting `online_tu14_sp_english.wad` from Demonware Publisher Storage: `^3WAD: Big-endian WAD on Small-endian machine` / `Got Online WAD. 3 entries`.*
 
 If you have ever modded classic *DOOM*, inspected old *Quake* or *Half-Life* textures, or poked around the local cache folders of *Call of Duty* clients like **Plutonium** or **ZPGDK (msclients)**, you have inevitably run into the `.wad` file extension.
 
-Most developers know the famous trivia: **WAD** stands for **"Where's All the Data?"** — the legendary container format designed by John Carmack at id Software in 1993 for *DOOM* (id Tech 1).
+Most developers know the famous trivia: **WAD** stands for **"Where's All the Data?"**, the legendary container format designed by John Carmack at id Software in 1993 for *DOOM* (id Tech 1).
 
-What almost **no one** knows — and what has **zero public documentation on Google** — is why *Call of Duty* titles (like *Black Ops 1* and *Black Ops 2*) still download `.wad` files (`online_tu14_mp_english.wad`, `online_tu17_mp.wad`, `online_tu17_zm.wad`) from **Demonware's Publisher Storage**, what binary format those mystery `.wad` files actually use, and how **id Tech 7 & id Tech 8** (*DOOM Eternal* and *DOOM: The Dark Ages*) handle `.wad` files over 30 years later.
+What almost **no one** knows, and what has **zero public documentation on Google**, is why *Call of Duty* titles (like *Black Ops 1* and *Black Ops 2*) still download `.wad` files (`online_tu14_mp_english.wad`, `online_tu17_mp.wad`, `online_tu17_zm.wad`) from **Demonware's Publisher Storage**, what binary format those mystery `.wad` files actually use, and how **id Tech 7 & id Tech 8** (*DOOM Eternal* and *DOOM: The Dark Ages*) handle `.wad` files over 30 years later.
 
 In this deep dive, we will trace the entire architectural lineage of the WAD format, **reverse-engineer Treyarch's undocumented `0x543377AB` Demonware `.wad` binary format byte-by-byte**, unpack its hidden payloads, and examine how modern engines evolved the concept.
 
@@ -57,7 +57,7 @@ The brilliance of the 1993 WAD specification lies in the first 4 magic bytes (`I
 
 When you launch DOOM or UZDoom with `-iwad doom2.wad -file mymod.wad`, the engine concatenates `mymod.wad`'s directory entries **after** `doom2.wad`'s directory entries in a single global array (`lumpinfo[]`).
 
-When the engine requests an asset by name (e.g., `W_CheckNumForName("TITLEPIC")` or `W_GetNumForName("D_RUNNIN")`), **it scans the directory array backwards from the last index down to `0`** (or uses a hash chain built in reverse order). Because the `PWAD` was loaded last, its lumps are found first — automatically shadowing the original `IWAD` assets in memory without ever touching the base game file on disk!
+When the engine requests an asset by name (e.g., `W_CheckNumForName("TITLEPIC")` or `W_GetNumForName("D_RUNNIN")`), **it scans the directory array backwards from the last index down to `0`** (or uses a hash chain built in reverse order). Because the `PWAD` was loaded last, its lumps are found first, automatically shadowing the original `IWAD` assets in memory without ever touching the base game file on disk!
 
 ---
 
@@ -79,7 +79,7 @@ id Tech 1 (DOOM, 1993) ──► IWAD / PWAD (Flat 8-char lump directory)
                 └──► Demonware Publisher Storage: online_tuXX_*.wad (Treyarch T3WAD!)
 ```
 
-Wait — look at that last branch. Why on earth does *Call of Duty* have `.wad` files inside its **Demonware** networking cache?
+Wait: look at that last branch. Why on earth does *Call of Duty* have `.wad` files inside its **Demonware** networking cache?
 
 ---
 
@@ -87,12 +87,12 @@ Wait — look at that last branch. Why on earth does *Call of Duty* have `.wad` 
 
 If you inspect the local Demonware Publisher Storage cache dumped by *Call of Duty* clients such as **Plutonium** (`%LOCALAPPDATA%\Plutonium\storage\demonware\<title_id>\pub\`), you will find files with `.wad` extensions sitting right next to FastFiles (`.ff`):
 
-- `18301\pub\online_tu14_mp_english.wad` (*Call of Duty: Black Ops 1* — Multiplayer)
-- `18301\pub\online_tu14_sp_english.wad` (*Call of Duty: Black Ops 1* — Singleplayer / Zombies)
-- `18397\pub\online_tu17_mp.wad` (*Call of Duty: Black Ops 2* — Multiplayer, Title Update 17)
-- `18397\pub\online_tu17_zm.wad` (*Call of Duty: Black Ops 2* — Zombies, Title Update 17)
+- `18301\pub\online_tu14_mp_english.wad` (*Call of Duty: Black Ops 1*, Multiplayer)
+- `18301\pub\online_tu14_sp_english.wad` (*Call of Duty: Black Ops 1*, Singleplayer / Zombies)
+- `18397\pub\online_tu17_mp.wad` (*Call of Duty: Black Ops 2*, Multiplayer, Title Update 17)
+- `18397\pub\online_tu17_zm.wad` (*Call of Duty: Black Ops 2*, Zombies, Title Update 17)
 
-### What is `online_tu17_mp.wad` and `online_tu17_zm.wad`? (Call of Duty: Black Ops 2 — Title Update 17)
+### What is `online_tu17_mp.wad` and `online_tu17_zm.wad`? (Call of Duty: Black Ops 2, Title Update 17)
 
 **`online_tu17_mp.wad`** is the official, proprietary **Demonware Publisher Storage** container downloaded by ***Call of Duty: Black Ops II* (Treyarch T6 engine)** under **Title Update 17 (TU17)**. It is **not** a classic DOOM PWAD or a Zandronum multiplayer patch; it is a custom Treyarch binary archive (`0x543377AB` / `T3WAD` header) stored in `%LOCALAPPDATA%\Plutonium\storage\demonware\18397\pub\online_tu17_mp.wad` (or fetched directly from Demonware's LSP/HTTP servers on Steam and Microsoft Store / Xbox PC builds).
 
@@ -106,9 +106,9 @@ When *Black Ops II* connects online, it downloads `online_tu17_mp.wad` (for Mult
 - `entitlements.info` (Season Pass & DLC bitmask checks)
 - `youtube.info` (YouTube Data API v2 key for BO2's built-in livestreaming)
 
-### What is `online_tu14_mp_english.wad` and `online_tu14_sp_english.wad`? (Call of Duty: Black Ops 1 — Title Update 14)
+### What is `online_tu14_mp_english.wad` and `online_tu14_sp_english.wad`? (Call of Duty: Black Ops 1, Title Update 14)
 
-**`online_tu14_mp_english.wad`** (Multiplayer) and **`online_tu14_sp_english.wad`** (Singleplayer / Zombies) are the official Demonware Publisher Storage archives utilized by ***Call of Duty: Black Ops 1* (Treyarch T5 engine)** under **Title Update 14 (TU14)**.
+**`online_tu14_mp_english.wad`** (Multiplayer) and **`online_tu14_sp_english.wad`** (Singleplayer / Zombies) are the official Demonware Publisher Storage archives used by ***Call of Duty: Black Ops 1* (Treyarch T5 engine)** under **Title Update 14 (TU14)**.
 
 When the Black Ops 1 client connects to Activision/Demonware online services (on Steam, MS Store / ZPGDK, or community clients like Plutonium), it downloads this `.wad` file to initialize online multiplayer playlists (`playlists_mp.inf`), Mercenary contracts (`contracts.dat`), geographic matchmaking regions (`geogroups.info`), remote DVAR ACL limits (`restrict_access_wad_mp.csv`), and localized English Message of the Day strings (`motd-mp-english.txt`) in a single compressed stream.
 
@@ -118,7 +118,7 @@ Let's open a hex editor and prove it byte-by-byte.
 
 ### 1. Why Does Demonware Use `.wad` Files?
 
-In *Call of Duty*, **Demonware** handles authentication, matchmaking, stats, and **Publisher Storage (`/pub/`)** — a cloud key-value file store that the game client queries on boot via `bdTitleUtilities` / `DWFileTask` to fetch live-service configurations without requiring a binary patch.
+In *Call of Duty*, **Demonware** handles authentication, matchmaking, stats, and **Publisher Storage (`/pub/`)**, a cloud key-value file store that the game client queries on boot via `bdTitleUtilities` / `DWFileTask` to fetch live-service configurations without requiring a binary patch.
 
 During the 7th-generation console era (Xbox 360 / PS3 / PC), millions of concurrent players logging into *Black Ops 1* (T5) and *Black Ops 2* (T6) needed to download up to **8 separate configuration files** before entering a lobby (playlists, contracts, Message of the Day, COD TV menus, League Play divisions, voting polls, and DVAR restrictions).
 
@@ -141,7 +141,7 @@ Inspecting the first 64 bytes of `online_tu17_mp.wad` reveals the following raw 
 ```
 
 Look closely at the first 4 bytes: `AB 77 33 54`.
-When read as a 32-bit Little-Endian integer, that is **`0x543377AB`** — which in ASCII is **`"T3w\xAB"`** (**Treyarch WAD**)!
+When read as a 32-bit Little-Endian integer, that is **`0x543377AB`**, which in ASCII is **`"T3w\xAB"`** (**Treyarch WAD**)!
 
 Even more fascinating is a classic 7th-gen console engineering quirk inside this file: **Hybrid Endianness**. While the 16-byte file header is stored in **Little-Endian (LE)**, the integers inside each 44-byte directory entry (`compSize`, `decompSize`, `filePos`) are stored in **Big-Endian (BE)** (network byte order / Xbox 360 PowerPC & PS3 Cell BE native byte order)!
 
@@ -190,7 +190,7 @@ When launching *Call of Duty: Black Ops 1* on the modern Microsoft Store / Xbox 
 [Game-Engine] Stats blob received from Demonware for controller 0.
 ```
 
-Notice the three groundbreaking confirmations in this log:
+Notice the three concrete confirmations in this log:
 1. **The Live Download (`565ms`)**: The client fetches `online_tu14_sp_english.wad` (3,493 bytes) directly from the official Activision/Demonware storage servers upon initialization.
 2. **The Endianness Warning**: `^3WAD: Big-endian WAD on Small-endian machine`! The engine's low-level filesystem parser explicitly verifies that the WAD was compiled in Big-Endian format (PowerPC Xbox 360 / Cell BE) and executes runtime byte-swapping routines (`_byteswap_ulong`) to unpack it on modern x86/x64 Small-Endian CPU architecture.
 3. **Server Generation Timestamp**: `Got Online WAD. 3 entries, generated: Wed Dec 11 19:24:20 2024`. Demonstrating that Demonware's server pipeline generated and signed this exact bundle for Microsoft Store distribution.
@@ -201,7 +201,7 @@ Notice the three groundbreaking confirmations in this log:
 
 By writing a parser for `T3WadHeader` and inflating each `zlib` stream at `filePos`, we can extract every single lump from the `.wad` files in `/storage/demonware/`:
 
-#### `online_tu14_mp_english.wad` (*Black Ops 1* / T5 — Built Oct 1, 2015 / May 1, 2012)
+#### `online_tu14_mp_english.wad` (*Black Ops 1* / T5, Built Oct 1, 2015 / May 1, 2012)
 | Lump # | Lump Name | Compressed | Decompressed | Purpose in Engine |
 | :--- | :--- | :--- | :--- | :--- |
 | `0` | `contracts.dat` | 16,652 B | 160,573 B | Full table of Multiplayer Mercenary Contracts, COD Points rewards, and timers. |
@@ -216,7 +216,7 @@ By writing a parser for `T3WadHeader` and inflating each `zlib` stream at `fileP
 >   `"Black Ops 2 officially revealed! Head to www.facebook.com/codblackops to watch the reveal trailer. Follow @pcdev on twitter..."`  
 > - In the 2015 custom client WAD (`18301`), the old T5M developers repacked the WAD so `motd-mp-english.txt` reads `"T5M got ^5REKT"` and `motd-sp-english.txt` reads `"^5Demynnfire ^7loves you ^1<3^6<3 This just in: Leaderboards! Zombies are fun!"`
 
-#### `online_tu17_mp.wad` & `online_tu17_zm.wad` (*Black Ops 2* / T6 — Title Update 17)
+#### `online_tu17_mp.wad` & `online_tu17_zm.wad` (*Black Ops 2* / T6, Title Update 17)
 | Lump # | Lump Name | Compressed | Decompressed | Purpose in Engine |
 | :--- | :--- | :--- | :--- | :--- |
 | `0` | `playlists_mp.info` | 46,495 B | 223,534 B | Complete BO2 Multiplayer playlists (Version 1736), map weights, and live `setdvar` hotfixes. |
@@ -282,7 +282,7 @@ Starting with **Black Ops 3 (T7)** and **Black Ops 4 (T8)**, and continuing into
 
 ## Part 4: How id Tech 7 & id Tech 8 Handle WADs Today
 
-What about id Software itself — the birthplace of the WAD? How do modern **id Tech 7** (*DOOM Eternal*) and **id Tech 8** (*DOOM: The Dark Ages*) treat `.wad` files?
+What about id Software itself, the birthplace of the WAD? How do modern **id Tech 7** (*DOOM Eternal*) and **id Tech 8** (*DOOM: The Dark Ages*) treat `.wad` files?
 
 There are two sides to the story: **literal legacy `.wad` support** and **the modern `.resources` / `.streamdb` architecture**.
 
@@ -294,12 +294,12 @@ If you browse the installation directory of *DOOM Eternal* (id Tech 7), you will
 DOOM Eternal/
  └── base/
       └── classicwads/
-           ├── doom.wad    (The Ultimate DOOM IWAD)
+           ├── doom.wad    (1995 4-episode DOOM IWAD)
            └── doom2.wad   (DOOM II: Hell on Earth IWAD)
 ```
 
-Why are unmodified 1993/1994 `.wad` files sitting inside a cutting-edge Vulkan engine?
-Inside the **Fortress of Doom** (the Doom Slayer's orbital hub — located in the Mars/Earth system!), there is an old 1990s CRT computer on the Slayer's desk. When you interact with it, **id Tech 7 boots a native, embedded classic DOOM engine instance** that renders directly into a virtual CRT texture inside the 3D scene and reads `base/classicwads/doom.wad` and `doom2.wad` using the classic `wadinfo_t` / `filelump_t` lump loader!
+Why are unmodified 1993/1994 `.wad` files sitting inside a modern Vulkan engine?
+Inside the **Fortress of Doom** (the Doom Slayer's orbital hub, located in the Mars/Earth system!), there is an old 1990s CRT computer on the Slayer's desk. When you interact with it, **id Tech 7 boots a native, embedded classic DOOM engine instance** that renders directly into a virtual CRT texture inside the 3D scene and reads `base/classicwads/doom.wad` and `doom2.wad` using the classic `wadinfo_t` / `filelump_t` lump loader!
 
 In fact, PC modders quickly discovered that because id Tech 7's embedded emulator uses standard `W_Init` lump parsing, you can replace or drop custom vanilla-compatible `.wad` files into `base/classicwads/` and play custom DOOM levels on the Doom Slayer's computer inside *DOOM Eternal*.
 
@@ -320,21 +320,21 @@ For its own native assets, id Tech 7 and id Tech 8 no longer use `.wad` or `.pk4
 
 ## Conclusion
 
-From a 12-byte header and 8-character lump names in 1993 *DOOM*, to Treyarch's undocumented `0x543377AB` (`T3w\xAB`) Demonware `.wad` containers (`online_tu17_mp.wad`, `online_tu17_zm.wad`, `online_tu14_mp_english.wad`, `online_tu14_sp_english.wad`) powering *Call of Duty: Black Ops 1 & 2* live-service playlists, to `base/classicwads/` and 64-bit `.resources` tables in *DOOM Eternal* — the **WAD** is one of the longest-living architectural patterns in video game history.
+From a 12-byte header and 8-character lump names in 1993 *DOOM*, to Treyarch's undocumented `0x543377AB` (`T3w\xAB`) Demonware `.wad` containers (`online_tu17_mp.wad`, `online_tu17_zm.wad`, `online_tu14_mp_english.wad`, `online_tu14_sp_english.wad`) powering *Call of Duty: Black Ops 1 & 2* live-service playlists, to `base/classicwads/` and 64-bit `.resources` tables in *DOOM Eternal*: the **WAD** is one of the longest-living architectural patterns in video game history.
 
 ---
 
 ## Frequently Asked Questions (FAQ): `online_tu17_mp.wad` & Demonware WADs
 
 ### What is `online_tu17_mp.wad`? (O que é o arquivo `online_tu17_mp.wad`?)
-**EN:** `online_tu17_mp.wad` is **NOT** a DOOM or Zandronum multiplayer mod. It is an official **Call of Duty: Black Ops II (T6 — Title Update 17)** online configuration container downloaded from **Activision / Demonware Publisher Storage** (`18397\pub\online_tu17_mp.wad`). Compiled using Treyarch's custom `T3WAD` binary format (magic bytes `AB 77 33 54` / `0x543377AB`), it bundles 8 zlib-compressed lumps (`playlists_mp.info`, `codtv-mp.json`, `voting-mp.json`, `motd-mp-english.json`, `leagues.info`, `message_encryption.dat`, `entitlements.info`, and `youtube.info`) into a single network transfer.  
-**PT-BR:** O arquivo **`online_tu17_mp.wad` NÃO é um mod de DOOM ou Zandronum**. Ele é um pacote binário oficial de configuração online de **Call of Duty: Black Ops II (T6 — Title Update 17)** baixado dos servidores **Demonware Publisher Storage** da Activision (`18397\pub\online_tu17_mp.wad`). Ele utiliza o formato proprietário `T3WAD` da Treyarch (assinatura mágica `0x543377AB` / `"T3w\xAB"`) e agrupa 8 arquivos comprimidos com `zlib` (playlists do multiplayer `playlists_mp.info`, configurações da League Play `leagues.info`, COD TV `codtv-mp.json`, votações, Message of the Day e chaves de telemetria) em um único download ao iniciar o modo online.
+**EN:** `online_tu17_mp.wad` is **NOT** a DOOM or Zandronum multiplayer mod. It is an official **Call of Duty: Black Ops II (T6, Title Update 17)** online configuration container downloaded from **Activision / Demonware Publisher Storage** (`18397\pub\online_tu17_mp.wad`). Compiled using Treyarch's custom `T3WAD` binary format (magic bytes `AB 77 33 54` / `0x543377AB`), it bundles 8 zlib-compressed lumps (`playlists_mp.info`, `codtv-mp.json`, `voting-mp.json`, `motd-mp-english.json`, `leagues.info`, `message_encryption.dat`, `entitlements.info`, and `youtube.info`) into a single network transfer.  
+**PT-BR:** O arquivo **`online_tu17_mp.wad` NÃO é um mod de DOOM ou Zandronum**. Ele é um pacote binário oficial de configuração online de **Call of Duty: Black Ops II (T6, Title Update 17)** baixado dos servidores **Demonware Publisher Storage** da Activision (`18397\pub\online_tu17_mp.wad`). Ele utiliza o formato proprietário `T3WAD` da Treyarch (assinatura mágica `0x543377AB` / `"T3w\xAB"`) e agrupa 8 arquivos comprimidos com `zlib` (playlists do multiplayer `playlists_mp.info`, configurações da League Play `leagues.info`, COD TV `codtv-mp.json`, votações, Message of the Day e chaves de telemetria) em um único download ao iniciar o modo online.
 
 ### What is `online_tu17_zm.wad`?
 `online_tu17_zm.wad` is the Zombies equivalent of `online_tu17_mp.wad` in *Call of Duty: Black Ops II* (Title Update 17). It uses the same `0x543377AB` (`T3WAD`) header and stores 4 zlib-compressed lumps for Zombies online matchmaking: `playlists_zm.info`, `codtv-zm.json`, `voting-zm.json`, and `motd-zm-english.json`.
 
 ### What are `online_tu14_mp_english.wad` and `online_tu14_sp_english.wad`?
-They are the *Call of Duty: Black Ops 1* (T5 — Title Update 14) Demonware Publisher Storage WAD containers (`18301\pub\`). `online_tu14_mp_english.wad` carries `contracts.dat`, `geogroups.info`, `motd-mp-english.txt`, `playlists_mp.info`, and `restrict_access_wad_mp.csv`, while `online_tu14_sp_english.wad` carries Singleplayer/Zombies online configuration lumps.
+They are the *Call of Duty: Black Ops 1* (T5, Title Update 14) Demonware Publisher Storage WAD containers (`18301\pub\`). `online_tu14_mp_english.wad` carries `contracts.dat`, `geogroups.info`, `motd-mp-english.txt`, `playlists_mp.info`, and `restrict_access_wad_mp.csv`, while `online_tu14_sp_english.wad` carries Singleplayer/Zombies online configuration lumps.
 
 ### How can I open or extract `online_tu17_mp.wad` or `online_tu14_mp_english.wad`?
 You can open, inspect, and extract Treyarch `0x543377AB` Demonware `.wad` files directly in your browser using **[Spet's Universal Game File Opener](/tools/universal-file/)** (100% client-side, zero uploads), or by running the Node.js `unpackTreyarchWad` script provided in Part 3 of this article.

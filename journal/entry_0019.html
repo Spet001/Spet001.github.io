@@ -206,23 +206,29 @@
         body {
             background-color: #050505;
             color: #e2e8f0;
-            cursor: none !important;
             overflow-x: hidden;
         }
 
-        a,
-        button,
-        .clickable { cursor: none !important; }
+        html.custom-cursor-ready body,
+        html.custom-cursor-ready a,
+        html.custom-cursor-ready button,
+        html.custom-cursor-ready .clickable { cursor: none !important; }
+
+        html:not(.custom-cursor-ready) #custom-cursor { opacity: 0; }
+
+        @media (any-hover: none) and (any-pointer: coarse) {
+            #custom-cursor { display: none !important; }
+        }
 
         .glass-panel {
-            background: rgba(8, 10, 15, 0.88);
+            background: rgba(8, 10, 15, 0.82);
             border: 1px solid rgba(255, 255, 255, 0.08);
-            box-shadow: 0 8px 24px 0 rgba(0, 0, 0, 0.45);
+            box-shadow: 0 6px 18px 0 rgba(0, 0, 0, 0.4);
         }
 
         .glass-panel:hover {
-            border-color: rgba(0, 170, 255, 0.35);
-            box-shadow: 0 12px 35px -10px rgba(0, 170, 255, 0.18), 0 8px 24px -8px rgba(0, 0, 0, 0.5);
+            border-color: rgba(0, 170, 255, 0.45);
+            box-shadow: 0 10px 24px -8px rgba(0, 0, 0, 0.6);
         }
 
         /* Custom Scrollbar */
@@ -298,13 +304,9 @@
         }
 
         #projects article:hover {
-            transform: translateY(-6px);
-            border-color: rgba(0, 170, 255, 0.6) !important;
-            box-shadow: 
-                inset 0 0 0 1px rgba(0, 170, 255, 0.45),
-                inset 0 0 22px rgba(0, 170, 255, 0.15),
-                0 16px 36px -8px rgba(0, 170, 255, 0.24),
-                0 12px 28px -6px rgba(0, 0, 0, 0.65) !important;
+            transform: translateY(-4px);
+            border-color: rgba(0, 170, 255, 0.45) !important;
+            box-shadow: 0 10px 24px -8px rgba(0, 0, 0, 0.6) !important;
         }
 
         @media (prefers-reduced-motion: reduce) {
@@ -338,15 +340,6 @@
         #custom-cursor[data-hover="1"] {
             background-color: rgba(0, 170, 255, 0.2);
             border-color: #fff;
-        }
-
-        /* Mascot Companion styles */
-        @keyframes astroFloat {
-            0%, 100% { transform: translateY(0px) rotate(0deg); }
-            50% { transform: translateY(-5px) rotate(-1.5deg); }
-        }
-        .astro-float {
-            animation: astroFloat 3.5s ease-in-out infinite;
         }
 
         /* Subtle bubble entrance animations and transitions */
@@ -433,9 +426,9 @@
             animation: walk-back-and-forth 12s linear infinite;
             cursor: pointer;
             display: inline-block;
-            font-size: 1.6rem;
+            font-size: 0.95rem;
+            white-space: nowrap;
             margin-left: 1rem;
-            filter: drop-shadow(0 0 5px rgba(255,255,255,0.3));
         }
 
         /* Journal Markdown Reader Styles */
@@ -505,13 +498,13 @@
     </script>
 </head>
 
-<body class="antialiased selection:bg-primary selection:text-white">
+<body class="antialiased selection:bg-primary selection:text-slate-950">
     <div id="custom-cursor"></div>
     <!-- Pre-hydration initial loading overlay -->
     <div id="initial-loading-screen" data-nosnippet="true" aria-hidden="true" class="fixed inset-0 z-[99998] bg-[#050505] flex flex-col justify-between p-8 sm:p-12 select-none transition-opacity duration-700 ease-out" style="background-color: #050505;">
         <div class="flex items-center gap-2.5">
             <span class="text-sm font-semibold tracking-tight text-white">Eduardo Gelain</span>
-            <span class="text-slate-600">/</span>
+            <span class="text-slate-600" aria-hidden="true">/</span>
             <span class="text-xs text-slate-400">SpetDev</span>
         </div>
 
@@ -582,21 +575,21 @@
                     <p class="text-slate-300 text-sm leading-relaxed">Architectural deep dive into ResurgeGDK: bridging Call of Duty: Black Ops III from Steam to the Microsoft Store GDK runtime, detouring COM interfaces in xgameruntime.dll, virtualizing AppX packages for offline DLC preservation, mounting Steam Workshop mods via BOIII Downloader VFS, emulating local GobbleGum telemetry (999x inventory), and embedding Ezz BOIII client security with an integrated GSC bytecode injector.</p>
                 </header>
                 <div id="content" class="markdown-body" data-prerendered="What-Is-ResurgeGDK">
-<p>An engineering investigation into the architecture of <strong>ResurgeGDK</strong>—a systems compatibility layer, runtime bridge, and preservation ecosystem for <em>Call of Duty: Black Ops III</em> (Treyarch T7 Engine) operating across the Microsoft Game Development Kit (GDK), Windows Store AppX environments, and the Steam ecosystem.</p>
+<p>An engineering investigation into the architecture of <strong>ResurgeGDK</strong>: a systems compatibility layer, runtime bridge, and preservation ecosystem for <em>Call of Duty: Black Ops III</em> (Treyarch T7 Engine) operating across the Microsoft Game Development Kit (GDK), Windows Store AppX environments, and the Steam ecosystem.</p>
 <p>Official repository mirror: <a href="https://gitlab.com/Spet001/resurgegdkbackup">ResurgeGDK Mirror on GitLab</a></p>
 <hr>
 <h2>1. Overview &amp; Architectural Scope</h2>
-<p>When <em>Call of Duty: Black Ops III</em> was released in late 2015, the PC version was architected around standard Win32 execution patterns and Valve&#39;s Steamworks API. Over the following decade, the game accumulated a massive modding community, driven primarily by the Steam Workshop ecosystem—tens of thousands of custom Zombies maps, gameplay overhauls, and community asset packs.</p>
-<p>However, modern distribution on the Microsoft Store and Xbox PC app introduced a distinct platform architecture. Rather than relying on standard Win32 execution, modern Store releases utilize the <strong>Microsoft Game Development Kit (GDK)</strong>. In this runtime environment:</p>
+<p>When <em>Call of Duty: Black Ops III</em> was released in late 2015, the PC version was architected around standard Win32 execution patterns and Valve&#39;s Steamworks API. Over the following decade, the game accumulated a massive modding community, driven primarily by the Steam Workshop ecosystem: tens of thousands of custom Zombies maps, gameplay overhauls, and community asset packs.</p>
+<p>However, modern distribution on the Microsoft Store and Xbox PC app introduced a distinct platform architecture. Rather than relying on standard Win32 execution, modern Store releases use the <strong>Microsoft Game Development Kit (GDK)</strong>. In this runtime environment:</p>
 <ul>
 <li>The executable binds to Microsoft Gaming Services (<code>xgameruntime.dll</code>).</li>
 <li>User authentication and identity delegate to Xbox Live (<code>XUser</code>, <code>XStore</code>).</li>
 <li>Filesystem access operates within AppX packaging manifests and sandboxed virtual stores.</li>
-<li>Crucially, the build possesses <strong>zero native integration with the Steamworks SDK</strong> (<code>steam_api64.dll</code> is absent by default).</li>
+<li>The GDK build possesses <strong>zero native integration with the Steamworks SDK</strong> (<code>steam_api64.dll</code> is absent by default).</li>
 </ul>
 <p>As a direct consequence, players on the Microsoft Store release were isolated: Steam Workshop mods could not be mounted, custom Zombies maps could not be natively selected, and matchmaking across servers was fragmented.</p>
 <p><img src="/assets/resurge.png" alt="Resurge Client Interface"></p>
-<p><strong>ResurgeGDK</strong> was engineered to eliminate this platform divide. Rather than requiring separate, redundant game installations, ResurgeGDK establishes <strong>cross-platform file compatibility</strong>: it packages the necessary Steam dependencies (<code>steam_api64.dll</code>) alongside native GDK libraries, installing both the GDK executable (<code>Resurge Beta.exe</code>) and the standard Steam executable (<code>BlackOps3.exe</code>). This dual-runtime model allows players to run either the GDK Xbox PC version, the standard Steam version, or community dedicated servers via the bundled Ezz BOIII client from a single shared directory—while supporting Steam Workshop content via the BOIIIWD companion tool, Demonware telemetry interception for 999x GobbleGums, Serious&#39; T7 Patch security protections, and an integrated GSC script injector.</p>
+<p><strong>ResurgeGDK</strong> was engineered to eliminate this platform divide. Rather than requiring separate, redundant game installations, ResurgeGDK establishes <strong>cross-platform file compatibility</strong>: it packages the necessary Steam dependencies (<code>steam_api64.dll</code>) alongside native GDK libraries, installing both the GDK executable (<code>Resurge Beta.exe</code>) and the standard Steam executable (<code>BlackOps3.exe</code>). This dual-runtime model allows players to run either the GDK Xbox PC version, the standard Steam version, or community dedicated servers via the bundled Ezz BOIII client from a single shared directory, while supporting Steam Workshop content via the BOIIIWD companion tool, Demonware telemetry interception for 999x GobbleGums, Serious&#39; T7 Patch security protections, and an integrated GSC script injector.</p>
 <pre><code class="language-text">┌────────────────────────────────────────────────────────────────────────┐
 │                        Resurge Desktop Launcher                        │
 │          [BOIIIWD Companion Tool]      │ [GSC Injector]                │
@@ -692,7 +685,7 @@ namespace resurge::gdk {
         bool is_valid;
     };
 
-    // Detours Store entitlement checks to ensure installed DLC assets mount seamlessly
+    // Detours Store entitlement checks so installed DLC assets mount without license errors
     bool ValidateAndMountDlcPackage(const char* package_id, PackageMountInfo* out_info) {
         if (!out_info) return false;
         out_info-&gt;handle_id = 0x1000 + HashPackageId(package_id);
@@ -704,7 +697,7 @@ namespace resurge::gdk {
 <p>This ensures that pre-installed DLC maps and assets load without container initialization faults.</p>
 <hr>
 <h2>4. Steam Workshop via BOIIIWD &amp; Bundled Ezz BOIII Client</h2>
-<p>Because the Microsoft Store version does not interface with the Steam client, it lacks native access to the Steam Workshop subscription API. Furthermore, official server matchmaking is fragmented across platforms. ResurgeGDK overcomes both challenges through community tooling and client bundling:</p>
+<p>Because the Microsoft Store version does not interface with the Steam client, it lacks native access to the Steam Workshop subscription API. Official server matchmaking is also fragmented across platforms. ResurgeGDK overcomes both challenges through community tooling and client bundling:</p>
 <h3>Steam Workshop Content via BOIIIWD Companion</h3>
 <ol>
 <li><strong>Standalone BOIIIWD Utility</strong>: Players can download custom Zombies maps, weapon packs, and total-conversion mods directly from Steam Workshop CDN endpoints using <strong>BOIIIWD</strong> (BOIII Workshop Downloader), which is downloaded separately by the user.</li>
@@ -851,7 +844,7 @@ end
             </article>
         </main>
 
-        <footer class="py-8 border-t border-white/[0.08] text-center text-xs text-slate-500">
+        <footer class="py-8 border-t border-white/[0.08] text-center text-xs text-slate-400">
             <p>Eduardo Gelain · SpetDev. All rights reserved.</p>
             <p class="mt-1">
                 <a href="/sitemap.xml" class="hover:underline text-slate-400">Sitemap</a> · 
@@ -869,39 +862,61 @@ end
 
     <script defer src="/app.min.js"></script>
     <script>
-        document.addEventListener('DOMContentLoaded', () => {
-            const cursor = document.getElementById('custom-cursor');
-            if (!cursor) return;
+        (() => {
+            const initCustomCursor = () => {
+                const cursor = document.getElementById('custom-cursor');
+                if (!cursor) return;
+                const isTouchOnly = window.matchMedia && window.matchMedia('(any-hover: none) and (any-pointer: coarse)').matches;
+                if (isTouchOnly) return;
 
-            let cx = -100, cy = -100;
-            let lastTarget = null;
-            let isHover = false;
-            let rafPending = false;
+                document.documentElement.classList.add('custom-cursor-ready');
 
-            const updateCursor = () => {
-                rafPending = false;
-                const nextHover = Boolean(
-                    lastTarget &&
-                    lastTarget.closest &&
-                    lastTarget.closest('a, button, .clickable')
-                );
-                if (nextHover !== isHover) {
-                    isHover = nextHover;
-                    cursor.dataset.hover = isHover ? '1' : '0';
-                }
-                cursor.style.transform = `translate3d(${cx}px, ${cy}px, 0) translate(-50%, -50%) scale(${isHover ? 1.5 : 1})`;
+                let cx = -100, cy = -100;
+                let lastTarget = null;
+                let isHover = false;
+                let rafPending = false;
+
+                const updateCursor = () => {
+                    rafPending = false;
+                    const nextHover = Boolean(
+                        lastTarget &&
+                        lastTarget.closest &&
+                        lastTarget.closest('a, button, .clickable')
+                    );
+                    if (nextHover !== isHover) {
+                        isHover = nextHover;
+                        cursor.dataset.hover = isHover ? '1' : '0';
+                    }
+                    cursor.style.transform = `translate3d(${cx}px, ${cy}px, 0) translate(-50%, -50%) scale(${isHover ? 1.5 : 1})`;
+                };
+
+                const onMove = (e) => {
+                    if (e.pointerType === 'touch') {
+                        document.documentElement.classList.remove('custom-cursor-ready');
+                        return;
+                    }
+                    if (!document.documentElement.classList.contains('custom-cursor-ready')) {
+                        document.documentElement.classList.add('custom-cursor-ready');
+                    }
+                    cx = e.clientX;
+                    cy = e.clientY;
+                    lastTarget = e.target;
+                    if (!rafPending) {
+                        rafPending = true;
+                        requestAnimationFrame(updateCursor);
+                    }
+                };
+
+                window.addEventListener('pointermove', onMove, { passive: true });
+                window.addEventListener('mousemove', onMove, { passive: true });
             };
 
-            window.addEventListener('mousemove', (e) => {
-                cx = e.clientX;
-                cy = e.clientY;
-                lastTarget = e.target;
-                if (!rafPending) {
-                    rafPending = true;
-                    requestAnimationFrame(updateCursor);
-                }
-            }, { passive: true });
-        });
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', initCustomCursor);
+            } else {
+                initCustomCursor();
+            }
+        })();
     </script>
 </body>
 </html>

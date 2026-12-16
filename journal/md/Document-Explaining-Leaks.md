@@ -3,7 +3,7 @@
 > **Public Integrity Notice & Declaration of Authorship:**
 > The **BO2 Crossplay Relay** project was strictly a confidential, proprietary research project and **100% CLOSED SOURCE**. Recently, my private GitLab account was unlawfully compromised (hacked), and the private repository was leaked and dumped to the public without authorization.
 >
-> Immediately following the breach, opportunistic leakers and bad actors began redistributing the codebase, stripping repository history, and compiling builds while **BLATANTLY STEALING THE CREDITS** from those who actually researched, reverse-engineered, and engineered this breakthrough.
+> Immediately following the breach, opportunistic leakers and bad actors began redistributing the codebase, stripping repository history, and compiling builds while **BLATANTLY STEALING THE CREDITS** from those who actually researched, reverse-engineered, and engineered this system.
 >
 > Let this article stand as the **permanent, immutable historical record**:
 >
@@ -30,19 +30,19 @@
 > 1. **UnknownCheats Post Takedown (Post #4821403):**  
 >    A thread discussing and attempting to redistribute the stolen repository was posted to the UnknownCheats forum ([Post #4821403](https://www.unknowncheats.me/forum/4821403-post1.html)). Following our formal complaint providing irrefutable proof of unauthorized source code theft from our private repository, the **UnknownCheats administrative team reviewed the evidence and officially took down / purged the post**. We commend the UnknownCheats moderation staff for upholding developer integrity and refusing to host stolen intellectual property.
 >
-> 2. **YouTube Exploitation & Rebranding — "B33 AI":**  
->    A YouTuber and bad actor operating under the alias **B33 AI** has published multiple videos ([Watch Evidence Video](https://www.youtube.com/watch?v=e9-UFJnv6CY)) showcasing the Crossplay Relay.  
+> 2. **YouTube Exploitation & Rebranding ("B33 AI"):**  
+>    A YouTuber and bad actor operating under the alias **B33 AI** has published multiple videos ([Watch Evidence Video](https://www.youtube.com/watch?v=e9-UFJnv6CY)) showing the Crossplay Relay.  
 >    **Every single one of their videos is running our original, stolen Relay code verbatim.** The only modification they made was slapping a generic Real-Time Modding (RTM) tool interface over our proprietary network translation pipeline and memory patches, claiming the achievement as their own while completely scrubbing the names of the real creators (**Xirus, rolltide11, AAA (Qurance), Waffle, Heretics Software, Spet**).  
 >    Wrapping someone else's stolen protocol translation engine and memory patcher in a basic RTM UI does **not** make you an engineer, and it does **not** grant you authorship.
 >
-> 3. **Twitter/X Exploitation, RTM Tool Wrapper & Paid Cheat Distribution — `@stevemoddz`:**  
+> 3. **Twitter/X Exploitation, RTM Tool Wrapper & Paid Cheat Distribution (`@stevemoddz`):**  
 >    In a newly uncovered video on Twitter/X ([View Evidence Post](https://x.com/stevemoddz/status/2112625464967581881?s=20)), an account operating under the handle **@stevemoddz** markets and sells a commercial "RTM" tool / cheat menu.  
 >    The indisputable smoking gun? In a specific frame of their own promotional video, the underlying window exposes our exact original project name: **"BO2 Crossplay"**.  
->    Whoever repackaged our leaked repository and glued an RTM interface on top — likely by prompting an AI (*"Claude, build an RTM tool with this codebase, make no mistakes"*) — was so incompetent and detached from the actual low-level engineering that they didn't even notice or know how to change the internal project title. They took our platform-bridging code, slapped an AI-generated cheat wrapper over it, and are now actively selling paid cheats and disrupting public lobbies.  
->    **Let this be stated with absolute clarity: The fundamental purpose, engineering ethos, and vision behind the BO2 Crossplay Relay was NEVER to enable cheats, commercialize exploits, or disrupt public matches.** The project was conceived purely as a technical breakthrough in platform interop and game preservation — allowing friends on PC (Microsoft Store / GDK) and consoles (PlayStation 4/5, Xbox 360) to connect and play custom games together legitimately. Hijacking low-level network engineering research to peddle paid cheat tools to script kiddies is the lowest form of parasitic behavior.
+>    Whoever repackaged our leaked repository and glued an RTM interface on top, likely by prompting an AI (*"Claude, build an RTM tool with this codebase, make no mistakes"*), was so incompetent and detached from the actual low-level engineering that they didn't even notice or know how to change the internal project title. They took our platform-bridging code, slapped an AI-generated cheat wrapper over it, and are now actively selling paid cheats and disrupting public lobbies.  
+>    **Let this be stated with absolute clarity: The fundamental purpose, engineering ethos, and vision behind the BO2 Crossplay Relay was NEVER to enable cheats, commercialize exploits, or disrupt public matches.** The project was conceived purely as a technical study in platform interop and game preservation, allowing friends on PC (Microsoft Store / GDK) and consoles (PlayStation 4/5, Xbox 360) to connect and play custom games together legitimately. Hijacking low-level network engineering research to peddle paid cheat tools to script kiddies is the lowest form of parasitic behavior.
 >
-> 4. **Twitter/X Repackaged "Crack" Redistribution (`@clpzy` Post) — Stolen Relay + Repackaged `msclients` GSC Injector + RTM Cheat Tool & Formal Disavowal:**  
->    Another Twitter/X post surfaced ([View Post](https://x.com/clpzy/status/2113781826896400676?s=20)) showcasing and redistributing a bundle that combines our stolen **BO2 Crossplay Relay** with a Real-Time Modding (RTM) cheat tool and a blatantly repackaged build of my open-source **ZPGDK / `msclients` GSC Injector** ([`gitlab.com/Spet001/msclients` — `src/client-t6-store/component/gsc_injector.cpp`](https://gitlab.com/Spet001/msclients)) labeled *"Microsoft Store Only"* (because the underlying GDK memory hooks were stolen directly from my repository).  
+> 4. **Twitter/X Repackaged "Crack" Redistribution (`@clpzy` Post) - Stolen Relay + Repackaged `msclients` GSC Injector + RTM Cheat Tool & Formal Disavowal:**  
+>    Another Twitter/X post surfaced ([View Post](https://x.com/clpzy/status/2113781826896400676?s=20)) showing and redistributing a bundle that combines our stolen **BO2 Crossplay Relay** with a Real-Time Modding (RTM) cheat tool and a blatantly repackaged build of my open-source **ZPGDK / `msclients` GSC Injector** ([`gitlab.com/Spet001/msclients` - `src/client-t6-store/component/gsc_injector.cpp`](https://gitlab.com/Spet001/msclients)) labeled *"Microsoft Store Only"* (because the underlying GDK memory hooks were stolen directly from my repository).  
 >    *(Note: When contacted directly on Twitter/X, the poster `@clpzy` clarified that they did not create the crack/repackage themselves and were unaware of what code was stolen vs. AI-generated. Our statement here is not a personal attack on the poster, but a strict public warning regarding the stolen bundle being circulated).*  
 >    **OFFICIAL DISAVOWAL & STATEMENT ON BENIGN RE VS. MALICIOUS RTM CHEATING:**  
 >    Let this be 100% clear to players, developers, and Activision: **Neither I (Spet) nor any of the other original creators of the Crossplay Relay (Xirus, rolltide11, AAA (Qurance), Waffle, Heretics Software) have ANYTHING to do with these RTM cheat bundles, and we want zero association with them.**  
@@ -191,7 +191,7 @@ If the relay is restarted while `t6mp.exe` remains active, the scanner detects w
 
 ## 4. Layer-2 Npcap Ethernet Sniffing & Xbox 360 System Link
 
-Why does the relay utilize **Npcap** in WinPcap-compatible mode?
+Why does the relay use **Npcap** in WinPcap-compatible mode?
 
 When `t6mp.exe` launches on PC, it claims exclusive ownership of UDP port `3074`. A standard Windows UDP socket would fail with `WSAEADDRINUSE (10048)`.
 
@@ -205,7 +205,7 @@ Npcap operates at **Layer-2 (Ethernet 802.3)**:
 
 ## Conclusion: Setting the Record Straight
 
-The BO2 Crossplay Relay is not a trivial wrapper or a generic proxy. It is an **unprecedented feat of reverse engineering**, uniting x64 assembly hooking, real-time symmetric transport cryptography, zlib/DDL stream manipulation, and Layer-2 packet injection into a cohesive system link bridge.
+The BO2 Crossplay Relay is not a trivial wrapper or a generic proxy. It is a **deep reverse-engineering implementation**, uniting x64 assembly hooking, real-time symmetric transport cryptography, zlib/DDL stream manipulation, and Layer-2 packet injection into one system link bridge.
 
 Whoever breached my GitLab account or is currently redistributing this code without our names **did not write a single line of this architecture and could never recreate it from scratch**.
 
@@ -219,4 +219,4 @@ The code, the commits, and the signatures stand immutable. The true credits belo
 * **Heretics Software**
 * **Spet**
 
-*Published on the Technical Journal of Eduardo Gelain (SpetDev) — September 19, 2026.*
+*Published on the Technical Journal of Eduardo Gelain (SpetDev), September 19, 2026.*

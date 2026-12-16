@@ -206,23 +206,29 @@
         body {
             background-color: #050505;
             color: #e2e8f0;
-            cursor: none !important;
             overflow-x: hidden;
         }
 
-        a,
-        button,
-        .clickable { cursor: none !important; }
+        html.custom-cursor-ready body,
+        html.custom-cursor-ready a,
+        html.custom-cursor-ready button,
+        html.custom-cursor-ready .clickable { cursor: none !important; }
+
+        html:not(.custom-cursor-ready) #custom-cursor { opacity: 0; }
+
+        @media (any-hover: none) and (any-pointer: coarse) {
+            #custom-cursor { display: none !important; }
+        }
 
         .glass-panel {
-            background: rgba(8, 10, 15, 0.88);
+            background: rgba(8, 10, 15, 0.82);
             border: 1px solid rgba(255, 255, 255, 0.08);
-            box-shadow: 0 8px 24px 0 rgba(0, 0, 0, 0.45);
+            box-shadow: 0 6px 18px 0 rgba(0, 0, 0, 0.4);
         }
 
         .glass-panel:hover {
-            border-color: rgba(0, 170, 255, 0.35);
-            box-shadow: 0 12px 35px -10px rgba(0, 170, 255, 0.18), 0 8px 24px -8px rgba(0, 0, 0, 0.5);
+            border-color: rgba(0, 170, 255, 0.45);
+            box-shadow: 0 10px 24px -8px rgba(0, 0, 0, 0.6);
         }
 
         /* Custom Scrollbar */
@@ -298,13 +304,9 @@
         }
 
         #projects article:hover {
-            transform: translateY(-6px);
-            border-color: rgba(0, 170, 255, 0.6) !important;
-            box-shadow: 
-                inset 0 0 0 1px rgba(0, 170, 255, 0.45),
-                inset 0 0 22px rgba(0, 170, 255, 0.15),
-                0 16px 36px -8px rgba(0, 170, 255, 0.24),
-                0 12px 28px -6px rgba(0, 0, 0, 0.65) !important;
+            transform: translateY(-4px);
+            border-color: rgba(0, 170, 255, 0.45) !important;
+            box-shadow: 0 10px 24px -8px rgba(0, 0, 0, 0.6) !important;
         }
 
         @media (prefers-reduced-motion: reduce) {
@@ -338,15 +340,6 @@
         #custom-cursor[data-hover="1"] {
             background-color: rgba(0, 170, 255, 0.2);
             border-color: #fff;
-        }
-
-        /* Mascot Companion styles */
-        @keyframes astroFloat {
-            0%, 100% { transform: translateY(0px) rotate(0deg); }
-            50% { transform: translateY(-5px) rotate(-1.5deg); }
-        }
-        .astro-float {
-            animation: astroFloat 3.5s ease-in-out infinite;
         }
 
         /* Subtle bubble entrance animations and transitions */
@@ -433,9 +426,9 @@
             animation: walk-back-and-forth 12s linear infinite;
             cursor: pointer;
             display: inline-block;
-            font-size: 1.6rem;
+            font-size: 0.95rem;
+            white-space: nowrap;
             margin-left: 1rem;
-            filter: drop-shadow(0 0 5px rgba(255,255,255,0.3));
         }
 
         /* Journal Markdown Reader Styles */
@@ -505,13 +498,13 @@
     </script>
 </head>
 
-<body class="antialiased selection:bg-primary selection:text-white">
+<body class="antialiased selection:bg-primary selection:text-slate-950">
     <div id="custom-cursor"></div>
     <!-- Pre-hydration initial loading overlay -->
     <div id="initial-loading-screen" data-nosnippet="true" aria-hidden="true" class="fixed inset-0 z-[99998] bg-[#050505] flex flex-col justify-between p-8 sm:p-12 select-none transition-opacity duration-700 ease-out" style="background-color: #050505;">
         <div class="flex items-center gap-2.5">
             <span class="text-sm font-semibold tracking-tight text-white">Eduardo Gelain</span>
-            <span class="text-slate-600">/</span>
+            <span class="text-slate-600" aria-hidden="true">/</span>
             <span class="text-xs text-slate-400">SpetDev</span>
         </div>
 
@@ -582,7 +575,7 @@
                     <p class="text-slate-300 text-sm leading-relaxed">Engineering deep dive into optimizing a Three.js WebGL scene for 120–165+ FPS: stateless GLSL particle shaders, GPU InstancedMesh, replacing HTML5 video with GPU translate3d Sprite Sheets to eliminate D3D11 SwapChain contention, and Chromium compositor profiling.</p>
                 </header>
                 <div id="content" class="markdown-body" data-prerendered="How-To-Optimize-ThreeJS-Scene-120-FPS">
-<p>Building a rich 3D WebGL background in <strong>Three.js</strong> — complete with procedural shaders, orbital physics, asteroid fields, interactive companions, and particle trails — looks effortless when tested in isolation on a blank page at 60Hz.</p>
+<p>Building a rich 3D WebGL background in <strong>Three.js</strong> (complete with procedural shaders, orbital physics, asteroid fields, interactive companions, and particle trails) looks simple when tested in isolation on a blank page at 60Hz.</p>
 <p>However, once you embed that same <code>&lt;canvas&gt;</code> underneath a full-featured <strong>React Single-Page Application (SPA)</strong> with glassmorphism cards, animated project previews, custom cursors, and scroll-driven UI on a <strong>165Hz gaming monitor (NVIDIA RTX 30+ Series)</strong>, reality hits hard:</p>
 <ul>
 <li><strong>CPU usage spikes up to 50%.</strong></li>
@@ -592,12 +585,12 @@
 </ul>
 <p>In this engineering breakdown, we will walk through the exact profiling methodology and low-level optimizations used on <strong>spet01.dev</strong> to eliminate CPU/GPU bottlenecks, resolve Windows DWM / Chromium compositor contention, and lock our Three.js scenes (<code>Space 2.0</code> &amp; <code>Sky 2.0</code>) at a stable <strong>100–165 FPS</strong>.</p>
 <hr>
-<h2>Step 0: Measure First — Building a 1% Low FPS Telemetry HUD</h2>
+<h2>Step 0: Measure First - Building a 1% Low FPS Telemetry HUD</h2>
 <p>Before touching a single shader or React component, you need a way to correlate <strong>exact user interactions</strong> with <strong>instantaneous frame time spikes</strong>. Standard browser DevTools performance recordings often add their own instrumentation overhead.</p>
 <p>To profile in production conditions, I added a live <strong><code>fps</code> command</strong> to the site&#39;s interactive CLI terminal (<code>Ctrl + K</code>). Using a lock-free ring buffer of the last 120 <code>requestAnimationFrame</code> deltas, the HUD calculates:</p>
 <ul>
 <li><strong>Current FPS</strong> &amp; <strong>Frame Time (<code>ms</code>)</strong></li>
-<li><strong>1% Low FPS</strong> (the worst 1% of frame times over the rolling window — the true indicator of micro-stuttering)</li>
+<li><strong>1% Low FPS</strong> (the worst 1% of frame times over the rolling window, which indicates micro-stuttering)</li>
 </ul>
 <pre><code class="language-javascript">// Rolling 120-frame ring buffer for 1% Low FPS &amp; Frame Time telemetry
 const frameTimes = new Float64Array(120);
@@ -654,7 +647,7 @@ function sampleFrame(now) {
 <h2>Part 1: Moving Particle Physics from the CPU to GLSL Vertex Shaders</h2>
 <h3>The Problem: Per-Frame <code>Float32Array</code> Uploads Over PCIe</h3>
 <p>A common Three.js anti-pattern for rain, snow, starfields, or thruster plumes is iterating over a <code>Float32Array</code> of vertex positions in JavaScript every frame and setting <code>geometry.attributes.position.needsUpdate = true</code>:</p>
-<pre><code class="language-javascript">// ❌ ANTI-PATTERN: 900 particles × 165 FPS = 148,500 CPU iterations/sec + 165 PCIe buffer uploads/sec
+<pre><code class="language-javascript">// ANTI-PATTERN: 900 particles × 165 FPS = 148,500 CPU iterations/sec + 165 PCIe buffer uploads/sec
 const pos = rainGeometry.attributes.position.array;
 for (let i = 0; i &lt; PARTICLE_COUNT; i++) {
     pos[i * 3 + 1] -= velocities[i] * dt;
@@ -666,7 +659,7 @@ rainGeometry.attributes.position.needsUpdate = true; // Calls gl.bufferSubData()
 <h3>The Fix: Stateless Procedural GLSL Vertex Shaders (<code>STATIC_DRAW</code>)</h3>
 <p>If a particle follows a deterministic trajectory (falling rain, drifting stars, swaying clouds), <strong>the CPU should never touch its position after initialization</strong>.</p>
 <p>Instead, upload the initial position (<code>position</code>), velocity (<code>aSpeed</code>), and phase offset (<code>aPhase</code>) <strong>once</strong> as static <code>THREE.BufferAttribute</code> streams, and pass a single <code>uniform float uTime</code> per frame. The GPU&#39;s vertex processors calculate the wrapping position in parallel using <code>mod()</code>:</p>
-<pre><code class="language-glsl">// ✅ GPU-DRIVEN VERTEX SHADER: Zero CPU loops, zero PCIe buffer uploads per frame
+<pre><code class="language-glsl">// GPU-DRIVEN VERTEX SHADER: Zero CPU loops, zero PCIe buffer uploads per frame
 uniform float uTime;
 uniform float uBoxHeight;
 uniform float uWindX;
@@ -707,7 +700,7 @@ void main() {
 <p>Each <code>gl.drawElements()</code> call in WebGL carries driver validation overhead in ANGLE (Chromium&#39;s OpenGL-to-D3D11 translation layer). Rendering 28 individual asteroids with unique positions, rotations, scales, and colors as separate <code>THREE.Mesh</code> objects issues 28 draw calls per frame.</p>
 <p>By packing all asteroids into a single <code>THREE.InstancedMesh(sharedGeo, sharedMat, ASTEROID_COUNT)</code> and updating a <code>THREE.Matrix4</code> dummy object per instance via <code>instancedMesh.setMatrixAt(i, dummy.matrix)</code>, all 28 asteroids render in <strong>1 single instanced draw call</strong> (<code>gl.drawElementsInstancedANGLE</code>).</p>
 <hr>
-<h2>Part 3: The Surprising Culprit — Why <code>&lt;video&gt;</code> &amp; Animated GIFs Tank WebGL FPS</h2>
+<h2>Part 3: The Surprising Culprit - Why <code>&lt;video&gt;</code> &amp; Animated GIFs Tank WebGL FPS</h2>
 <p>After optimizing the Three.js scene itself, our <code>fps</code> HUD revealed something shocking:</p>
 <blockquote>
 <p><strong>Whenever the project cards containing animated previews (&quot;optimized GIFs&quot; / <code>&lt;video&gt;</code>) scrolled into the viewport, the framerate plummeted from 165 FPS down to ~22–45 FPS.</strong></p>
@@ -727,7 +720,7 @@ void main() {
 <li><strong>VSync Cadence Throttling:</strong> Having multiple active <code>IDXGISwapChain1</code> video surfaces alongside an uncapped 165Hz WebGL SwapChain causes DWM / G-Sync cadence arbitration to stall <code>CrGpuMain</code>, dragging the entire browser tab down!</li>
 </ol>
 <pre><code>┌────────────────────────────────────────────────────────────────────────────┐
-│ ❌ HTML5 &lt;video&gt; inside rounded-2xl card over 165Hz WebGL Canvas           │
+│ HTML5 &lt;video&gt; inside rounded-2xl card over 165Hz WebGL Canvas              │
 ├────────────────────────────────────────────────────────────────────────────┤
 │ MediaFoundation D3D11VideoDecoder ──► IDXGISwapChain1 (NV12)               │
 │                                            │                               │
@@ -738,7 +731,7 @@ void main() {
 │                    └── STALLS Three.js WebGL ANGLE D3D11 Context!          │
 └────────────────────────────────────────────────────────────────────────────┘
 </code></pre>
-<h3>The Ultimate Solution: Pre-Cropped GPU <code>translate3d</code> Sprite Sheets</h3>
+<h3>The Fix: Pre-Cropped GPU <code>translate3d</code> Sprite Sheets</h3>
 <p>How do game engines display animated UI previews without video decoders or CPU GIF decoders? <strong>Texture Atlases (Sprite Sheets)!</strong></p>
 <p>Using <code>ffmpeg</code>, we pre-rendered our 5-second <code>.mp4</code> card previews into static <strong>5×10 and 5×12 JPEG Sprite Sheets</strong>, pre-cropped to the exact <code>400×208</code> aspect ratio of the project cards:</p>
 <pre><code class="language-bash"># Convert a 5s MP4 preview into a 5x10 GPU Sprite Sheet (2000x2080 JPEG, ~690 KB)
@@ -747,7 +740,7 @@ ffmpeg -y -i &quot;spet01.dev.mp4&quot; \
   -frames:v 1 -q:v 4 &quot;spet01_sprite.jpg&quot;
 </code></pre>
 <p>Then, inside React, we replace <code>&lt;video&gt;</code> with an <code>overflow-hidden</code> viewport containing an <code>&lt;img&gt;</code> scaled to <code>cols * 100%</code> by <code>rows * 100%</code>, and step frames using <strong><code>transform: translate3d(-X%, -Y%, 0)</code></strong> directly on the DOM <code>ref</code>:</p>
-<pre><code class="language-javascript">// ✅ ZERO-OVERHEAD GPU SPRITE SHEET STEPPER
+<pre><code class="language-javascript">// ZERO-OVERHEAD GPU SPRITE SHEET STEPPER
 const stepFrame = () =&gt; {
     if (!isVisible || document.hidden) return;
     // Pause sprite stepping during active scrolling to dedicate 100% budget to 165Hz scroll
@@ -779,7 +772,7 @@ const stepFrame = () =&gt; {
 <p>Replacing <code>backdrop-filter: blur(16px)</code> on scrolling cards with a high-opacity dark tint (<code>rgba(12, 18, 30, 0.92)</code>) paired with a crisp specular inner border (<code>inset 0 1px 0 0 rgba(255, 255, 255, 0.08)</code>) looks virtually identical over a dark space scene while cutting scroll GPU fill-rate by <strong>over 70%</strong>.</p>
 <h3>2. Releasing Animation <code>RenderSurface</code> Layers (<code>backwards</code> vs. <code>both</code>)</h3>
 <p>Our project cards used a fade-in keyframe animation:</p>
-<pre><code class="language-css">/* ❌ Leaving fill-mode: both keeps a permanent 3D transform &amp; RenderSurface on all 15 cards! */
+<pre><code class="language-css">/* ANTI-PATTERN: Leaving fill-mode: both keeps a permanent 3D transform &amp; RenderSurface on all 15 cards! */
 .project-card-animate {
     animation: cardFadeIn 0.32s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
@@ -835,7 +828,7 @@ const stepFrame = () =&gt; {
             </article>
         </main>
 
-        <footer class="py-8 border-t border-white/[0.08] text-center text-xs text-slate-500">
+        <footer class="py-8 border-t border-white/[0.08] text-center text-xs text-slate-400">
             <p>Eduardo Gelain · SpetDev. All rights reserved.</p>
             <p class="mt-1">
                 <a href="/sitemap.xml" class="hover:underline text-slate-400">Sitemap</a> · 
@@ -853,39 +846,61 @@ const stepFrame = () =&gt; {
 
     <script defer src="/app.min.js"></script>
     <script>
-        document.addEventListener('DOMContentLoaded', () => {
-            const cursor = document.getElementById('custom-cursor');
-            if (!cursor) return;
+        (() => {
+            const initCustomCursor = () => {
+                const cursor = document.getElementById('custom-cursor');
+                if (!cursor) return;
+                const isTouchOnly = window.matchMedia && window.matchMedia('(any-hover: none) and (any-pointer: coarse)').matches;
+                if (isTouchOnly) return;
 
-            let cx = -100, cy = -100;
-            let lastTarget = null;
-            let isHover = false;
-            let rafPending = false;
+                document.documentElement.classList.add('custom-cursor-ready');
 
-            const updateCursor = () => {
-                rafPending = false;
-                const nextHover = Boolean(
-                    lastTarget &&
-                    lastTarget.closest &&
-                    lastTarget.closest('a, button, .clickable')
-                );
-                if (nextHover !== isHover) {
-                    isHover = nextHover;
-                    cursor.dataset.hover = isHover ? '1' : '0';
-                }
-                cursor.style.transform = `translate3d(${cx}px, ${cy}px, 0) translate(-50%, -50%) scale(${isHover ? 1.5 : 1})`;
+                let cx = -100, cy = -100;
+                let lastTarget = null;
+                let isHover = false;
+                let rafPending = false;
+
+                const updateCursor = () => {
+                    rafPending = false;
+                    const nextHover = Boolean(
+                        lastTarget &&
+                        lastTarget.closest &&
+                        lastTarget.closest('a, button, .clickable')
+                    );
+                    if (nextHover !== isHover) {
+                        isHover = nextHover;
+                        cursor.dataset.hover = isHover ? '1' : '0';
+                    }
+                    cursor.style.transform = `translate3d(${cx}px, ${cy}px, 0) translate(-50%, -50%) scale(${isHover ? 1.5 : 1})`;
+                };
+
+                const onMove = (e) => {
+                    if (e.pointerType === 'touch') {
+                        document.documentElement.classList.remove('custom-cursor-ready');
+                        return;
+                    }
+                    if (!document.documentElement.classList.contains('custom-cursor-ready')) {
+                        document.documentElement.classList.add('custom-cursor-ready');
+                    }
+                    cx = e.clientX;
+                    cy = e.clientY;
+                    lastTarget = e.target;
+                    if (!rafPending) {
+                        rafPending = true;
+                        requestAnimationFrame(updateCursor);
+                    }
+                };
+
+                window.addEventListener('pointermove', onMove, { passive: true });
+                window.addEventListener('mousemove', onMove, { passive: true });
             };
 
-            window.addEventListener('mousemove', (e) => {
-                cx = e.clientX;
-                cy = e.clientY;
-                lastTarget = e.target;
-                if (!rafPending) {
-                    rafPending = true;
-                    requestAnimationFrame(updateCursor);
-                }
-            }, { passive: true });
-        });
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', initCustomCursor);
+            } else {
+                initCustomCursor();
+            }
+        })();
     </script>
 </body>
 </html>

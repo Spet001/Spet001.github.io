@@ -46,7 +46,7 @@ In the game folder, almost every `xeo3_*.dll` module ships alongside an unoptimi
 | Module | Size (bytes) | Has `_no.dll`? | `MOVBE` Count | `ymm` / AVX2 Findings |
 | :--- | ---: | :---: | :--- | :--- |
 | `xeo3_5fb3687c_001748c4.dll` (Slot 0 kernel) | 1,285,120 | Yes (3,817,984) | **19,056** (first at `0x180001031`) | 1,055 AVX1 float `ymm` (`vcvtps2pd`), **0** AVX2 `vp* ymm` |
-| `xeo3_5fb3687c_001748c4_no.dll` (Slot 1 fallback) | 3,817,984 | — | **0** (uses `BSWAP`) | 1,141 AVX1 float `ymm`, **0** AVX2 `vp* ymm` |
+| `xeo3_5fb3687c_001748c4_no.dll` (Slot 1 fallback) | 3,817,984 | N/A | **0** (uses `BSWAP`) | 1,141 AVX1 float `ymm`, **0** AVX2 `vp* ymm` |
 | `xefu_69c41281_00027bcf.dll` (`xb1krnl.exe`) | 1,656,832 | **No** | Present (`0x180001021`) | 0 `ymm` |
 | `xefu_c9e3cbd7_976c5a9b_961b6528_2fbd8470_d5f46859.dll` | 64,007,680 | **No** | Present (`0x180008179`) | **Contains AVX2 integer `ymm`**: `vpmaddwd`, `vpsubd`, `vpslld`, `vpaddsw`, `vpsubusb`, `vpcmpeqw` |
 

@@ -106,7 +106,7 @@
           "name": "How did Mass Effect inspire Eduardo Gelain's 3D portfolio?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "The entire 3D interface of spet01.dev—including the Three.js Galaxy Map, holographic orbit rings, star clusters, and Systems Alliance blue-orange HUD typography—was directly inspired by the Normandy CIC Galaxy Map and BioWare's Mass Effect trilogy."
+            "text": "The entire 3D interface of spet01.dev (including the Three.js Galaxy Map, holographic orbit rings, star clusters, and Systems Alliance blue-orange HUD typography) was directly inspired by the Normandy CIC Galaxy Map and BioWare's Mass Effect trilogy."
           }
         },
         {
@@ -206,23 +206,29 @@
         body {
             background-color: #050505;
             color: #e2e8f0;
-            cursor: none !important;
             overflow-x: hidden;
         }
 
-        a,
-        button,
-        .clickable { cursor: none !important; }
+        html.custom-cursor-ready body,
+        html.custom-cursor-ready a,
+        html.custom-cursor-ready button,
+        html.custom-cursor-ready .clickable { cursor: none !important; }
+
+        html:not(.custom-cursor-ready) #custom-cursor { opacity: 0; }
+
+        @media (any-hover: none) and (any-pointer: coarse) {
+            #custom-cursor { display: none !important; }
+        }
 
         .glass-panel {
-            background: rgba(8, 10, 15, 0.88);
+            background: rgba(8, 10, 15, 0.82);
             border: 1px solid rgba(255, 255, 255, 0.08);
-            box-shadow: 0 8px 24px 0 rgba(0, 0, 0, 0.45);
+            box-shadow: 0 6px 18px 0 rgba(0, 0, 0, 0.4);
         }
 
         .glass-panel:hover {
-            border-color: rgba(0, 170, 255, 0.35);
-            box-shadow: 0 12px 35px -10px rgba(0, 170, 255, 0.18), 0 8px 24px -8px rgba(0, 0, 0, 0.5);
+            border-color: rgba(0, 170, 255, 0.45);
+            box-shadow: 0 10px 24px -8px rgba(0, 0, 0, 0.6);
         }
 
         /* Custom Scrollbar */
@@ -298,13 +304,9 @@
         }
 
         #projects article:hover {
-            transform: translateY(-6px);
-            border-color: rgba(0, 170, 255, 0.6) !important;
-            box-shadow: 
-                inset 0 0 0 1px rgba(0, 170, 255, 0.45),
-                inset 0 0 22px rgba(0, 170, 255, 0.15),
-                0 16px 36px -8px rgba(0, 170, 255, 0.24),
-                0 12px 28px -6px rgba(0, 0, 0, 0.65) !important;
+            transform: translateY(-4px);
+            border-color: rgba(0, 170, 255, 0.45) !important;
+            box-shadow: 0 10px 24px -8px rgba(0, 0, 0, 0.6) !important;
         }
 
         @media (prefers-reduced-motion: reduce) {
@@ -338,15 +340,6 @@
         #custom-cursor[data-hover="1"] {
             background-color: rgba(0, 170, 255, 0.2);
             border-color: #fff;
-        }
-
-        /* Mascot Companion styles */
-        @keyframes astroFloat {
-            0%, 100% { transform: translateY(0px) rotate(0deg); }
-            50% { transform: translateY(-5px) rotate(-1.5deg); }
-        }
-        .astro-float {
-            animation: astroFloat 3.5s ease-in-out infinite;
         }
 
         /* Subtle bubble entrance animations and transitions */
@@ -433,9 +426,9 @@
             animation: walk-back-and-forth 12s linear infinite;
             cursor: pointer;
             display: inline-block;
-            font-size: 1.6rem;
+            font-size: 0.95rem;
+            white-space: nowrap;
             margin-left: 1rem;
-            filter: drop-shadow(0 0 5px rgba(255,255,255,0.3));
         }
 
         /* Journal Markdown Reader Styles */
@@ -505,13 +498,13 @@
     </script>
 </head>
 
-<body class="antialiased selection:bg-primary selection:text-white">
+<body class="antialiased selection:bg-primary selection:text-slate-950">
     <div id="custom-cursor"></div>
     <!-- Pre-hydration initial loading overlay -->
     <div id="initial-loading-screen" data-nosnippet="true" aria-hidden="true" class="fixed inset-0 z-[99998] bg-[#050505] flex flex-col justify-between p-8 sm:p-12 select-none transition-opacity duration-700 ease-out" style="background-color: #050505;">
         <div class="flex items-center gap-2.5">
             <span class="text-sm font-semibold tracking-tight text-white">Eduardo Gelain</span>
-            <span class="text-slate-600">/</span>
+            <span class="text-slate-600" aria-hidden="true">/</span>
             <span class="text-xs text-slate-400">SpetDev</span>
         </div>
 
@@ -583,9 +576,9 @@
                 </header>
                 <div id="content" class="markdown-body" data-prerendered="Tribute-To-BioWare-And-Mass-Effect">
 <blockquote>
-<p><strong>In Memoriam — BioWare &amp; the Mass Effect Universe:</strong><br>Today marks a heartbreaking day for video game history: Electronic Arts has officially closed BioWare and canceled the next <em>Mass Effect</em>. For millions of players, writers, and game engineers around the world, <em>Mass Effect</em> was never just another sci-fi RPG franchise—it was the gold standard of interactive world-building, unforgettable characters, atmospheric synthesizer scores, and diegetic user interface design.  </p>
+<p><strong>In Memoriam - BioWare &amp; the Mass Effect Universe:</strong><br>Today marks a heartbreaking day for video game history: Electronic Arts has officially closed BioWare and canceled the next <em>Mass Effect</em>. For millions of players, writers, and game engineers around the world, <em>Mass Effect</em> was never just another sci-fi RPG franchise; it was the gold standard of interactive world-building, unforgettable characters, atmospheric synthesizer scores, and diegetic user interface design.  </p>
 <p>This entry is a personal tribute to the studio and the trilogy that inspired the very architecture, visual identity, and interactive 3D soul of <strong>spet01.dev</strong>.</p>
-<p>🫡 <strong>Interactive Tribute Activated:</strong> Open the terminal (<code>Ctrl + K</code> or <code>`</code>) and type <strong><code>/shepard</code></strong> (or open the OST Jukebox and select the new <strong>Mass Effect OST</strong> tab) to listen to <em>Uncharted Worlds</em>, <em>Leaving Earth</em>, <em>The Illusive Man</em>, <em>Suicide Mission</em>, <em>Vigil</em>, and more while exploring the stars.</p>
+<p><strong>Interactive Tribute Activated:</strong> Open the terminal (<code>Ctrl + K</code> or <code>`</code>) and type <strong><code>/shepard</code></strong> (or open the OST Jukebox and select the new <strong>Mass Effect OST</strong> tab) to listen to <em>Uncharted Worlds</em>, <em>Leaving Earth</em>, <em>The Illusive Man</em>, <em>Suicide Mission</em>, <em>Vigil</em>, and more while exploring the stars.</p>
 </blockquote>
 <hr>
 <div style="margin: 2rem 0; padding: 1.75rem; background: linear-gradient(135deg, rgba(220, 38, 38, 0.14) 0%, rgba(15, 23, 42, 0.85) 55%, rgba(2, 132, 199, 0.16) 100%); border: 1px solid rgba(239, 68, 68, 0.4); border-left: 5px solid #ef4444; border-radius: 1rem; box-shadow: 0 15px 40px rgba(0,0,0,0.6);">
@@ -595,7 +588,7 @@
     </div>
     <h3 style="color: #ffffff; font-size: 1.4rem; font-weight: 800; margin-bottom: 0.5rem; letter-spacing: 0.02em;">"Does this unit have a soul?"</h3>
     <p style="color: #cbd5e1; font-size: 0.95rem; line-height: 1.6; margin-bottom: 1.25rem;">
-        Studios may be shuttered by corporate balance sheets, and unannounced projects may be canceled in boardrooms—but the worlds BioWare built, the choices we agonized over, and the engineers they inspired to write code will live forever in memory.
+        Studios may be shuttered by corporate balance sheets, and unannounced projects may be canceled in boardrooms, but the worlds BioWare built, the choices we agonized over, and the engineers they inspired to write code will live forever in memory.
     </p>
     <div style="display: flex; flex-wrap: wrap; gap: 0.75rem;">
         <a href="https://spet01.dev/" style="display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.65rem 1.35rem; background: #dc2626; color: #ffffff; text-decoration: none; border-radius: 0.6rem; font-weight: 700; font-size: 0.85rem; box-shadow: 0 6px 18px rgba(220, 38, 38, 0.35);">
@@ -610,8 +603,8 @@
 <p>If you have spent any time browsing this portfolio, you have already experienced BioWare&#39;s influence firsthand. From the very first line of CSS and GLSL written for <strong>spet01.dev</strong>, the visual and atmospheric direction was conceived as a love letter to the <strong>Systems Alliance</strong> and <strong>Cerberus CIC interfaces</strong> from <em>Mass Effect 1, 2, and 3</em>:</p>
 <ul>
 <li><strong>Holographic Telemetry &amp; Glassmorphism:</strong> The dark obsidian panels (<code>#050505</code>), razor-thin cyan hairlines (<code>#00aaff</code> / <code>#38bdf8</code>), tactical monospace readouts, and warm amber/crimson accents (<code>#f59e0b</code> / <code>#ef4444</code>) directly echo the Omni-tool, Codex terminals, and Normandy bridge displays.</li>
-<li><strong>Diegetic Sound Design:</strong> When you hover over interactive elements, unlock secret sectors, or engage a jump across the portfolio, the Web Audio subsystem triggers authentic <em>Mass Effect</em> interface cues—from <strong>EDI&#39;s <code>&quot;Anomaly Detected&quot;</code> and <code>&quot;Scans Found Something&quot;</code></strong> voice lines to the unmistakable <strong>Mass Relay jump sound</strong> and <strong>War Asset terminal blips</strong>.</li>
-<li><strong>A Living Cosmic Canvas:</strong> Rather than placing software engineering projects on a dead, flat white page, the entire site exists inside deep space—evolving from a 2D starfield (<em>Space 1.0</em>) to a 3D orbital tether simulation (<em>Space 2.0</em>), and culminating in our crowning tribute: <strong>Space 3.0 — The Interactive 3D Galaxy Map</strong>.</li>
+<li><strong>Diegetic Sound Design:</strong> When you hover over interactive elements, unlock secret sectors, or engage a jump across the portfolio, the Web Audio subsystem triggers authentic <em>Mass Effect</em> interface cues, from <strong>EDI&#39;s <code>&quot;Anomaly Detected&quot;</code> and <code>&quot;Scans Found Something&quot;</code></strong> voice lines to the unmistakable <strong>Mass Relay jump sound</strong> and <strong>War Asset terminal blips</strong>.</li>
+<li><strong>A Living Cosmic Canvas:</strong> Rather than placing software engineering projects on a dead, flat white page, the entire site exists inside deep space, evolving from a 2D starfield (<em>Space 1.0</em>) to a 3D orbital tether simulation (<em>Space 2.0</em>), and culminating in our crowning tribute: <strong>Space 3.0 - The Interactive 3D Galaxy Map</strong>.</li>
 </ul>
 <hr>
 <h2>2. Building Our Own Normandy CIC Galaxy Map in WebGL</h2>
@@ -625,41 +618,41 @@
 <hr>
 <h2>3. New Tribute Features: The Mass Effect OST Jukebox Tab &amp; <code>/shepard</code> Protocol</h2>
 <p>To make sure BioWare&#39;s musical and artistic legacy remains permanently playable inside this corner of the internet, we have shipped two permanent additions to the portfolio today:</p>
-<h3>🎵 1. Dedicated &quot;Mass Effect OST&quot; Tab in the Jukebox</h3>
+<h3>1. Dedicated &quot;Mass Effect OST&quot; Tab in the Jukebox</h3>
 <p>The site&#39;s background OST Jukebox (previously home to <em>Final Fantasy Battle OST</em> and <em>Call of Duty Menu OST</em>) now features a permanent third pillar: <strong>Mass Effect OST (N7 Tribute)</strong>, styled in signature N7 Crimson &amp; Alliance Blue. It includes the most iconic compositions by <strong>Jack Wall, Sam Hulick, Clint Mansell, Sascha Dikiciyan, and Cris Velasco</strong>:</p>
 <ul>
-<li><strong>Uncharted Worlds (Galaxy Map Theme)</strong> — <em>Mass Effect (2007)</em> · Jack Wall &amp; Sam Hulick</li>
-<li><strong>Leaving Earth</strong> — <em>Mass Effect 3 (2012)</em> · Clint Mansell</li>
-<li><strong>The Illusive Man</strong> — <em>Mass Effect 2 (2010)</em> · Jack Wall</li>
-<li><strong>Suicide Mission</strong> — <em>Mass Effect 2 (2010)</em> · Jack Wall</li>
-<li><strong>Vigil (Main Menu / Ilos Archive Theme)</strong> — <em>Mass Effect (2007)</em> · Jack Wall &amp; Sam Hulick</li>
-<li><strong>An End, Once and For All</strong> — <em>Mass Effect 3 (2012)</em> · Clint Mansell &amp; Sam Hulick</li>
-<li><strong>Mass Effect Theme (Main Theme)</strong> — <em>Mass Effect (2007)</em> · Jack Wall &amp; Sam Hulick</li>
-<li><strong>The Normandy Reborn</strong> — <em>Mass Effect 2 (2010)</em> · Jack Wall</li>
-<li><strong>I Was Lost Without You</strong> — <em>Mass Effect 3 (2012)</em> · Sam Hulick</li>
-<li><strong>A Future for the Krogan</strong> — <em>Mass Effect 3 (2012)</em> · Christopher Lennertz</li>
-<li><strong>The End Run</strong> — <em>Mass Effect 2 (2010)</em> · Jack Wall</li>
-<li><strong>M4 Part II (End Credits)</strong> — <em>Mass Effect (2007)</em> · Faunts</li>
+<li><strong>Uncharted Worlds (Galaxy Map Theme)</strong> - <em>Mass Effect (2007)</em> · Jack Wall &amp; Sam Hulick</li>
+<li><strong>Leaving Earth</strong> - <em>Mass Effect 3 (2012)</em> · Clint Mansell</li>
+<li><strong>The Illusive Man</strong> - <em>Mass Effect 2 (2010)</em> · Jack Wall</li>
+<li><strong>Suicide Mission</strong> - <em>Mass Effect 2 (2010)</em> · Jack Wall</li>
+<li><strong>Vigil (Main Menu / Ilos Archive Theme)</strong> - <em>Mass Effect (2007)</em> · Jack Wall &amp; Sam Hulick</li>
+<li><strong>An End, Once and For All</strong> - <em>Mass Effect 3 (2012)</em> · Clint Mansell &amp; Sam Hulick</li>
+<li><strong>Mass Effect Theme (Main Theme)</strong> - <em>Mass Effect (2007)</em> · Jack Wall &amp; Sam Hulick</li>
+<li><strong>The Normandy Reborn</strong> - <em>Mass Effect 2 (2010)</em> · Jack Wall</li>
+<li><strong>I Was Lost Without You</strong> - <em>Mass Effect 3 (2012)</em> · Sam Hulick</li>
+<li><strong>A Future for the Krogan</strong> - <em>Mass Effect 3 (2012)</em> · Christopher Lennertz</li>
+<li><strong>The End Run</strong> - <em>Mass Effect 2 (2010)</em> · Jack Wall</li>
+<li><strong>M4 Part II (End Credits)</strong> - <em>Mass Effect (2007)</em> · Faunts</li>
 </ul>
-<h3>💻 2. The <code>/shepard</code> CLI Command</h3>
+<h3>2. The <code>/shepard</code> CLI Command</h3>
 <p>In <strong>SpetTerm</strong> (<code>Ctrl + K</code>), you can now type <strong><code>/shepard</code></strong> (or <code>shepard</code>, <code>/sheppard</code>, <code>n7</code>, <code>bioware</code>, <code>music me</code>):</p>
 <ul>
 <li>It outputs a dedicated <strong>N7 Systems Alliance Memorial Transmission</strong> honoring BioWare and Commander Shepard.</li>
 <li>It plays the authentic Normandy terminal telemetry cue and immediately launches the <strong>Mass Effect OST</strong> playlist in the Jukebox so you can browse the portfolio or fly through the Galaxy Map to the sound of the trilogy.</li>
 </ul>
 <hr>
-<h2>4. Thank You, BioWare — Keelah Se&#39;lai</h2>
-<p>From <em>Baldur&#39;s Gate</em>, <em>Star Wars: Knights of the Old Republic</em>, and <em>Jade Empire</em> to <em>Dragon Age</em> and the <em>Mass Effect</em> trilogy, BioWare taught an entire generation of developers that technology—engines, shaders, state machines, and dialogue trees—exists to serve human emotion, curiosity, and wonder.</p>
+<h2>4. Thank You, BioWare - Keelah Se&#39;lai</h2>
+<p>From <em>Baldur&#39;s Gate</em>, <em>Star Wars: Knights of the Old Republic</em>, and <em>Jade Empire</em> to <em>Dragon Age</em> and the <em>Mass Effect</em> trilogy, BioWare taught an entire generation of developers that technology (engines, shaders, state machines, and dialogue trees) exists to serve human emotion, curiosity, and wonder.</p>
 <p>Whenever you press <strong><code>Q</code></strong> on this website to open the Galaxy Map, watch the 55,000 stars rotate across your screen, and hear the opening synth arpeggios of <em>Uncharted Worlds</em>, a piece of the Normandy lives on here.</p>
 <blockquote>
-<p><em>&quot;I should go.&quot;</em><br>— <strong>Commander Shepard</strong>, SSV Normandy · <strong>Keelah se&#39;lai, BioWare.</strong> 🫡🌌</p>
+<p><em>&quot;I should go.&quot;</em><br><strong>Commander Shepard</strong>, SSV Normandy · <strong>Keelah se&#39;lai, BioWare.</strong></p>
 </blockquote>
 
                 </div>
             </article>
         </main>
 
-        <footer class="py-8 border-t border-white/[0.08] text-center text-xs text-slate-500">
+        <footer class="py-8 border-t border-white/[0.08] text-center text-xs text-slate-400">
             <p>Eduardo Gelain · SpetDev. All rights reserved.</p>
             <p class="mt-1">
                 <a href="/sitemap.xml" class="hover:underline text-slate-400">Sitemap</a> · 
@@ -677,39 +670,61 @@
 
     <script defer src="/app.min.js"></script>
     <script>
-        document.addEventListener('DOMContentLoaded', () => {
-            const cursor = document.getElementById('custom-cursor');
-            if (!cursor) return;
+        (() => {
+            const initCustomCursor = () => {
+                const cursor = document.getElementById('custom-cursor');
+                if (!cursor) return;
+                const isTouchOnly = window.matchMedia && window.matchMedia('(any-hover: none) and (any-pointer: coarse)').matches;
+                if (isTouchOnly) return;
 
-            let cx = -100, cy = -100;
-            let lastTarget = null;
-            let isHover = false;
-            let rafPending = false;
+                document.documentElement.classList.add('custom-cursor-ready');
 
-            const updateCursor = () => {
-                rafPending = false;
-                const nextHover = Boolean(
-                    lastTarget &&
-                    lastTarget.closest &&
-                    lastTarget.closest('a, button, .clickable')
-                );
-                if (nextHover !== isHover) {
-                    isHover = nextHover;
-                    cursor.dataset.hover = isHover ? '1' : '0';
-                }
-                cursor.style.transform = `translate3d(${cx}px, ${cy}px, 0) translate(-50%, -50%) scale(${isHover ? 1.5 : 1})`;
+                let cx = -100, cy = -100;
+                let lastTarget = null;
+                let isHover = false;
+                let rafPending = false;
+
+                const updateCursor = () => {
+                    rafPending = false;
+                    const nextHover = Boolean(
+                        lastTarget &&
+                        lastTarget.closest &&
+                        lastTarget.closest('a, button, .clickable')
+                    );
+                    if (nextHover !== isHover) {
+                        isHover = nextHover;
+                        cursor.dataset.hover = isHover ? '1' : '0';
+                    }
+                    cursor.style.transform = `translate3d(${cx}px, ${cy}px, 0) translate(-50%, -50%) scale(${isHover ? 1.5 : 1})`;
+                };
+
+                const onMove = (e) => {
+                    if (e.pointerType === 'touch') {
+                        document.documentElement.classList.remove('custom-cursor-ready');
+                        return;
+                    }
+                    if (!document.documentElement.classList.contains('custom-cursor-ready')) {
+                        document.documentElement.classList.add('custom-cursor-ready');
+                    }
+                    cx = e.clientX;
+                    cy = e.clientY;
+                    lastTarget = e.target;
+                    if (!rafPending) {
+                        rafPending = true;
+                        requestAnimationFrame(updateCursor);
+                    }
+                };
+
+                window.addEventListener('pointermove', onMove, { passive: true });
+                window.addEventListener('mousemove', onMove, { passive: true });
             };
 
-            window.addEventListener('mousemove', (e) => {
-                cx = e.clientX;
-                cy = e.clientY;
-                lastTarget = e.target;
-                if (!rafPending) {
-                    rafPending = true;
-                    requestAnimationFrame(updateCursor);
-                }
-            }, { passive: true });
-        });
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', initCustomCursor);
+            } else {
+                initCustomCursor();
+            }
+        })();
     </script>
 </body>
 </html>

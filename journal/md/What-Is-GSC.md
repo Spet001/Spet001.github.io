@@ -2,7 +2,7 @@
 
 Game Script Code/Game Scripting C, commonly known as **GSC**, is the proprietary, server-side scripting language used across almost all major *Call of Duty* titles powered by the IW engine and Treyarch's derivatives. Its syntax is heavily inspired by C and C++, but it behaves like a dynamically-typed scripting language with built-in multithreading, event-driven execution, and game-specific data structures.
 
-Developed initially by Infinity Ward, GSC is the invisible backbone that dictates the flow of single-player campaigns, orchestrates multiplayer game logic, and drives the intricate state machines of the iconic Zombies mode.
+Developed initially by Infinity Ward, GSC is the invisible backbone that dictates the flow of single-player campaigns, orchestrates multiplayer game logic, and drives the event-driven state machines of the iconic Zombies mode.
 
 This guide provides a universal overview of GSC concepts, applicable (with engine-specific variations) across **T4 (World at War)**, **T5 (Black Ops 1)**, **T6 (Black Ops 2)**, **T7 (Black Ops 3)**, **T8 (Black Ops 4)**, and **T9 (Black Ops Cold War)**.
 
@@ -178,4 +178,4 @@ mystery_box MoveTo((100, -500, 100), 5.0);
 
 ## Conclusion
 
-Understanding GSC is the master key to modifying Call of Duty. Whether you are building complex custom Zombies maps on Black Ops 3 (T7), injecting mod menus into Black Ops 2 (T6) via memory, or analyzing compiled bytecode in Cold War (T9), the foundational logic—threads, events, and dynamic entities—remains the universal language of the engine.
+Understanding GSC is the master key to modifying Call of Duty. Whether you are building complex custom Zombies maps on Black Ops 3 (T7), injecting mod menus into Black Ops 2 (T6) via memory, or analyzing compiled bytecode in Cold War (T9), the foundational logic (threads, events, and dynamic entities) remains the universal language of the engine.

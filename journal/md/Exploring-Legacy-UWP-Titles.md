@@ -6,7 +6,7 @@ An engineering case study on reverse engineering legacy Windows 10 UWP games (*C
 
 ## 1. Architectural Divergence: Legacy UWP (AppContainer) vs. Modern GDK
 
-Modern PC releases on the Xbox App / Microsoft Store employ the **Game Development Kit (GDK)**. In GDK games, the executable is essentially a standard Win32 binary (`.exe`) augmented with Microsoft Gaming Runtime services (`XStore`, `XUser`, `XGameSave`). Packaging itself is flexible—modern GDK titles can be delivered in `.appx`, `.msixvc`, or loose virtual disks—but they execute with standard Win32 process integrity and communicate through documented APIs like `XStoreQueryGameLicenseAsync` and `XStoreQueryAssociatedProductsAsync`.
+Modern PC releases on the Xbox App / Microsoft Store employ the **Game Development Kit (GDK)**. In GDK games, the executable is essentially a standard Win32 binary (`.exe`) augmented with Microsoft Gaming Runtime services (`XStore`, `XUser`, `XGameSave`). Packaging itself is flexible (modern GDK titles can be delivered in `.appx`, `.msixvc`, or loose virtual disks), but they execute with standard Win32 process integrity and communicate through documented APIs like `XStoreQueryGameLicenseAsync` and `XStoreQueryAssociatedProductsAsync`.
 
 In contrast, **Legacy Windows 10 UWP** titles (spanning from 2016 to 2019, including *Call of Duty: Infinite Warfare*, *Modern Warfare Remastered UWP*, *Gears of War 4*, and *Halo 5: Forge*) were built on pure Windows Runtime (WinRT) AppContainer sandboxes. *Infinite Warfare*, for instance, is packaged as a monolithic **`.appxbundle`** containing encrypted EFS virtual filesystems and enforcing strict capability manifests:
 
@@ -91,11 +91,11 @@ When the game requests an activation factory for `Windows.Services.Store.StoreCo
 
 With the shadow VTable in place, we mapped the virtual method dispatch offsets of `IStoreContextServer`:
 
-* **`Method[6]` — `GetCustomerCollectionsId`**: Requests signed authorization tokens representing the user's content entitlements.
-* **`Method[7]` — `GetCustomerPurchaseId`**: Requests tokens authorizing consumable or digital purchases.
-* **`Method[11]` — `GetAssociatedStoreProducts`**: Enumerates available catalog items (DLCs, add-ons, and consumable bundles).
-* **`Method[14]` — `GetUserCollection`**: Checks user inventory for specific SKU identifiers.
-* **`Method[20]` — `GetAppLicense`**: Queries the base game license parameters.
+* **`Method[6]` (`GetCustomerCollectionsId`)**: Requests signed authorization tokens representing the user's content entitlements.
+* **`Method[7]` (`GetCustomerPurchaseId`)**: Requests tokens authorizing consumable or digital purchases.
+* **`Method[11]` (`GetAssociatedStoreProducts`)**: Enumerates available catalog items (DLCs, add-ons, and consumable bundles).
+* **`Method[14]` (`GetUserCollection`)**: Checks user inventory for specific SKU identifiers.
+* **`Method[20]` (`GetAppLicense`)**: Queries the base game license parameters.
 
 ### Real-Time Ingestion of COD Points Package IDs
 When *Call of Duty: Infinite Warfare* loads the Quartermaster / Store menu, our logging pipeline intercepted consecutive calls to `Method[11]` querying store package IDs:
@@ -109,7 +109,7 @@ When *Call of Duty: Infinite Warfare* loads the Quartermaster / Store menu, our 
 [WinRT] Found Target Product: COD Points (2400 CP Bundle) -> SKU: 9NBLGGH52PH9
 ```
 
-Each parameter passed to these COM methods utilizes Windows `HSTRING` handles allocated on the caller's stack frame. We engineered dynamic stack-scanning logic to locate and inspect output pointers:
+Each parameter passed to these COM methods uses Windows `HSTRING` handles allocated on the caller's stack frame. We engineered dynamic stack-scanning logic to locate and inspect output pointers:
 
 ```cpp
 inline bool try_spoof_hstring_param(void* param, const std::wstring& json_val, const std::string& name, bool force = false) {
@@ -166,7 +166,7 @@ However, the store entitlement layer is not uniform across all titles, and break
 
 * **Closed-Source Precedents (Online-Fix)**: Teams like Online-Fix have successfully bypassed store license barriers in legacy UWP titles such as *Gears of War 4*. However, these solutions remain strictly proprietary and closed-source, obscuring the internal WinRT mechanics behind compiled binaries and configuration hashes.
 * **Specialized Open-Source Emulation ([ReUWP](https://github.com/OptiJuegos/ReUWP))**: Recently, OptiJuegos developed *ReUWP* for *Minecraft Bedrock* (during its pre-GDK UWP lifecycle). ReUWP proved that full store license emulation is feasible by stubbing store methods in memory. However, its implementation relies on game-specific hardcoded offsets tailored solely to Minecraft's binary layout.
-* **ZPGDK's Architectural Mission**: The barrier we are actively working to dismantle with **ZPGDK** is decoupling store emulation from game-specific hacks. By reverse engineering and documenting the undocumented `IStoreContextServer` COM interfaces, VMT layouts, and `RoGetActivationFactory` hooks directly, ZPGDK aims to provide a **clean, open-source, and generic API documentation layer** for legacy Windows Store titles—bringing full transparency to an architecture that closed-source loaders have hidden for years.
+* **ZPGDK's Architectural Mission**: The barrier we are actively working to dismantle with **ZPGDK** is decoupling store emulation from game-specific hacks. By reverse engineering and documenting the undocumented `IStoreContextServer` COM interfaces, VMT layouts, and `RoGetActivationFactory` hooks directly, ZPGDK aims to provide a **clean, open-source, and generic API documentation layer** for legacy Windows Store titles, bringing full transparency to an architecture that closed-source loaders have hidden for years.
 
 ---
 

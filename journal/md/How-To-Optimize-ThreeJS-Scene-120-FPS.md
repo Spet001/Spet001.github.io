@@ -1,6 +1,6 @@
 # How to Optimize a Three.js Scene for 120+ FPS
 
-Building a rich 3D WebGL background in **Three.js** — complete with procedural shaders, orbital physics, asteroid fields, interactive companions, and particle trails — looks effortless when tested in isolation on a blank page at 60Hz.
+Building a rich 3D WebGL background in **Three.js** (complete with procedural shaders, orbital physics, asteroid fields, interactive companions, and particle trails) looks simple when tested in isolation on a blank page at 60Hz.
 
 However, once you embed that same `<canvas>` underneath a full-featured **React Single-Page Application (SPA)** with glassmorphism cards, animated project previews, custom cursors, and scroll-driven UI on a **165Hz gaming monitor (NVIDIA RTX 30+ Series)**, reality hits hard:
 - **CPU usage spikes up to 50%.**
@@ -12,13 +12,13 @@ In this engineering breakdown, we will walk through the exact profiling methodol
 
 ---
 
-## Step 0: Measure First — Building a 1% Low FPS Telemetry HUD
+## Step 0: Measure First - Building a 1% Low FPS Telemetry HUD
 
 Before touching a single shader or React component, you need a way to correlate **exact user interactions** with **instantaneous frame time spikes**. Standard browser DevTools performance recordings often add their own instrumentation overhead.
 
 To profile in production conditions, I added a live **`fps` command** to the site's interactive CLI terminal (`Ctrl + K`). Using a lock-free ring buffer of the last 120 `requestAnimationFrame` deltas, the HUD calculates:
 - **Current FPS** & **Frame Time (`ms`)**
-- **1% Low FPS** (the worst 1% of frame times over the rolling window — the true indicator of micro-stuttering)
+- **1% Low FPS** (the worst 1% of frame times over the rolling window, which indicates micro-stuttering)
 
 ```javascript
 // Rolling 120-frame ring buffer for 1% Low FPS & Frame Time telemetry
@@ -61,7 +61,7 @@ Let's fix every single one of these bottlenecks from the GPU pipeline up to the 
 A common Three.js anti-pattern for rain, snow, starfields, or thruster plumes is iterating over a `Float32Array` of vertex positions in JavaScript every frame and setting `geometry.attributes.position.needsUpdate = true`:
 
 ```javascript
-// ❌ ANTI-PATTERN: 900 particles × 165 FPS = 148,500 CPU iterations/sec + 165 PCIe buffer uploads/sec
+// ANTI-PATTERN: 900 particles × 165 FPS = 148,500 CPU iterations/sec + 165 PCIe buffer uploads/sec
 const pos = rainGeometry.attributes.position.array;
 for (let i = 0; i < PARTICLE_COUNT; i++) {
     pos[i * 3 + 1] -= velocities[i] * dt;
@@ -78,7 +78,7 @@ If a particle follows a deterministic trajectory (falling rain, drifting stars, 
 Instead, upload the initial position (`position`), velocity (`aSpeed`), and phase offset (`aPhase`) **once** as static `THREE.BufferAttribute` streams, and pass a single `uniform float uTime` per frame. The GPU's vertex processors calculate the wrapping position in parallel using `mod()`:
 
 ```glsl
-// ✅ GPU-DRIVEN VERTEX SHADER: Zero CPU loops, zero PCIe buffer uploads per frame
+// GPU-DRIVEN VERTEX SHADER: Zero CPU loops, zero PCIe buffer uploads per frame
 uniform float uTime;
 uniform float uBoxHeight;
 uniform float uWindX;
@@ -128,7 +128,7 @@ By packing all asteroids into a single `THREE.InstancedMesh(sharedGeo, sharedMat
 
 ---
 
-## Part 3: The Surprising Culprit — Why `<video>` & Animated GIFs Tank WebGL FPS
+## Part 3: The Surprising Culprit - Why `<video>` & Animated GIFs Tank WebGL FPS
 
 After optimizing the Three.js scene itself, our `fps` HUD revealed something shocking:
 > **Whenever the project cards containing animated previews ("optimized GIFs" / `<video>`) scrolled into the viewport, the framerate plummeted from 165 FPS down to ~22–45 FPS.**
@@ -149,7 +149,7 @@ The standard web performance advice is *"replace GIFs with `<video autoplay loop
 
 ```
 ┌────────────────────────────────────────────────────────────────────────────┐
-│ ❌ HTML5 <video> inside rounded-2xl card over 165Hz WebGL Canvas           │
+│ HTML5 <video> inside rounded-2xl card over 165Hz WebGL Canvas              │
 ├────────────────────────────────────────────────────────────────────────────┤
 │ MediaFoundation D3D11VideoDecoder ──► IDXGISwapChain1 (NV12)               │
 │                                            │                               │
@@ -161,7 +161,7 @@ The standard web performance advice is *"replace GIFs with `<video autoplay loop
 └────────────────────────────────────────────────────────────────────────────┘
 ```
 
-### The Ultimate Solution: Pre-Cropped GPU `translate3d` Sprite Sheets
+### The Fix: Pre-Cropped GPU `translate3d` Sprite Sheets
 
 How do game engines display animated UI previews without video decoders or CPU GIF decoders? **Texture Atlases (Sprite Sheets)!**
 
@@ -177,7 +177,7 @@ ffmpeg -y -i "spet01.dev.mp4" \
 Then, inside React, we replace `<video>` with an `overflow-hidden` viewport containing an `<img>` scaled to `cols * 100%` by `rows * 100%`, and step frames using **`transform: translate3d(-X%, -Y%, 0)`** directly on the DOM `ref`:
 
 ```javascript
-// ✅ ZERO-OVERHEAD GPU SPRITE SHEET STEPPER
+// ZERO-OVERHEAD GPU SPRITE SHEET STEPPER
 const stepFrame = () => {
     if (!isVisible || document.hidden) return;
     // Pause sprite stepping during active scrolling to dedicate 100% budget to 165Hz scroll
@@ -213,7 +213,7 @@ Replacing `backdrop-filter: blur(16px)` on scrolling cards with a high-opacity d
 ### 2. Releasing Animation `RenderSurface` Layers (`backwards` vs. `both`)
 Our project cards used a fade-in keyframe animation:
 ```css
-/* ❌ Leaving fill-mode: both keeps a permanent 3D transform & RenderSurface on all 15 cards! */
+/* ANTI-PATTERN: Leaving fill-mode: both keeps a permanent 3D transform & RenderSurface on all 15 cards! */
 .project-card-animate {
     animation: cardFadeIn 0.32s cubic-bezier(0.16, 1, 0.3, 1) both;
 }

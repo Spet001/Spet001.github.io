@@ -1,6 +1,6 @@
 # Engineering the First Open Source GSC Injector for Black Ops 2 (MS Store)
 
-Writing a custom GSC (Game Script Code) injector for *Call of Duty: Black Ops II* (T6) on PC is a notoriously difficult challenge. For years, the community has relied on closed-source tools like *GSC Studio*, which makes learning and porting mods to new environments—like the modern UWP / Microsoft Store release of the game—virtually impossible.
+Writing a custom GSC (Game Script Code) injector for *Call of Duty: Black Ops II* (T6) on PC is a notoriously difficult challenge. For years, the community has relied on closed-source tools like *GSC Studio*, which makes learning and porting mods to new environments (like the modern UWP / Microsoft Store release of the game) virtually impossible.
 
 Determined to break this barrier, I set out to build a **100% open-source GSC Injector** specifically tailored for the Black Ops 2 Microsoft Store version (as no BO2 GSC PC Injectors are open source lol). Here's the deep-dive story of how it evolved from a simple database hook to a full-blown inline execution detour and x86-to-x64 bytecode transpiler.
 
@@ -50,7 +50,7 @@ I moved on to a second, fully functional iteration (`gsc_injector.cpp`) with a c
 
 ### 1. Dynamic Code Caves (`Scr_LoadScript` & `Scr_ExecThread`)
 
-To seamlessly intercept the game's script execution flow, I built dynamic **Code Caves** using `VirtualAlloc` near the engine's execution `.text` section (within the +/- 2GB jump limit). By writing pure x64 assembly trampolines (`ArmLoadCodeCave` and `ArmDispatcherCodeCave`), I hooked into:
+To intercept the game's script execution flow inline, I built dynamic **Code Caves** using `VirtualAlloc` near the engine's execution `.text` section (within the +/- 2GB jump limit). By writing pure x64 assembly trampolines (`ArmLoadCodeCave` and `ArmDispatcherCodeCave`), I hooked into:
 - `Scr_LoadScript` (`base + 0x506460`)
 - `Scr_ExecThread` (`base + 0x51dd10`)
 
@@ -88,7 +88,7 @@ for (auto& [name, asset] : g_InjectedAssets) {
 }
 ```
 
-This implementation allows the injector to completely overwrite the compiled GSC buffer with a pristine copy on every map reload, avoiding dirty bytecode states, while utilizing the engine's native `Scr_LoadScript` function to parse it properly.
+This implementation allows the injector to completely overwrite the compiled GSC buffer with a pristine copy on every map reload, avoiding dirty bytecode states, while calling the engine's native `Scr_LoadScript` function to parse it properly.
 
 ---
 

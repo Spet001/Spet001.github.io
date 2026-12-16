@@ -1,4 +1,4 @@
-# DEVLOG: Rebuilding Outcaster from Scratch in Unity 6 — Live 3D HUD Tooling & Zombies Survival
+# DEVLOG: Rebuilding Outcaster from Scratch in Unity 6: Live 3D HUD Tooling & Zombies Survival
 
 > **Project Update & Gameplay Preview:**  
 > I have completely rebuilt **Outcaster** from the ground up! Re-engineered natively in **Unity 6.4 (6000.4.5f1)** on DirectX 11, the new iteration (*Ou2caster*) features a radically modernized modular architecture, custom real-time editor tooling for 2.5D weapon authoring, and a brand-new **Zombies-inspired Survival Mode**.
@@ -11,7 +11,7 @@
         Your browser does not support the video tag.
     </video>
     <div style="padding: 0.75rem 1rem; background: rgba(5, 12, 24, 0.85); font-family: monospace; font-size: 0.75rem; color: #94a3b8; border-top: 1px solid rgba(255,255,255,0.08); display: flex; justify-content: space-between; align-items: center;">
-        <span>🎮 <strong>Ou2caster Early In-Engine Preview</strong> (Unity 6.4 6000.4.5f1 DX11)</span>
+        <span><strong>Ou2caster Early In-Engine Preview</strong> (Unity 6.4 6000.4.5f1 DX11)</span>
         <span style="color: #00aaff;">FpsTestArena // Live HUD Studio & Survival Mode</span>
     </div>
 </div>
@@ -25,11 +25,11 @@ The original *Outcaster* proved that fast-paced retro FPS locomotion and boomer 
 With **Unity 6.4 (6000.4.5f1)** bringing massive performance gains, improved DX11 pipelines, and modernized C# runtime features, I decided to start with a blank canvas and engineer a clean, decoupled foundation:
 - **100% Data-Driven Architecture**: Every weapon, enemy type, projectile, and damage profile is defined via modular ScriptableObjects (`Assets/Config/Weapons/Weapon_0` through `Weapon_15`).
 - **Zero-Allocation Garbage Collection**: Hot gameplay loops (bullet trajectories, particle pooling, and collision queries) generate zero GC allocations during combat.
-- **Custom Editor Tooling**: Empowering rapid design iteration directly in the Unity Inspector.
+- **Custom Editor Tooling**: Enables rapid design iteration directly in the Unity Inspector.
 
 ---
 
-## The Breakthrough Tool: LIVE 3D HUD PREVIEW (No Play-Mode Needed!)
+## Dedicated Editor Tool: LIVE 3D HUD PREVIEW (No Play-Mode Needed!)
 
 In classic 2.5D FPS development (think *DOOM*, *Blood*, or *Duke Nukem 3D*), positioning 2D weapon sprites in front of a 3D perspective camera is notoriously tedious:
 1. Enter Play Mode.
@@ -79,7 +79,7 @@ While the survival rules echo classic Zombies, the combat dynamics are built on 
 
 With the core weapon tooling and survival gameplay loop firmly established in Unity 6:
 - **Expanding Enemies & Arsenal**: Designing new monster archetypes and fleshing out the remaining weapon roster (`Weapon_0` through `Weapon_15`).
-- **Deep Modular Prefab Architecture**: Once every game element (spawners, barricades, perk machines, doors) is standardized into reusable prefabs, assembling and balancing new Survival arenas becomes seamless and fast.
+- **Deep Modular Prefab Architecture**: Once every game element (spawners, barricades, perk machines, doors) is standardized into reusable prefabs, assembling and balancing new Survival arenas becomes straightforward and fast.
 - **Retro Texture & Asset Polish via SLADE**: Upgrading environmental textures by exploring classic DOOM PK3 mods and vintage WADs, extracting authentic asset archives using **SLADE** and using them as creative inspiration for grungy, industrial sci-fi fidelity.
 - **Map Layouts & Sound Design**: Tuning flow, navigation cues, and crunching audio feedback for upcoming public playtests on Itch.io.
 
