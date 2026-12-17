@@ -844,8 +844,8 @@ function build() {
             : '';
         const articleMainHtml = `        <main id="main-content" class="pt-24 pb-16 px-4 sm:px-6 max-w-4xl mx-auto">
             <div class="mb-8 flex items-center justify-between text-xs">
-                <a href="/" class="text-primary hover:underline font-mono">← Back to Home (SpetDev)</a>
-                <a href="/journal/" class="text-slate-400 hover:text-white font-mono">All Articles →</a>
+                <a href="/" class="text-primary hover:underline font-mono">Back to Home (SpetDev)</a>
+                <a href="/journal/" class="text-slate-400 hover:text-white font-mono">All Articles</a>
             </div>
             <article class="p-6 sm:p-10 rounded-2xl bg-[#0a0f1d]/80 border border-white/[0.08] shadow-2xl backdrop-blur-md">
                 <header class="mb-8 pb-6 border-b border-white/[0.08]">
@@ -952,13 +952,13 @@ ${articleHtml}
                             <a href="/journal/${slug}/" class="hover:text-primary transition-colors">${e.title}</a>
                         </h2>
                         <p class="text-xs text-slate-400 leading-relaxed mb-3">${desc}</p>
-                        <a href="/journal/${slug}/" class="text-xs font-bold text-primary hover:underline">Read Research Paper →</a>
+                        <a href="/journal/${slug}/" class="text-xs font-bold text-primary hover:underline">Read article</a>
                     </article>`;
     }).join('\n');
 
     const masterMainHtml = `        <main id="main-content" class="pt-24 pb-16 px-4 sm:px-6 max-w-5xl mx-auto">
             <div class="mb-8">
-                <a href="/" class="text-xs text-primary hover:underline font-mono">← Back to Home (SpetDev)</a>
+                <a href="/" class="text-xs text-primary hover:underline font-mono">Back to Home (SpetDev)</a>
             </div>
             <section class="p-6 sm:p-10 rounded-2xl bg-[#0a0f1d]/80 border border-white/[0.08] shadow-2xl backdrop-blur-md mb-8">
                 <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 border border-primary/20 text-primary font-mono text-xs font-bold mb-3">

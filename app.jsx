@@ -45,7 +45,6 @@ const PORTFOLIO_DATA = {
                 resume: "Currículo (CV)"
             },
             hero: {
-                status: "Disponível para Projetos & Oportunidades",
                 role: "Engenheiro de Software & Jogos · Sistemas & Segurança",
                 desc: "Especializado em C++, C#, Python, Unity e Unreal Engine. Atuação focada em engenharia de software de alto desempenho, arquitetura de sistemas operacionais (Win32, UWP/GDK), interoperabilidade de baixo nível, automação e garantia de qualidade de software (QA).",
                 ctaProjects: "Explorar Projetos",
@@ -53,9 +52,10 @@ const PORTFOLIO_DATA = {
                 ctaCV: "Visualizar CV",
                 hint: "Dica: use as setas (↑ ← ↓ →) para controlar o astronauta no espaço!",
                 metrics: [
-                    { value: "20+", label: "Projetos & Ferramentas" },
-                    { value: "10k+", label: "Downloads de Mods & Ferramentas" },
-                    { value: "3+", label: "Anos de Experiência" }
+                    { value: "21+", label: "Projetos & Ferramentas", href: "#projects" },
+                    { value: "6k+", label: "Downloads no NexusMods", href: "https://www.nexusmods.com/profile/Spet001/mods", external: true },
+                    { value: "22+", label: "Artigos Técnicos no Journal", href: "/journal/", isJournal: true },
+                    { value: "3+", label: "Anos de Experiência", href: "#experience" }
                 ]
             },
             experience: {
@@ -187,12 +187,8 @@ const PORTFOLIO_DATA = {
                 defaultLangDesc: "Define o idioma padrão do portfólio",
                 theme: "Tema de fundo",
                 themeDesc: "Simulação interativa do canvas",
-                themeSpace: "Espaço",
                 themeSpace2: "Espaço 2.0 (Beta)",
-                themeSpaceSub: "Foguete & Astronauta",
                 themeSpace2Sub: "Modelos 3D Interativos",
-                themeSky: "Céu Terrestre",
-                themeSkySub: "Caças & Paraquedista",
                 themeSky2: "Céu Terrestre 2.0 (Beta)",
                 themeSky2Sub: "Jatos 3D & Paraquedista",
                 easterSign: "Placa secreta do Gant Bridge",
@@ -215,7 +211,6 @@ const PORTFOLIO_DATA = {
                 resume: "Resume (CV)"
             },
             hero: {
-                status: "Available for Roles & Projects",
                 role: "Software & Game Engineer · Systems & Security",
                 desc: "Specialized in C++, C#, Python, Unity, and Unreal Engine. Proven expertise in high-performance software engineering, low-level systems interoperability, operating system architecture (Win32, UWP/GDK), automation, and software quality assurance (QA).",
                 ctaProjects: "Explore Projects",
@@ -223,9 +218,10 @@ const PORTFOLIO_DATA = {
                 ctaCV: "View Resume",
                 hint: "Tip: use arrow keys (↑ ← ↓ →) to navigate the astronaut in space!",
                 metrics: [
-                    { value: "20+", label: "Projects & Toolkits" },
-                    { value: "10k+", label: "Mod & Tool Downloads" },
-                    { value: "3+", label: "Years of Experience" }
+                    { value: "21+", label: "Projects & Toolkits", href: "#projects" },
+                    { value: "6k+", label: "NexusMods Downloads", href: "https://www.nexusmods.com/profile/Spet001/mods", external: true },
+                    { value: "22+", label: "Technical Journal Articles", href: "/journal/", isJournal: true },
+                    { value: "3+", label: "Years of Experience", href: "#experience" }
                 ]
             },
             experience: {
@@ -357,12 +353,8 @@ const PORTFOLIO_DATA = {
                 defaultLangDesc: "Sets the initial language of the portfolio",
                 theme: "Canvas Theme",
                 themeDesc: "Interactive background simulation",
-                themeSpace: "Cosmic Space",
                 themeSpace2: "Space 2.0 (Beta)",
-                themeSpaceSub: "Rocket & Astronaut",
                 themeSpace2Sub: "Interactive 3D Models",
-                themeSky: "Earth Sky",
-                themeSkySub: "Fighter Jets & Parachuter",
                 themeSky2: "Earth Sky 2.0 (Beta)",
                 themeSky2Sub: "3D Jets & Parachuter",
                 easterSign: "Gant Bridge Secret Sign",
@@ -722,8 +714,8 @@ const PORTFOLIO_DATA = {
                     en: "Engineered from scratch against Win32, Direct2D 1.1, DirectWrite, and DirectComposition APIs, ConPTY process management with full VT100 and alternate screen buffer support (diskpart, vim, scripts), in-process Git tree parsing avoiding process spawning overhead, and DXVA-accelerated MP4 wallpaper playback pausing on unfocus for zero background CPU/GPU drain."
                 },
                 impact: {
-                    pt: "Substitui ferramentas pesadas por um ambiente unificado ultrarrápido: ~1.6 MB executável, 0 DLLs externas, inicialização sub-milissegundo e um ecossistema produtivo completo para desenvolvedores e administradores de sistema.",
-                    en: "Replaces heavy terminal toolchains with an ultra-responsive unified environment: ~1.6 MB binary, 0 external DLLs, sub-millisecond startup, and an all-in-one productive ecosystem for devs and power users."
+                    pt: "Substitui ferramentas pesadas por um ambiente nativo de baixo overhead: ~1.6 MB executável, 0 DLLs externas, inicialização sub-milissegundo e um ecossistema produtivo completo para desenvolvedores e administradores de sistema.",
+                    en: "Replaces heavy terminal toolchains with a low-overhead native environment: ~1.6 MB binary, 0 external DLLs, sub-millisecond startup, and a unified toolkit for devs and power users."
                 }
             }
         },
@@ -3552,7 +3544,7 @@ const CosmicTrackPlayer = ({
             </div>
             {!isJukeboxActive && settings?.musicPlayer && targetVideoId && (
                 <div className="fixed bottom-4 left-4 z-40 hidden sm:flex items-center gap-2 px-3 py-1.5 bg-black/85 border border-white/10 rounded-full text-xs text-slate-300 backdrop-blur-md shadow-lg select-none">
-                    <span className="w-2 h-2 rounded-full bg-cyan-400 animate-pulse"></span>
+                    <span className="w-2 h-2 rounded-full bg-cyan-400 animate-pulse motion-reduce:animate-none"></span>
                     <span className="font-mono text-[10px] text-cyan-300 font-semibold truncate max-w-[200px]">
                         {trackInfo?.title}
                     </span>
@@ -5998,42 +5990,15 @@ const SpaceCanvasV3 = ({
 };
 
 
-const SpaceCanvas = ({ theme = 'space' }) => {
+const SpaceCanvas = () => {
     const canvasRef = useRef(null);
-    const themeRef = useRef(theme);
     const moonPosRef = useRef({ x: typeof window !== 'undefined' ? window.innerWidth * 0.8 : 800, y: typeof window !== 'undefined' ? window.innerHeight * 0.22 : 200 });
     const rocketRef = useRef({ x: typeof window !== 'undefined' ? window.innerWidth * 0.5 : 400, y: typeof window !== 'undefined' ? window.innerHeight * 0.35 : 250, angle: -Math.PI / 4 });
-    const jet2Ref = useRef({ x: typeof window !== 'undefined' ? window.innerWidth * 0.5 - 60 : 340, y: typeof window !== 'undefined' ? window.innerHeight * 0.35 - 30 : 220, vx: 0, vy: 0, angle: -Math.PI / 4 });
     const astroRef = useRef({ x: typeof window !== 'undefined' ? window.innerWidth * 0.5 + 50 : 450, y: typeof window !== 'undefined' ? window.innerHeight * 0.35 + 50 : 300, vx: 0, vy: 0, angle: 0 });
     const mouseRef = useRef({ x: typeof window !== 'undefined' ? window.innerWidth * 0.5 : 400, y: typeof window !== 'undefined' ? window.innerHeight * 0.35 : 250, lastX: typeof window !== 'undefined' ? window.innerWidth * 0.5 : 400, lastY: typeof window !== 'undefined' ? window.innerHeight * 0.35 : 250 });
     const particlesRef = useRef([]);
-    const cloudsRef = useRef([]);
     const keysRef = useRef({});
     const hasMouseMovedRef = useRef(true);
-
-    useEffect(() => {
-        themeRef.current = theme;
-        if (theme === 'sky' && cloudsRef.current.length === 0) {
-            initClouds();
-        }
-    }, [theme]);
-
-    const initClouds = () => {
-        cloudsRef.current = Array.from({ length: 9 }).map((_, i) => ({
-            x: (i / 9) * window.innerWidth + (Math.random() * 80 - 40),
-            y: Math.random() * (window.innerHeight * 0.72) + 25,
-            speed: Math.random() * 0.35 + 0.15,
-            scale: Math.random() * 0.6 + 0.65,
-            opacity: Math.random() * 0.25 + 0.55,
-            blobs: [
-                { ox: 0, oy: 0, r: 26 },
-                { ox: 22, oy: -10, r: 34 },
-                { ox: 50, oy: -6, r: 36 },
-                { ox: 76, oy: 0, r: 26 },
-                { ox: 38, oy: 12, r: 30 }
-            ]
-        }));
-    };
 
     useEffect(() => {
         const canvas = canvasRef.current;
@@ -6056,7 +6021,6 @@ const SpaceCanvas = ({ theme = 'space' }) => {
             canvas.height = window.innerHeight;
             moonPosRef.current = { x: window.innerWidth * 0.82, y: window.innerHeight * 0.2 };
             initStars();
-            initClouds();
         };
 
         handleResize();
@@ -6082,8 +6046,6 @@ const SpaceCanvas = ({ theme = 'space' }) => {
                 mouseRef.current = { x: clientX, y: clientY, lastX: clientX, lastY: clientY };
                 rocketRef.current.x = clientX;
                 rocketRef.current.y = clientY;
-                jet2Ref.current.x = clientX - 60;
-                jet2Ref.current.y = clientY - 30;
                 astroRef.current.x = clientX + 40;
                 astroRef.current.y = clientY + 40;
                 hasMouseMovedRef.current = true;
@@ -6093,332 +6055,61 @@ const SpaceCanvas = ({ theme = 'space' }) => {
             }
         };
 
+        const handleTouch = (e) => {
+            if (e.touches.length > 0) handleMouseMove({ clientX: e.touches[0].clientX, clientY: e.touches[0].clientY });
+        };
+
         window.addEventListener('keydown', handleKeyDown, { passive: false });
         window.addEventListener('keyup', handleKeyUp);
         window.addEventListener('resize', handleResize);
         window.addEventListener('mousemove', handleMouseMove);
-        window.addEventListener('touchstart', (e) => {
-            if (e.touches.length > 0) handleMouseMove({ clientX: e.touches[0].clientX, clientY: e.touches[0].clientY });
-        }, { passive: true });
-        window.addEventListener('touchmove', (e) => {
-            if (e.touches.length > 0) handleMouseMove({ clientX: e.touches[0].clientX, clientY: e.touches[0].clientY });
-        }, { passive: true });
-
-        // Helper to draw a modern supersonic fighter jet
-        const drawFighterJet = (ctx, x, y, angle, isLead = true) => {
-            ctx.save();
-            ctx.translate(x, y);
-            ctx.rotate(angle);
-
-            // Fuselage & Delta Wings
-            ctx.fillStyle = isLead ? '#cbd5e1' : '#94a3b8';
-            ctx.beginPath();
-            ctx.moveTo(22, 0); // Pointed nose
-            ctx.lineTo(8, 3.5);
-            ctx.lineTo(-4, 18); // Starboard wingtip
-            ctx.lineTo(-8, 18);
-            ctx.lineTo(-6, 4);
-            ctx.lineTo(-18, 12); // Starboard stabilizer
-            ctx.lineTo(-20, 12);
-            ctx.lineTo(-17, 3);
-            ctx.lineTo(-19, 0); // Center exhaust
-            ctx.lineTo(-17, -3);
-            ctx.lineTo(-20, -12); // Port stabilizer
-            ctx.lineTo(-18, -12);
-            ctx.lineTo(-6, -4);
-            ctx.lineTo(-8, -18); // Port wingtip
-            ctx.lineTo(-4, -18);
-            ctx.lineTo(8, -3.5);
-            ctx.closePath();
-            ctx.fill();
-
-            // Wing panel accent lines
-            ctx.strokeStyle = isLead ? '#94a3b8' : '#64748b';
-            ctx.lineWidth = 1;
-            ctx.beginPath();
-            ctx.moveTo(6, 3);
-            ctx.lineTo(-4, 15);
-            ctx.moveTo(6, -3);
-            ctx.lineTo(-4, -15);
-            ctx.stroke();
-
-            // Twin angled tailfins
-            ctx.fillStyle = isLead ? '#94a3b8' : '#64748b';
-            ctx.beginPath();
-            ctx.moveTo(-10, 4);
-            ctx.lineTo(-16, 7);
-            ctx.lineTo(-18, 4);
-            ctx.closePath();
-            ctx.fill();
-            ctx.beginPath();
-            ctx.moveTo(-10, -4);
-            ctx.lineTo(-16, -7);
-            ctx.lineTo(-18, -4);
-            ctx.closePath();
-            ctx.fill();
-
-            // Glass canopy with sky reflection
-            const canopyGrad = ctx.createLinearGradient(0, -2, 10, 2);
-            canopyGrad.addColorStop(0, '#38bdf8');
-            canopyGrad.addColorStop(1, '#0284c7');
-            ctx.fillStyle = canopyGrad;
-            ctx.beginPath();
-            ctx.ellipse(3, 0, 7, 2.8, 0, 0, Math.PI * 2);
-            ctx.fill();
-
-            // Twin afterburner flames
-            ctx.fillStyle = 'rgba(255, 130, 0, 0.9)';
-            ctx.beginPath();
-            ctx.moveTo(-17, -3);
-            ctx.lineTo(-26, 0);
-            ctx.lineTo(-17, 3);
-            ctx.closePath();
-            ctx.fill();
-
-            ctx.fillStyle = '#fef08a';
-            ctx.beginPath();
-            ctx.moveTo(-17, -1.5);
-            ctx.lineTo(-22, 0);
-            ctx.lineTo(-17, 1.5);
-            ctx.closePath();
-            ctx.fill();
-
-            ctx.restore();
-        };
-
-        // Helper to draw Astro as a Parachuter (Para)
-        const drawParachuter = (ctx, x, y, angle, vx, vy) => {
-            ctx.save();
-            ctx.translate(x, y);
-
-            // Aerodynamic sway angle based on glide velocity
-            const sway = Math.max(-0.35, Math.min(0.35, vx * 0.08));
-            ctx.rotate(sway);
-
-            // 1. Suspension lines (shroud cords from canopy down to harness)
-            ctx.strokeStyle = 'rgba(255, 255, 255, 0.45)';
-            ctx.lineWidth = 1;
-            ctx.beginPath();
-            ctx.moveTo(-25, -36);
-            ctx.lineTo(0, -3);
-            ctx.moveTo(-9, -40);
-            ctx.lineTo(0, -3);
-            ctx.moveTo(9, -40);
-            ctx.lineTo(0, -3);
-            ctx.moveTo(25, -36);
-            ctx.lineTo(0, -3);
-            ctx.stroke();
-
-            // 2. Parachute Canopy (curved ram-air aerodynamic canopy above)
-            ctx.fillStyle = '#0284c7';
-            ctx.beginPath();
-            ctx.moveTo(-26, -35);
-            ctx.bezierCurveTo(-20, -54, 20, -54, 26, -35);
-            ctx.bezierCurveTo(16, -40, -16, -40, -26, -35);
-            ctx.closePath();
-            ctx.fill();
-
-            // Cell 1: Cyan
-            ctx.fillStyle = '#00aaff';
-            ctx.beginPath();
-            ctx.moveTo(-26, -35);
-            ctx.bezierCurveTo(-22, -50, -14, -52, -13, -38);
-            ctx.bezierCurveTo(-18, -40, -22, -38, -26, -35);
-            ctx.closePath();
-            ctx.fill();
-
-            // Cell 2: White
-            ctx.fillStyle = '#ffffff';
-            ctx.beginPath();
-            ctx.moveTo(-13, -38);
-            ctx.bezierCurveTo(-14, -52, 0, -54, 0, -40);
-            ctx.bezierCurveTo(-5, -40, -10, -39, -13, -38);
-            ctx.closePath();
-            ctx.fill();
-
-            // Cell 3: Orange
-            ctx.fillStyle = '#f97316';
-            ctx.beginPath();
-            ctx.moveTo(0, -40);
-            ctx.bezierCurveTo(0, -54, 14, -52, 13, -38);
-            ctx.bezierCurveTo(9, -39, 4, -40, 0, -40);
-            ctx.closePath();
-            ctx.fill();
-
-            // Cell 4: Cyan
-            ctx.fillStyle = '#00aaff';
-            ctx.beginPath();
-            ctx.moveTo(13, -38);
-            ctx.bezierCurveTo(14, -52, 22, -50, 26, -35);
-            ctx.bezierCurveTo(22, -38, 18, -40, 13, -38);
-            ctx.closePath();
-            ctx.fill();
-
-            // 3. Astro Para Body
-            // Parachute harness container
-            ctx.fillStyle = '#334155';
-            ctx.fillRect(-4, -4, 8, 9);
-
-            // Flight suit
-            ctx.fillStyle = '#e2e8f0';
-            ctx.fillRect(-5, 0, 10, 11);
-
-            // Helmet
-            ctx.fillStyle = '#ffffff';
-            ctx.beginPath();
-            ctx.arc(0, -6, 6, 0, Math.PI * 2);
-            ctx.fill();
-
-            // Visor
-            ctx.fillStyle = '#00aaff';
-            ctx.beginPath();
-            ctx.arc(1.5, -6, 3, 0, Math.PI * 2);
-            ctx.fill();
-
-            // Arms holding risers
-            ctx.fillStyle = '#94a3b8';
-            ctx.beginPath();
-            ctx.moveTo(-5, 0); ctx.lineTo(-8, -4); ctx.lineTo(-7, 2); ctx.closePath(); ctx.fill();
-            ctx.beginPath();
-            ctx.moveTo(5, 0); ctx.lineTo(8, -4); ctx.lineTo(7, 2); ctx.closePath(); ctx.fill();
-
-            // Legs swaying gently
-            const legSwing = Math.sin(Date.now() * 0.006) * 1.5;
-            ctx.fillStyle = '#e2e8f0';
-            ctx.fillRect(-4, 11, 3, 7 + legSwing);
-            ctx.fillRect(1, 11, 3, 7 - legSwing);
-
-            // Boots
-            ctx.fillStyle = '#1e293b';
-            ctx.fillRect(-4.5, 18 + legSwing, 4, 3);
-            ctx.fillRect(0.5, 18 - legSwing, 4, 3);
-
-            ctx.restore();
-        };
+        window.addEventListener('touchstart', handleTouch, { passive: true });
+        window.addEventListener('touchmove', handleTouch, { passive: true });
 
         const render = () => {
-            const isSky = themeRef.current === 'sky';
+            ctx.fillStyle = '#050505';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-            if (isSky) {
-                // EARTH SKY THEME
-                // Atmospheric Blue Sky Gradient
-                const skyGrad = ctx.createLinearGradient(0, 0, 0, canvas.height);
-                skyGrad.addColorStop(0, '#091c36');
-                skyGrad.addColorStop(0.3, '#103965');
-                skyGrad.addColorStop(0.65, '#17528e');
-                skyGrad.addColorStop(1, '#236ca8');
-                ctx.fillStyle = skyGrad;
-                ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-                // Radiant Sun instead of the Moon
-                const sunX = moonPosRef.current.x;
-                const sunY = moonPosRef.current.y;
-
-                const sunGlow = ctx.createRadialGradient(sunX, sunY, 15, sunX, sunY, 130);
-                sunGlow.addColorStop(0, 'rgba(255, 245, 180, 0.45)');
-                sunGlow.addColorStop(0.35, 'rgba(253, 224, 71, 0.18)');
-                sunGlow.addColorStop(0.7, 'rgba(245, 158, 11, 0.06)');
-                sunGlow.addColorStop(1, 'rgba(245, 158, 11, 0)');
-                ctx.fillStyle = sunGlow;
-                ctx.beginPath();
-                ctx.arc(sunX, sunY, 130, 0, Math.PI * 2);
-                ctx.fill();
-
-                const sunCore = ctx.createRadialGradient(sunX, sunY, 4, sunX, sunY, 30);
-                sunCore.addColorStop(0, '#ffffff');
-                sunCore.addColorStop(0.4, '#fef08a');
-                sunCore.addColorStop(0.85, '#facc15');
-                sunCore.addColorStop(1, '#eab308');
-                ctx.fillStyle = sunCore;
-                ctx.beginPath();
-                ctx.arc(sunX, sunY, 30, 0, Math.PI * 2);
-                ctx.fill();
-
-                // Shimmering Solar Rays
-                ctx.save();
-                ctx.translate(sunX, sunY);
-                ctx.strokeStyle = 'rgba(254, 240, 138, 0.22)';
-                ctx.lineWidth = 2;
-                const rayTime = Date.now() * 0.0004;
-                for (let r = 0; r < 8; r++) {
-                    const rayAngle = (r * Math.PI / 4) + rayTime;
-                    ctx.beginPath();
-                    ctx.moveTo(Math.cos(rayAngle) * 34, Math.sin(rayAngle) * 34);
-                    ctx.lineTo(Math.cos(rayAngle) * 70, Math.sin(rayAngle) * 70);
-                    ctx.stroke();
+            // Stars
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.75)';
+            stars.forEach(star => {
+                star.z -= 0.35;
+                if (star.z <= 0) {
+                    star.z = canvas.width;
+                    star.x = Math.random() * canvas.width;
+                    star.y = Math.random() * canvas.height;
                 }
-                ctx.restore();
+                const perspective = canvas.width / star.z;
+                const px = (star.x - canvas.width / 2) * perspective + canvas.width / 2;
+                const py = (star.y - canvas.height / 2) * perspective + canvas.height / 2;
+                const pSize = star.size * perspective * 0.45;
 
-                // Drifting Earth Clouds
-                cloudsRef.current.forEach(cloud => {
-                    cloud.x += cloud.speed;
-                    if (cloud.x > canvas.width + 120) {
-                        cloud.x = -130;
-                        cloud.y = Math.random() * (canvas.height * 0.72) + 25;
-                    }
-                    ctx.save();
-                    ctx.translate(cloud.x, cloud.y);
-                    ctx.scale(cloud.scale, cloud.scale);
-                    ctx.fillStyle = `rgba(255, 255, 255, ${cloud.opacity * 0.85})`;
-                    cloud.blobs.forEach(b => {
-                        ctx.beginPath();
-                        ctx.arc(b.ox, b.oy, b.r, 0, Math.PI * 2);
-                        ctx.fill();
-                    });
-                    // Soft under-cloud depth shading
-                    ctx.fillStyle = `rgba(200, 220, 240, ${cloud.opacity * 0.35})`;
-                    ctx.beginPath();
-                    ctx.ellipse(38, 12, 46, 14, 0, 0, Math.PI * 2);
-                    ctx.fill();
-                    ctx.restore();
-                });
-
-            } else {
-                // COSMIC SPACE THEME
-                ctx.fillStyle = '#050505';
-                ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-                // Stars
-                ctx.fillStyle = 'rgba(255, 255, 255, 0.75)';
-                stars.forEach(star => {
-                    star.z -= 0.35;
-                    if (star.z <= 0) {
-                        star.z = canvas.width;
-                        star.x = Math.random() * canvas.width;
-                        star.y = Math.random() * canvas.height;
-                    }
-                    const perspective = canvas.width / star.z;
-                    const px = (star.x - canvas.width / 2) * perspective + canvas.width / 2;
-                    const py = (star.y - canvas.height / 2) * perspective + canvas.height / 2;
-                    const pSize = star.size * perspective * 0.45;
-
-                    ctx.beginPath();
-                    ctx.arc(px, py, pSize > 0 ? pSize : 0.1, 0, Math.PI * 2);
-                    ctx.fill();
-                });
-
-                // Ambient Moon
-                const moonX = moonPosRef.current.x;
-                const moonY = moonPosRef.current.y;
-                const gradient = ctx.createRadialGradient(moonX, moonY, 15, moonX, moonY, 80);
-                gradient.addColorStop(0, 'rgba(0, 170, 255, 0.12)');
-                gradient.addColorStop(1, 'rgba(0, 170, 255, 0)');
-                ctx.fillStyle = gradient;
                 ctx.beginPath();
-                ctx.arc(moonX, moonY, 80, 0, Math.PI * 2);
+                ctx.arc(px, py, pSize > 0 ? pSize : 0.1, 0, Math.PI * 2);
                 ctx.fill();
+            });
 
-                ctx.fillStyle = '#e2e8f0';
-                ctx.beginPath();
-                ctx.arc(moonX, moonY, 28, 0, Math.PI * 2);
-                ctx.fill();
+            // Ambient Moon
+            const moonX = moonPosRef.current.x;
+            const moonY = moonPosRef.current.y;
+            const gradient = ctx.createRadialGradient(moonX, moonY, 15, moonX, moonY, 80);
+            gradient.addColorStop(0, 'rgba(0, 170, 255, 0.12)');
+            gradient.addColorStop(1, 'rgba(0, 170, 255, 0)');
+            ctx.fillStyle = gradient;
+            ctx.beginPath();
+            ctx.arc(moonX, moonY, 80, 0, Math.PI * 2);
+            ctx.fill();
 
-                // Moon Craters
-                ctx.fillStyle = 'rgba(15, 23, 42, 0.25)';
-                ctx.beginPath(); ctx.arc(moonX - 8, moonY - 8, 5, 0, Math.PI * 2); ctx.fill();
-                ctx.beginPath(); ctx.arc(moonX + 10, moonY + 4, 7, 0, Math.PI * 2); ctx.fill();
-                ctx.beginPath(); ctx.arc(moonX - 4, moonY + 12, 3.5, 0, Math.PI * 2); ctx.fill();
-            }
+            ctx.fillStyle = '#e2e8f0';
+            ctx.beginPath();
+            ctx.arc(moonX, moonY, 28, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Moon Craters
+            ctx.fillStyle = 'rgba(15, 23, 42, 0.25)';
+            ctx.beginPath(); ctx.arc(moonX - 8, moonY - 8, 5, 0, Math.PI * 2); ctx.fill();
+            ctx.beginPath(); ctx.arc(moonX + 10, moonY + 4, 7, 0, Math.PI * 2); ctx.fill();
+            ctx.beginPath(); ctx.arc(moonX - 4, moonY + 12, 3.5, 0, Math.PI * 2); ctx.fill();
 
             if (!hasMouseMovedRef.current) {
                 animationFrameId = requestAnimationFrame(render);
@@ -6426,12 +6117,11 @@ const SpaceCanvas = ({ theme = 'space' }) => {
             }
 
             const rocket = rocketRef.current;
-            const jet2 = jet2Ref.current;
             const astro = astroRef.current;
             const mouse = mouseRef.current;
 
-            const friction = isSky ? 0.94 : 0.93;
-            const astroThrust = isSky ? 0.7 : 0.75;
+            const friction = 0.93;
+            const astroThrust = 0.75;
             let isThrusting = false;
 
             if (keysRef.current['ArrowLeft']) { astro.vx -= astroThrust; isThrusting = true; }
@@ -6441,7 +6131,7 @@ const SpaceCanvas = ({ theme = 'space' }) => {
 
             if (isThrusting && Math.random() < 0.5) {
                 particlesRef.current.push({
-                    type: isSky ? 'contrail' : 'oxy',
+                    type: 'oxy',
                     x: astro.x - Math.cos(astro.angle) * 10,
                     y: astro.y - Math.sin(astro.angle) * 10,
                     vx: -Math.cos(astro.angle) * 1.5 + (Math.random() - 0.5),
@@ -6473,7 +6163,7 @@ const SpaceCanvas = ({ theme = 'space' }) => {
 
                 if (Math.random() < 0.5) {
                     particlesRef.current.push({
-                        type: isSky ? 'contrail' : 'fire',
+                        type: 'fire',
                         x: rocket.x - Math.cos(rocket.angle) * 14,
                         y: rocket.y - Math.sin(rocket.angle) * 14,
                         vx: -Math.cos(rocket.angle) * 2 + (Math.random() - 0.5) * 1.5,
@@ -6486,52 +6176,18 @@ const SpaceCanvas = ({ theme = 'space' }) => {
             mouse.lastX = mouse.x;
             mouse.lastY = mouse.y;
 
-            // Wingman Jet 2 follows Lead Jet 1 in formation flight (Earth Sky)
-            if (isSky) {
-                const wingmanTargetX = rocket.x - Math.cos(rocket.angle) * 65 + Math.sin(rocket.angle) * 28;
-                const wingmanTargetY = rocket.y - Math.sin(rocket.angle) * 65 - Math.cos(rocket.angle) * 28;
-                jet2.vx = (wingmanTargetX - jet2.x) * 0.09;
-                jet2.vy = (wingmanTargetY - jet2.y) * 0.09;
-                jet2.x += jet2.vx;
-                jet2.y += jet2.vy;
-                const distJet2 = Math.hypot(jet2.vx, jet2.vy);
-                if (distJet2 > 0.4) {
-                    const targetAngle2 = Math.atan2(rocket.y - jet2.y, rocket.x - jet2.x);
-                    let diff2 = targetAngle2 - jet2.angle;
-                    while (diff2 < -Math.PI) diff2 += Math.PI * 2;
-                    while (diff2 > Math.PI) diff2 -= Math.PI * 2;
-                    jet2.angle += diff2 * 0.16;
-                }
-                if (Math.random() < 0.4) {
-                    particlesRef.current.push({
-                        type: 'contrail',
-                        x: jet2.x - Math.cos(jet2.angle) * 15,
-                        y: jet2.y - Math.sin(jet2.angle) * 15,
-                        vx: -Math.cos(jet2.angle) * 1.5 + (Math.random() - 0.5),
-                        vy: -Math.sin(jet2.angle) * 1.5 + (Math.random() - 0.5),
-                        life: 1.0,
-                        size: Math.random() * 2.5 + 1.2
-                    });
-                }
-            }
-
-            // Tether / Wind drag between lead aircraft and astronaut/para
+            // Tether drag between lead rocket and astronaut
             const dxTether = astro.x - rocket.x;
             const dyTether = astro.y - rocket.y;
             const distance = Math.hypot(dxTether, dyTether);
-            const tetherLength = isSky ? 160 : 140;
+            const tetherLength = 140;
 
             if (distance > tetherLength) {
                 const stretch = distance - tetherLength;
-                const force = stretch * (isSky ? 0.06 : 0.08);
+                const force = stretch * 0.08;
                 const angle = Math.atan2(dyTether, dxTether);
                 astro.vx -= Math.cos(angle) * force;
                 astro.vy -= Math.sin(angle) * force;
-            }
-
-            // Downward gravity drift for parachuter
-            if (isSky) {
-                astro.vy += 0.08; // gentle descent
             }
 
             astro.vx *= friction;
@@ -6545,9 +6201,9 @@ const SpaceCanvas = ({ theme = 'space' }) => {
             if (astro.y < 10) { astro.y = 10; astro.vy = Math.abs(astro.vy) * 0.5; }
             if (astro.y > canvas.height - 10) { astro.y = canvas.height - 10; astro.vy = -Math.abs(astro.vy) * 0.5; }
 
-            // Line / Streamer between lead and actor
+            // Tether line between rocket and astronaut
             if (distance < canvas.width / 2) {
-                ctx.strokeStyle = isSky ? 'rgba(255, 255, 255, 0.2)' : 'rgba(0, 170, 255, 0.25)';
+                ctx.strokeStyle = 'rgba(0, 170, 255, 0.25)';
                 ctx.lineWidth = 1;
                 ctx.setLineDash([3, 4]);
                 ctx.beginPath();
@@ -6568,8 +6224,6 @@ const SpaceCanvas = ({ theme = 'space' }) => {
                 } else {
                     if (p.type === 'fire') {
                         ctx.fillStyle = `rgba(255, 80, 0, ${p.life * 0.8})`;
-                    } else if (p.type === 'contrail') {
-                        ctx.fillStyle = `rgba(255, 255, 255, ${p.life * 0.7})`;
                     } else {
                         ctx.fillStyle = `rgba(226, 232, 240, ${p.life * 0.6})`;
                     }
@@ -6579,51 +6233,38 @@ const SpaceCanvas = ({ theme = 'space' }) => {
                 }
             }
 
-            if (isSky) {
-                // SKY THEME ACTORS
-                // Parachuter (Astro as Para)
-                drawParachuter(ctx, astro.x, astro.y, astro.angle, astro.vx, astro.vy);
+            // Astronaut
+            ctx.save();
+            ctx.translate(astro.x, astro.y);
+            ctx.rotate(astro.angle + Math.PI / 2);
+            ctx.fillStyle = '#e2e8f0';
+            ctx.fillRect(-6, -2, 12, 14);
+            ctx.fillStyle = '#ffffff';
+            ctx.beginPath(); ctx.arc(0, -6, 7, 0, Math.PI * 2); ctx.fill();
+            ctx.fillStyle = '#00aaff';
+            ctx.beginPath(); ctx.arc(2, -6, 3.5, 0, Math.PI * 2); ctx.fill();
+            ctx.fillStyle = '#94a3b8';
+            ctx.fillRect(-8, 0, 3.5, 9);
+            ctx.fillStyle = '#e2e8f0';
+            ctx.fillRect(-5, 12, 3.5, 7);
+            ctx.fillRect(1, 12, 3.5, 7);
+            ctx.restore();
 
-                // Wingman Fighter Jet (Following Lead Jet)
-                drawFighterJet(ctx, jet2.x, jet2.y, jet2.angle, false);
-
-                // Lead Fighter Jet (Following Mouse)
-                drawFighterJet(ctx, rocket.x, rocket.y, rocket.angle, true);
-            } else {
-                // SPACE THEME ACTORS
-                // Astronaut
-                ctx.save();
-                ctx.translate(astro.x, astro.y);
-                ctx.rotate(astro.angle + Math.PI / 2);
-                ctx.fillStyle = '#e2e8f0';
-                ctx.fillRect(-6, -2, 12, 14);
-                ctx.fillStyle = '#ffffff';
-                ctx.beginPath(); ctx.arc(0, -6, 7, 0, Math.PI * 2); ctx.fill();
-                ctx.fillStyle = '#00aaff';
-                ctx.beginPath(); ctx.arc(2, -6, 3.5, 0, Math.PI * 2); ctx.fill();
-                ctx.fillStyle = '#94a3b8';
-                ctx.fillRect(-8, 0, 3.5, 9);
-                ctx.fillStyle = '#e2e8f0';
-                ctx.fillRect(-5, 12, 3.5, 7);
-                ctx.fillRect(1, 12, 3.5, 7);
-                ctx.restore();
-
-                // Rocket
-                ctx.save();
-                ctx.translate(rocket.x, rocket.y);
-                ctx.rotate(rocket.angle);
-                ctx.fillStyle = '#e2e8f0';
-                ctx.beginPath();
-                ctx.moveTo(18, 0);
-                ctx.lineTo(-12, 10);
-                ctx.lineTo(-6, 0);
-                ctx.lineTo(-12, -10);
-                ctx.closePath();
-                ctx.fill();
-                ctx.fillStyle = '#00aaff';
-                ctx.beginPath(); ctx.arc(4, 0, 3.5, 0, Math.PI * 2); ctx.fill();
-                ctx.restore();
-            }
+            // Rocket
+            ctx.save();
+            ctx.translate(rocket.x, rocket.y);
+            ctx.rotate(rocket.angle);
+            ctx.fillStyle = '#e2e8f0';
+            ctx.beginPath();
+            ctx.moveTo(18, 0);
+            ctx.lineTo(-12, 10);
+            ctx.lineTo(-6, 0);
+            ctx.lineTo(-12, -10);
+            ctx.closePath();
+            ctx.fill();
+            ctx.fillStyle = '#00aaff';
+            ctx.beginPath(); ctx.arc(4, 0, 3.5, 0, Math.PI * 2); ctx.fill();
+            ctx.restore();
 
             animationFrameId = requestAnimationFrame(render);
         };
@@ -6635,13 +6276,13 @@ const SpaceCanvas = ({ theme = 'space' }) => {
             window.removeEventListener('keyup', handleKeyUp);
             window.removeEventListener('resize', handleResize);
             window.removeEventListener('mousemove', handleMouseMove);
-            window.removeEventListener('touchstart', handleMouseMove);
-            window.removeEventListener('touchmove', handleMouseMove);
+            window.removeEventListener('touchstart', handleTouch);
+            window.removeEventListener('touchmove', handleTouch);
             cancelAnimationFrame(animationFrameId);
         };
     }, []);
 
-    return <canvas ref={canvasRef} className={`fixed inset-0 -z-10 pointer-events-none transition-opacity duration-700 ${theme === 'sky' ? 'opacity-95' : 'opacity-85'}`} />;
+    return <canvas ref={canvasRef} className="fixed inset-0 -z-10 pointer-events-none transition-opacity duration-700 opacity-85" />;
 };
 
 // TOPBAR: SpetDev Brand + Easter Egg Image Button + Navigation
@@ -6650,7 +6291,6 @@ const TopBar = ({ onOpenCV, onToggleTerminal, onOpenEasterMenu, onOpenPatreon, o
 
     const [scrolled, setScrolled] = useState(false);
     const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-    const [isDevToolsOpen, setIsDevToolsOpen] = useState(false);
 
     const handleSectionClick = (e, sectionId) => {
         if (currentView !== 'home') {
@@ -6663,70 +6303,6 @@ const TopBar = ({ onOpenCV, onToggleTerminal, onOpenEasterMenu, onOpenPatreon, o
         }
     };
 
-    useEffect(() => {
-        if (window.innerWidth < 640) return;
-
-        let prevOuterW = window.outerWidth;
-        let prevOuterH = window.outerHeight;
-        let prevDpr = window.devicePixelRatio || 1;
-        let baseW = Math.max(0, window.outerWidth - window.innerWidth);
-        let baseH = Math.max(0, window.outerHeight - window.innerHeight);
-        let dockedDetected = false;
-        let shortcutTriggered = false;
-
-        const handleResize = () => {
-            if (window.innerWidth < 640) {
-                setIsDevToolsOpen(false);
-                return;
-            }
-            const outerW = window.outerWidth;
-            const outerH = window.outerHeight;
-            const dpr = window.devicePixelRatio || 1;
-            const diffW = Math.max(0, outerW - window.innerWidth);
-            const diffH = Math.max(0, outerH - window.innerHeight);
-
-            const sameOuter = Math.abs(outerW - prevOuterW) < 25 && Math.abs(outerH - prevOuterH) < 25;
-            const sameZoom = Math.abs(dpr - prevDpr) < 0.01;
-
-            if (sameOuter && sameZoom) {
-                if ((diffW - baseW) > 160 || (diffH - baseH) > 160) {
-                    dockedDetected = true;
-                } else if (dockedDetected && (diffW - baseW) < 80 && (diffH - baseH) < 80) {
-                    dockedDetected = false;
-                }
-            } else {
-                prevOuterW = outerW;
-                prevOuterH = outerH;
-                prevDpr = dpr;
-                if (!dockedDetected) {
-                    baseW = diffW;
-                    baseH = diffH;
-                }
-            }
-
-            setIsDevToolsOpen(shortcutTriggered || dockedDetected);
-        };
-
-        const handleShortcut = (e) => {
-            if (window.innerWidth < 640) return;
-            const k = (e.key || '').toLowerCase();
-            const isF12 = e.key === 'F12';
-            const isInspector = (e.ctrlKey || e.metaKey) && e.shiftKey && ['i', 'j', 'c'].includes(k);
-            const isMacInspector = e.metaKey && e.altKey && ['i', 'j', 'c'].includes(k);
-            if (isF12 || isInspector || isMacInspector) {
-                shortcutTriggered = true;
-                setIsDevToolsOpen(true);
-            }
-        };
-
-        window.addEventListener('resize', handleResize);
-        window.addEventListener('keydown', handleShortcut);
-        return () => {
-            window.removeEventListener('resize', handleResize);
-            window.removeEventListener('keydown', handleShortcut);
-        };
-    }, []);
-
     
     useEffect(() => {
         const handleScroll = () => {
@@ -6738,7 +6314,7 @@ const TopBar = ({ onOpenCV, onToggleTerminal, onOpenEasterMenu, onOpenPatreon, o
     }, []);
 
     return (
-        <header className={`fixed top-0 left-0 right-0 z-50 transition-colors duration-200 ${scrolled ? 'bg-[#05070c]/95 border-b border-white/[0.08] py-3' : 'bg-transparent py-5'}`}>
+        <header className={`fixed top-0 left-0 right-0 z-50 transition-colors duration-200 ${scrolled ? 'bg-[#05070c] border-b border-white/[0.08] py-3' : 'bg-transparent py-5'}`}>
             <div className="max-w-7xl mx-auto px-4 sm:px-6 flex items-center justify-between gap-2 sm:gap-4 lg:gap-6">
                 
                 {/* Brand: SpetDev with Terminal Icon */}
@@ -6751,7 +6327,7 @@ const TopBar = ({ onOpenCV, onToggleTerminal, onOpenEasterMenu, onOpenPatreon, o
                                 if (onNavigateHome) onNavigateHome();
                             }
                         }}
-                        className="flex items-center gap-2 group focus:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded px-1 cursor-pointer"
+                        className="flex items-center gap-2 group focus:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded px-1 py-1 cursor-pointer"
                     >
                         <i className="fas fa-terminal text-primary text-base"></i>
                         
@@ -6759,17 +6335,6 @@ const TopBar = ({ onOpenCV, onToggleTerminal, onOpenEasterMenu, onOpenPatreon, o
                             Spet<span className="text-primary">Dev</span>
                         </span>
                     </a>
-                    {isDevToolsOpen && (
-                        <button
-                            type="button"
-                            aria-label="Space chicken easter egg"
-                            className="hidden sm:inline-block galo-astronauta font-mono text-cyan-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded px-1"
-                            onClick={() => alert("Found anything interesting in the code?")}
-                            title="Bock bock! Houston, we have a chicken."
-                        >
-                            ~(o&gt;
-                        </button>
-                    )}
 
 
                     {/* Gant Bridge Easter Egg Sign Image - Controlled by Settings (Default Off) */}
@@ -6791,32 +6356,32 @@ const TopBar = ({ onOpenCV, onToggleTerminal, onOpenEasterMenu, onOpenPatreon, o
 
                 {/* Nav Links */}
                 <nav className="hidden lg:flex items-center gap-3.5 xl:gap-5 text-xs xl:text-sm font-medium text-slate-300 whitespace-nowrap shrink-0">
-                    <a href="#about" onClick={(e) => handleSectionClick(e, 'about')} className="hover:text-white transition-colors">{t('nav.about')}</a>
-                    <a href="#experience" onClick={(e) => handleSectionClick(e, 'experience')} className="hover:text-white transition-colors">{t('nav.experience')}</a>
-                    <a href="#projects" onClick={(e) => handleSectionClick(e, 'projects')} className="hover:text-white transition-colors">{t('nav.projects')}</a>
-                    <a href="#skills" onClick={(e) => handleSectionClick(e, 'skills')} className="hover:text-white transition-colors">{t('nav.skills')}</a>
+                    <a href="#about" onClick={(e) => handleSectionClick(e, 'about')} className="py-1.5 hover:text-white transition-colors rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">{t('nav.about')}</a>
+                    <a href="#experience" onClick={(e) => handleSectionClick(e, 'experience')} className="py-1.5 hover:text-white transition-colors rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">{t('nav.experience')}</a>
+                    <a href="#projects" onClick={(e) => handleSectionClick(e, 'projects')} className="py-1.5 hover:text-white transition-colors rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">{t('nav.projects')}</a>
+                    <a href="#skills" onClick={(e) => handleSectionClick(e, 'skills')} className="py-1.5 hover:text-white transition-colors rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">{t('nav.skills')}</a>
                     <a
                         href="/journal"
                         onClick={(e) => {
                             e.preventDefault();
                             if (onNavigateJournal) onNavigateJournal();
                         }}
-                        className={`hover:text-primary transition-colors font-semibold cursor-pointer ${currentView === 'journal' ? 'text-primary' : 'text-slate-300'}`}
+                        className={`py-1.5 hover:text-primary transition-colors font-semibold cursor-pointer rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-primary ${currentView === 'journal' ? 'text-primary' : 'text-slate-300'}`}
                     >
                         {t('nav.journal')}
                     </a>
-                    <a href="#tools" onClick={(e) => handleSectionClick(e, 'tools')} className="hover:text-primary transition-colors font-semibold cursor-pointer text-slate-300">
+                    <a href="#tools" onClick={(e) => handleSectionClick(e, 'tools')} className="py-1.5 hover:text-primary transition-colors font-semibold cursor-pointer text-slate-300 rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
                         {t('nav.tools') || 'Tools'}
                     </a>
-                    <a href="#contact" onClick={(e) => handleSectionClick(e, 'contact')} className="hover:text-white transition-colors">{t('nav.contact')}</a>
+                    <a href="#contact" onClick={(e) => handleSectionClick(e, 'contact')} className="py-1.5 hover:text-white transition-colors rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">{t('nav.contact')}</a>
                 </nav>
 
                 {/* Actions: CLI, Settings, CV, Lang, Mobile Toggle */}
                 <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
-                    <button onClick={onOpenPatreon} className="hidden sm:flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold rounded-md bg-[#FF424D]/10 border border-[#FF424D]/20 text-[#FF424D] hover:bg-[#FF424D]/20 transition-colors whitespace-nowrap" title="Login with Patreon"><i className="fab fa-patreon text-[11px]"></i><span>Patreon</span></button>
+                    <button onClick={onOpenPatreon} className="hidden lg:flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold rounded-md bg-[#FF424D]/10 border border-[#FF424D]/20 text-[#FF424D] hover:bg-[#FF424D]/20 transition-colors whitespace-nowrap" title="Login with Patreon"><i className="fab fa-patreon text-[11px]"></i><span>Patreon</span></button>
                     <button
                         onClick={onToggleTerminal}
-                        className="hidden sm:flex items-center gap-1.5 px-3 py-1.5 text-xs font-mono font-medium rounded-md bg-white/[0.04] border border-white/[0.1] text-slate-300 hover:text-white hover:border-primary/50 transition-colors whitespace-nowrap"
+                        className="hidden lg:flex items-center gap-1.5 px-3 py-1.5 text-xs font-mono font-medium rounded-md bg-white/[0.04] border border-white/[0.1] text-slate-300 hover:text-white hover:border-primary/50 transition-colors whitespace-nowrap"
                         title="Open Spet@term Web (Ctrl+K)"
                     >
                         <i className="fas fa-terminal text-primary text-[11px]"></i>
@@ -6826,7 +6391,7 @@ const TopBar = ({ onOpenCV, onToggleTerminal, onOpenEasterMenu, onOpenPatreon, o
                     {/* SETTINGS BUTTON */}
                     <button
                         onClick={onOpenSettings}
-                        className="hidden sm:flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-md bg-white/[0.04] border border-white/[0.1] text-slate-300 hover:text-white hover:border-primary/50 transition-colors whitespace-nowrap"
+                        className="hidden lg:flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-md bg-white/[0.04] border border-white/[0.1] text-slate-300 hover:text-white hover:border-primary/50 transition-colors whitespace-nowrap"
                         title={lang === 'pt' ? 'Configurações' : 'Settings'}
                     >
                         <img src="/assets/icons/gears-0.png" alt="" className="w-3.5 h-3.5 pixelated inline-block shrink-0" />
@@ -6835,7 +6400,7 @@ const TopBar = ({ onOpenCV, onToggleTerminal, onOpenEasterMenu, onOpenPatreon, o
 
                     <button
                         onClick={onOpenCV}
-                        className="flex items-center gap-1.5 px-2.5 sm:px-3.5 py-1.5 text-xs font-semibold rounded-md bg-primary text-slate-950 hover:bg-primaryHover transition-all shadow-sm shadow-primary/20 whitespace-nowrap"
+                        className="flex items-center gap-1.5 px-2.5 sm:px-3.5 py-1.5 text-xs font-semibold rounded-md bg-primary text-slate-950 hover:bg-primaryHover transition-colors whitespace-nowrap"
                     >
                         <img src="/assets/icons/spet_sprites/floppy_disk.png" alt="" className="w-3.5 h-3.5 pixelated inline-block shrink-0" />
                         <span className="sm:hidden">CV</span>
@@ -6902,7 +6467,7 @@ const TopBar = ({ onOpenCV, onToggleTerminal, onOpenEasterMenu, onOpenPatreon, o
 };
 
 // HERO SECTION
-const Hero = ({ onOpenCV, onToggleTerminal }) => {
+const Hero = ({ onOpenCV, onToggleTerminal, onNavigateJournal }) => {
     const { t, lang } = useContext(LanguageContext);
 
     const [visitCount, setVisitCount] = useState('...');
@@ -6915,12 +6480,6 @@ const Hero = ({ onOpenCV, onToggleTerminal }) => {
       return (
         <section id="top" className="min-h-[85vh] pt-32 pb-16 flex items-center relative">
             <div className="max-w-4xl mx-auto px-6 w-full text-center sm:text-left">
-                
-                {/* Status Indicator */}
-                <div className="inline-flex items-center gap-2 text-xs font-mono text-primary mb-5">
-                    <span className="w-1.5 h-1.5 rounded-full bg-primary"></span>
-                    <span>{t('hero.status')}</span>
-                </div>
 
                 <h1 className="text-4xl sm:text-6xl font-extrabold text-white tracking-tight leading-tight text-glow">
                     Eduardo Gelain
@@ -6938,7 +6497,7 @@ const Hero = ({ onOpenCV, onToggleTerminal }) => {
                 <div className="flex flex-wrap items-center justify-center sm:justify-start gap-3.5 pt-8">
                     <a
                         href="#projects"
-                        className="px-6 py-3 rounded-lg bg-primary text-slate-950 text-sm font-bold hover:bg-primaryHover transition-colors shadow-lg shadow-primary/25 flex items-center gap-2"
+                        className="px-6 py-3 rounded-lg bg-primary text-slate-950 text-sm font-bold hover:bg-primaryHover transition-colors flex items-center gap-2"
                     >
                         <i className="fas fa-layer-group"></i>
                         <span>{t('hero.ctaProjects')}</span>
@@ -6963,48 +6522,63 @@ const Hero = ({ onOpenCV, onToggleTerminal }) => {
                 </div>
 
                 {/* Social Network Icon Links */}
-                <div className="flex items-center justify-center sm:justify-start gap-5 text-slate-400 pt-7 text-xl">
-                    <a href="https://github.com/Spet001" target="_blank" rel="noreferrer" className="hover:text-primary transition-colors" title="GitHub">
+                <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2 text-slate-300 text-glow pt-7 text-xl">
+                    <a href="https://github.com/Spet001" target="_blank" rel="noreferrer" aria-label="GitHub" className="w-9 h-9 inline-flex items-center justify-center rounded-lg hover:bg-white/[0.06] hover:text-primary transition-colors" title="GitHub">
                         <i className="fab fa-github"></i>
                     </a>
-                    <a href="https://gitlab.com/Spet001" target="_blank" rel="noreferrer" className="hover:text-primary transition-colors" title="GitLab">
+                    <a href="https://gitlab.com/Spet001" target="_blank" rel="noreferrer" aria-label="GitLab" className="w-9 h-9 inline-flex items-center justify-center rounded-lg hover:bg-white/[0.06] hover:text-primary transition-colors" title="GitLab">
                         <i className="fab fa-gitlab"></i>
                     </a>
-                    <a href="https://spet01.itch.io/" target="_blank" rel="noreferrer" className="hover:text-primary transition-colors" title="Itch.io">
+                    <a href="https://spet01.itch.io/" target="_blank" rel="noreferrer" aria-label="Itch.io" className="w-9 h-9 inline-flex items-center justify-center rounded-lg hover:bg-white/[0.06] hover:text-primary transition-colors" title="Itch.io">
                         <i className="fab fa-itch-io"></i>
                     </a>
-                    <a href="https://www.nexusmods.com/profile/Spet001/mods" target="_blank" rel="noreferrer" className="hover:text-primary transition-colors" title="NexusMods">
+                    <a href="https://www.nexusmods.com/profile/Spet001/mods" target="_blank" rel="noreferrer" aria-label="NexusMods" className="w-9 h-9 inline-flex items-center justify-center rounded-lg hover:bg-white/[0.06] hover:text-primary transition-colors" title="NexusMods">
                         <i className="fas fa-cube"></i>
                     </a>
-                    <a href="https://www.linkedin.com/in/eduardo-gelain/" target="_blank" rel="noreferrer" className="hover:text-primary transition-colors" title="LinkedIn">
+                    <a href="https://www.linkedin.com/in/eduardo-gelain/" target="_blank" rel="noreferrer" aria-label="LinkedIn" className="w-9 h-9 inline-flex items-center justify-center rounded-lg hover:bg-white/[0.06] hover:text-primary transition-colors" title="LinkedIn">
                         <i className="fab fa-linkedin"></i>
                     </a>
-                    <a href="mailto:gelain15mj@gmail.com" className="hover:text-primary transition-colors" title="Email Direct">
+                    <a href="mailto:gelain15mj@gmail.com" aria-label="Email Direct" className="w-9 h-9 inline-flex items-center justify-center rounded-lg hover:bg-white/[0.06] hover:text-primary transition-colors" title="Email Direct">
                         <i className="fas fa-envelope"></i>
                     </a>
                 
-                      <div className="ml-auto sm:ml-6 flex items-center justify-center gap-2 px-3 py-1.5 rounded-full bg-white/[0.03] border border-white/[0.05] text-slate-400 text-xs font-mono group hover:bg-white/[0.05] hover:border-primary/30 transition-all cursor-default" title={lang === 'pt' ? 'Visitantes Únicos (Imune a Adblocks via Cloudflare Edge)' : 'Unique Visitors (Adblock-immune via Cloudflare Edge)'}>
+                      <div className="ml-auto sm:ml-4 flex items-center justify-center gap-2 px-3 py-1.5 rounded-full bg-black/50 border border-white/[0.08] text-slate-300 text-xs font-mono group hover:bg-black/70 hover:border-primary/30 transition-colors cursor-default" title={lang === 'pt' ? 'Visitantes Únicos (Imune a Adblocks via Cloudflare Edge)' : 'Unique Visitors (Adblock-immune via Cloudflare Edge)'}>
                           <i className="fas fa-eye text-primary/60 group-hover:text-primary transition-colors"></i>
                           <span>{lang === 'pt' ? 'Visitantes deste Portfólio:' : 'Portfolio Visitors:'} {visitCount}</span>
                       </div>
                   </div>
 
                 {/* Proof Metrics Strip */}
-                <div className="grid grid-cols-3 gap-4 sm:gap-6 pt-6 mt-7 max-w-2xl border-t border-white/[0.08]">
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 sm:gap-6 pt-6 mt-7 max-w-3xl border-t border-white/[0.08]">
                     {t('hero.metrics').map((m, idx) => (
-                        <div key={idx} className="space-y-0.5 text-center sm:text-left">
-                            <div className="text-xl sm:text-2xl font-bold font-mono text-white tracking-tight">
+                        <a
+                            key={idx}
+                            href={m.href}
+                            target={m.external ? '_blank' : undefined}
+                            rel={m.external ? 'noreferrer' : undefined}
+                            onClick={(e) => {
+                                if (m.isJournal && onNavigateJournal) {
+                                    e.preventDefault();
+                                    playSoftClick();
+                                    onNavigateJournal();
+                                } else if (!m.external) {
+                                    playSoftClick();
+                                }
+                            }}
+                            className="group block py-1 space-y-0.5 text-center sm:text-left rounded-md focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                        >
+                            <div className="text-xl sm:text-2xl font-bold font-mono text-white tracking-tight text-glow group-hover:text-primary transition-colors">
                                 {m.value}
                             </div>
-                            <div className="text-[11px] font-medium text-slate-400">
+                            <div className="text-[11px] font-medium text-slate-300 group-hover:text-white text-glow transition-colors">
                                 {m.label}
                             </div>
-                        </div>
+                        </a>
                     ))}
                 </div>
 
                 {/* Subtle astronaut controls hint */}
-                <div className="hidden sm:flex mt-6 text-xs text-slate-400 font-mono text-center sm:text-left items-center justify-center sm:justify-start">
+                <div className="hidden sm:flex mt-6 text-xs text-slate-300 text-glow font-mono text-center sm:text-left items-center justify-center sm:justify-start">
                     <span>{t('hero.hint')}</span>
                 </div>
 
@@ -7084,18 +6658,18 @@ const AboutSection = () => {
     const currentPillar = pillars.find(p => p.id === activePillar) || pillars[0];
 
     return (
-        <section id="about" className="py-6 sm:py-8 relative border-t border-white/[0.08]">
+        <section id="about" className="py-8 sm:py-10 relative border-t border-white/[0.08]">
             <div className="max-w-5xl mx-auto px-6">
-                <div className="glass-panel rounded-2xl p-4 sm:p-6 border border-white/[0.08] relative overflow-hidden">
+                <div>
                     
                     {/* Compact Header */}
-                    <div className="flex items-center justify-between gap-3 mb-3.5">
+                    <div className="flex items-center justify-between gap-3 mb-4">
                         <div className="flex items-center gap-2.5">
                             <div>
-                                <h2 className="text-xl font-bold text-white tracking-tight leading-tight">
+                                <h2 className="text-2xl font-bold text-white tracking-tight leading-tight text-glow">
                                     {lang === 'pt' ? 'Sobre Mim' : 'About Me'}
                                 </h2>
-                                <p className="text-xs text-slate-400 font-mono">
+                                <p className="text-xs text-slate-300 text-glow font-mono">
                                     Eduardo Gelain · SpetDev
                                 </p>
                             </div>
@@ -7103,7 +6677,7 @@ const AboutSection = () => {
                     </div>
 
                     {/* Extended Corporate & Personal Bio */}
-                    <div className="space-y-3 text-slate-300 text-xs sm:text-sm leading-relaxed mb-4 max-w-3xl">
+                    <div className="space-y-3 text-slate-200 text-xs sm:text-sm leading-relaxed mb-5 max-w-3xl text-glow">
                         <p>
                             {lang === 'pt'
                                 ? "Sou desenvolvedor de software e jogos focado em engenharia de sistemas, computação de baixo nível e arquitetura técnica. Minha abordagem é guiada pela recusa em tratar tecnologia como caixa preta: busco entender a fundo o ciclo de execução na CPU, o gerenciamento de memória no SO e a interação entre subsistemas em tempo real, aplicando esse rigor tanto em C/C++, C# e Python quanto na pesquisa de sandboxes nativas (Win32, UWP/GDK) e engenharia reversa de binários."
@@ -7123,11 +6697,12 @@ const AboutSection = () => {
                             return (
                                 <button
                                     key={p.id}
+                                    type="button"
                                     onClick={() => { playSoftClick(); setActivePillar(p.id); }}
-                                    className={`p-3 rounded-xl border text-left transition-all duration-200 relative group clickable cursor-pointer flex flex-col justify-between ${
+                                    className={`p-3 rounded-xl border text-left transition-colors duration-200 relative group clickable cursor-pointer flex flex-col justify-between ${
                                         isActive
-                                            ? 'bg-primary/15 border-primary/60 shadow-lg shadow-primary/15 ring-1 ring-primary/40'
-                                            : 'bg-white/[0.02] border-white/[0.06] hover:bg-white/[0.05] hover:border-white/[0.15]'
+                                            ? 'bg-primary/15 border-primary/60 ring-1 ring-primary/40'
+                                            : 'bg-[#06080c]/60 border-white/[0.08] hover:bg-[#06080c]/85 hover:border-white/[0.18]'
                                     }`}
                                 >
                                     <div>
@@ -7157,7 +6732,7 @@ const AboutSection = () => {
 
                                     {/* Active indicator bar */}
                                     <div className={`mt-2.5 h-0.5 rounded-full transition-all duration-300 ${
-                                        isActive ? 'w-full bg-primary shadow-sm' : 'w-4 bg-white/[0.1] group-hover:w-8 group-hover:bg-primary/40'
+                                        isActive ? 'w-full bg-primary' : 'w-4 bg-white/[0.1] group-hover:w-8 group-hover:bg-primary/40'
                                     }`} />
                                 </button>
                             );
@@ -7165,10 +6740,10 @@ const AboutSection = () => {
                     </div>
 
                     {/* Dynamic Spotlight Details Drawer */}
-                    <div className="p-3 sm:p-3.5 rounded-xl bg-black/40 border border-white/[0.06] flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
+                    <div className="p-3 sm:p-4 rounded-xl bg-[#06080c]/75 border border-white/[0.08] flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
                         <div className="flex-1 min-w-0">
                             <div className="flex items-center gap-2 mb-1">
-                                <span className="font-mono text-[10px] uppercase tracking-wider text-primary font-bold">
+                                <span className="font-mono text-[11px] text-primary font-bold">
                                     {currentPillar.title[lang]}
                                 </span>
                                 <span aria-hidden="true" className="text-slate-600 font-mono text-[10px]">·</span>
@@ -7188,7 +6763,7 @@ const AboutSection = () => {
                                 const projEl = document.getElementById('projects');
                                 if (projEl) projEl.scrollIntoView({ behavior: 'smooth' });
                             }}
-                            className="shrink-0 px-3 py-1.5 rounded-lg bg-white/[0.05] hover:bg-primary hover:text-slate-950 text-slate-300 border border-white/[0.1] hover:border-primary text-[11px] font-semibold flex items-center gap-1.5 transition-all self-start sm:self-auto clickable cursor-pointer"
+                            className="shrink-0 px-3 py-1.5 rounded-lg bg-white/[0.05] hover:bg-primary hover:text-slate-950 text-slate-300 border border-white/[0.1] hover:border-primary text-[11px] font-semibold flex items-center gap-1.5 transition-colors self-start sm:self-auto clickable cursor-pointer"
                         >
                             <span>{lang === 'pt' ? 'Ver Projetos' : 'View Projects'}</span>
                             <i className="fas fa-arrow-right text-[9px]"></i>
@@ -7223,15 +6798,16 @@ const ExperienceSection = () => {
                 {/* Section Header */}
                 <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
                     <div>
-                        <h2 className="text-2xl sm:text-3xl font-bold text-white tracking-tight">
+                        <h2 className="text-2xl sm:text-3xl font-bold text-white tracking-tight text-glow">
                             {t('experience.title')}
                         </h2>
-                        <p className="text-slate-400 mt-1 text-sm">
+                        <p className="text-slate-300 text-glow mt-1 text-sm">
                             {t('experience.subtitle')}
                         </p>
                     </div>
 
                     <button
+                        type="button"
                         onClick={() => {
                             const allOpen = Object.keys(expandedIds).length === experiences.length;
                             if (allOpen) setExpandedIds({});
@@ -7241,7 +6817,7 @@ const ExperienceSection = () => {
                                 setExpandedIds(allObj);
                             }
                         }}
-                        className="text-xs font-mono text-primary hover:text-white transition-colors self-start sm:self-auto"
+                        className="py-1.5 text-xs font-mono text-primary hover:text-white transition-colors self-start sm:self-auto focus:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded text-glow"
                     >
                         {Object.keys(expandedIds).length === experiences.length 
                             ? (t('experience.collapseAll') || (lang === 'pt' ? '[- Recolher Todos]' : '[- Collapse All]'))
@@ -7249,23 +6825,21 @@ const ExperienceSection = () => {
                     </button>
                 </div>
 
-                {/* Compact Timeline Cards */}
-                <div className="space-y-3">
+                {/* Open Timeline List */}
+                <div className="timeline-surface border-y border-white/[0.08] divide-y divide-white/[0.08] bg-[#06080c]/45 rounded-lg">
                     {experiences.map((exp) => {
                         const isExpanded = !!expandedIds[exp.id];
                         return (
-                            <div 
+                            <div
                                 key={exp.id}
-                                className="glass-panel rounded-xl border border-white/[0.08] hover:border-primary/40 transition-all overflow-hidden"
+                                className="border-l-2 border-l-primary/35 pl-4 sm:pl-5 transition-colors hover:border-l-primary"
                             >
                                 {/* Header Row (Click to toggle) */}
-                                <div 
-                                    role="button"
-                                    tabIndex={0}
+                                <button
+                                    type="button"
                                     aria-expanded={isExpanded}
                                     onClick={() => toggleExpand(exp.id)}
-                                    onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggleExpand(exp.id); } }}
-                                    className="p-4 sm:p-5 flex items-center justify-between gap-4 cursor-pointer select-none bg-white/[0.01] hover:bg-white/[0.03] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                                    className="w-full text-left py-4 sm:py-5 pr-3 flex items-center justify-between gap-4 cursor-pointer select-none hover:bg-white/[0.03] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary rounded-r-md"
                                 >
                                     <div className="flex-1 min-w-0">
                                         <div className="flex flex-wrap items-center gap-2">
@@ -7288,12 +6862,12 @@ const ExperienceSection = () => {
                                         </span>
                                         <i className={`fas ${isExpanded ? 'fa-chevron-up text-primary' : 'fa-chevron-down text-slate-400'} text-xs transition-transform`}></i>
                                     </div>
-                                </div>
+                                </button>
 
                                 {/* Expanded Content */}
                                 {isExpanded && (
-                                    <div className="px-5 pb-5 pt-1 border-t border-white/[0.05] bg-black/20">
-                                        <ul className="space-y-2 mb-4 pt-2">
+                                    <div className="pr-4 pb-5 pt-2 border-t border-white/[0.06]">
+                                        <ul className="space-y-2 mb-4 pt-1">
                                             {exp.bullets[lang].map((bullet, bIdx) => (
                                                 <li key={bIdx} className="text-xs sm:text-sm text-slate-300 leading-relaxed flex items-start gap-2">
                                                     <span className="text-primary mt-1 text-[10px]">▹</span>
@@ -7407,13 +6981,13 @@ const ModelViewerModal = ({ onClose, lang, initialModelId = 'jet' }) => {
                             <button 
                                 key={m.id}
                                 onClick={() => setSelected(m)}
-                                className={`px-4 py-2 text-xs font-semibold rounded-lg transition-all ${selected.id === m.id ? 'bg-primary text-slate-950 font-bold shadow-md shadow-primary/20' : 'bg-white/[0.04] text-slate-400 hover:text-white hover:bg-white/[0.1]'}`}
+                                className={`px-4 py-2 text-xs font-semibold rounded-lg transition-colors ${selected.id === m.id ? 'bg-primary text-slate-950 font-bold' : 'bg-white/[0.04] text-slate-400 hover:text-white hover:bg-white/[0.1]'}`}
                             >
                                 {m.name}
                             </button>
                         ))}
                     </div>
-                    <a href={selected.file} download={selected.file ? selected.file.split('/').pop() : 'model.glb'} className="px-6 py-2 bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold rounded-lg transition-all shadow-md shadow-emerald-500/20 flex items-center gap-2 whitespace-nowrap w-full sm:w-auto justify-center">
+                    <a href={selected.file} download={selected.file ? selected.file.split('/').pop() : 'model.glb'} className="px-6 py-2 bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold rounded-lg transition-colors flex items-center gap-2 whitespace-nowrap w-full sm:w-auto justify-center">
                         <i className="fas fa-download"></i> {lang === 'pt' ? 'Baixar Modelo' : 'Download Model'}
                     </a>
                 </div>
@@ -7615,7 +7189,7 @@ const ProjectModal = ({ project, onClose, lang, onOpen3DViewer, onNavigateJourna
                 {activeCaseStudy && (
                     <div className="space-y-4 mb-6 bg-black/35 p-5 rounded-xl border border-white/[0.06]">
                         <div>
-                            <h4 className="text-xs font-bold uppercase tracking-wider text-rose-400 mb-1 flex items-center gap-1.5">
+                            <h4 className="text-xs font-bold font-mono text-rose-400 mb-1 flex items-center gap-1.5">
                                 <i className="fas fa-exclamation-circle"></i> {lang === 'pt' ? 'O Desafio Técnico' : 'The Challenge'}
                             </h4>
                             <p className="text-xs text-slate-300 leading-relaxed">
@@ -7624,7 +7198,7 @@ const ProjectModal = ({ project, onClose, lang, onOpen3DViewer, onNavigateJourna
                         </div>
 
                         <div>
-                            <h4 className="text-xs font-bold uppercase tracking-wider text-primary mb-1 flex items-center gap-1.5">
+                            <h4 className="text-xs font-bold font-mono text-primary mb-1 flex items-center gap-1.5">
                                 <i className="fas fa-lightbulb"></i> {lang === 'pt' ? 'A Solução Implementada' : 'Engineering Solution'}
                             </h4>
                             <p className="text-xs text-slate-300 leading-relaxed">
@@ -7633,7 +7207,7 @@ const ProjectModal = ({ project, onClose, lang, onOpen3DViewer, onNavigateJourna
                         </div>
 
                         <div>
-                            <h4 className="text-xs font-bold uppercase tracking-wider text-emerald-400 mb-1 flex items-center gap-1.5">
+                            <h4 className="text-xs font-bold font-mono text-emerald-400 mb-1 flex items-center gap-1.5">
                                 <i className="fas fa-chart-line"></i> {lang === 'pt' ? 'Impacto & Resultados' : 'Impact & Results'}
                             </h4>
                             <p className="text-xs text-slate-300 leading-relaxed">
@@ -7663,7 +7237,7 @@ const ProjectModal = ({ project, onClose, lang, onOpen3DViewer, onNavigateJourna
                                 onClose();
                                 window.dispatchEvent(new CustomEvent('spet:open-patreon-modal'));
                             }}
-                            className="px-4 py-2 text-xs font-bold rounded-lg bg-[#FF424D] hover:bg-[#e03640] text-white flex items-center gap-2 transition-colors shadow-lg shadow-[#FF424D]/25 cursor-pointer"
+                            className="px-4 py-2 text-xs font-bold rounded-lg bg-[#FF424D] hover:bg-[#e03640] text-white flex items-center gap-2 transition-colors cursor-pointer"
                         >
                             <i className="fab fa-patreon"></i> {project.freePatreonUnlock
                                 ? (lang === 'pt' ? 'Fazer Login no Patreon (Grátis)' : 'Log In with Patreon (Free)')
@@ -7707,7 +7281,7 @@ const ProjectModal = ({ project, onClose, lang, onOpen3DViewer, onNavigateJourna
                                 href={project.live}
                                 target="_blank"
                                 rel="noreferrer"
-                                className="px-4 py-2 text-xs font-bold rounded-lg bg-primary hover:bg-primaryHover text-slate-950 flex items-center gap-2 transition-colors shadow-lg shadow-primary/25"
+                                className="px-4 py-2 text-xs font-bold rounded-lg bg-primary hover:bg-primaryHover text-slate-950 flex items-center gap-2 transition-colors"
                             >
                                 <i className="fas fa-external-link-alt"></i> {project.liveLabel ? (typeof project.liveLabel === "object" ? project.liveLabel[lang] : project.liveLabel) : t('projects.liveDemo')}
                             </a>
@@ -7721,7 +7295,7 @@ const ProjectModal = ({ project, onClose, lang, onOpen3DViewer, onNavigateJourna
                                 onClose();
                                 if (onNavigateJournal) onNavigateJournal();
                             }}
-                            className="px-4 py-2 text-xs font-bold rounded-lg bg-primary hover:bg-primaryHover text-slate-950 flex items-center gap-2 transition-colors shadow-lg shadow-primary/25 cursor-pointer"
+                            className="px-4 py-2 text-xs font-bold rounded-lg bg-primary hover:bg-primaryHover text-slate-950 flex items-center gap-2 transition-colors cursor-pointer"
                         >
                             <img src="/assets/icons/notepad_file-0.png" alt="" className="w-3.5 h-3.5 pixelated" /> {lang === 'pt' ? 'Explorar o Journal' : 'Explore Journal'}
                         </a>
@@ -7735,7 +7309,7 @@ const ProjectModal = ({ project, onClose, lang, onOpen3DViewer, onNavigateJourna
                                     detail: { initialMessage: 'E ai bundão qual é a senha?' }
                                 }));
                             }}
-                            className="px-4 py-2 text-xs font-semibold rounded-lg bg-orange-500/20 hover:bg-orange-500 text-orange-300 hover:text-white border border-orange-500/40 flex items-center gap-2 transition-all shadow-lg shadow-orange-500/10 cursor-pointer"
+                            className="px-4 py-2 text-xs font-semibold rounded-lg bg-orange-500/20 hover:bg-orange-500 text-orange-300 hover:text-white border border-orange-500/40 flex items-center gap-2 transition-colors cursor-pointer"
                         >
                             <i className="fas fa-terminal"></i> {lang === 'pt' ? 'Abrir Terminal (CLI)' : 'Open CLI Terminal'}
                         </button>
@@ -7743,7 +7317,7 @@ const ProjectModal = ({ project, onClose, lang, onOpen3DViewer, onNavigateJourna
                     {project.id === "free_3d_assets" && (
                         <button
                             onClick={onOpen3DViewer}
-                            className="px-4 py-2 text-xs font-bold rounded-lg bg-primary hover:bg-primaryHover text-slate-950 flex items-center gap-2 transition-colors shadow-lg shadow-primary/25"
+                            className="px-4 py-2 text-xs font-bold rounded-lg bg-primary hover:bg-primaryHover text-slate-950 flex items-center gap-2 transition-colors"
                         >
                             <img src="/assets/icons/paint_file-0.png" alt="" className="w-3.5 h-3.5 pixelated" /> {lang === 'pt' ? 'Ver Modelos' : 'View Models'}
                         </button>
@@ -7976,10 +7550,10 @@ const ProjectsSection = ({ onNavigateJournal }) => {
                 {/* Header with Search */}
                 <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
                     <div>
-                        <h2 className="text-2xl sm:text-3xl font-bold text-white tracking-tight">
+                        <h2 className="text-2xl sm:text-3xl font-bold text-white tracking-tight text-glow">
                             {t('projects.title')}
                         </h2>
-                        <p className="text-slate-400 mt-1 text-sm">
+                        <p className="text-slate-300 text-glow mt-1 text-sm">
                             {t('projects.subtitle')}
                         </p>
                     </div>
@@ -7990,11 +7564,14 @@ const ProjectsSection = ({ onNavigateJournal }) => {
                             type="text"
                             value={searchQuery}
                             onChange={(e) => setSearchQuery(e.target.value)}
+                            aria-label={t('projects.searchPlaceholder')}
                             placeholder={t('projects.searchPlaceholder')}
                             className="w-full pl-9 pr-8 py-2 text-xs bg-white/[0.04] border border-white/[0.1] rounded-lg text-white placeholder-slate-400 focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary/50 transition-colors"
                         />
                         {searchQuery && (
                             <button
+                                type="button"
+                                aria-label={lang === 'pt' ? 'Limpar busca' : 'Clear search'}
                                 onClick={() => setSearchQuery('')}
                                 className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white text-xs"
                             >
@@ -8079,11 +7656,14 @@ const ProjectsSection = ({ onNavigateJournal }) => {
                                             </span>
                                         </div>
 
-                                        <h3 
-                                            onClick={() => { playSoftClick(); setActiveModalProject(p); }}
-                                            className="text-base font-bold text-white group-hover:text-primary transition-colors cursor-pointer line-clamp-1"
-                                        >
-                                            {(isLockedState && p.lockedTitle) ? p.lockedTitle[lang] : (typeof p.title === "object" ? p.title[lang] : p.title)}
+                                        <h3>
+                                            <button
+                                                type="button"
+                                                onClick={() => { playSoftClick(); setActiveModalProject(p); }}
+                                                className="text-left w-full text-base font-bold text-white group-hover:text-primary transition-colors line-clamp-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded"
+                                            >
+                                                {(isLockedState && p.lockedTitle) ? p.lockedTitle[lang] : (typeof p.title === "object" ? p.title[lang] : p.title)}
+                                            </button>
                                         </h3>
 
                                         <p className="text-slate-300 text-xs mt-2 line-clamp-3 leading-relaxed">
@@ -8096,8 +7676,9 @@ const ProjectsSection = ({ onNavigateJournal }) => {
 
                                         <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
                                             <button
+                                                type="button"
                                                 onClick={() => { playSoftClick(); setActiveModalProject(p); }}
-                                                className="text-xs font-semibold text-primary hover:text-white transition-colors flex items-center gap-1"
+                                                className="py-1.5 text-xs font-semibold text-primary hover:text-white transition-colors flex items-center gap-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded"
                                             >
                                                 <span>{t('projects.viewDetails')}</span>
                                                 <i className="fas fa-arrow-right text-[10px]"></i>
@@ -8248,10 +7829,10 @@ const SkillsSection = () => {
             <div className="max-w-7xl mx-auto px-4 sm:px-6">
                 
                 <div className="text-center sm:text-left mb-8">
-                    <h2 className="text-2xl sm:text-3xl font-bold text-white tracking-tight">
+                    <h2 className="text-2xl sm:text-3xl font-bold text-white tracking-tight text-glow">
                         {t('skills.title')}
                     </h2>
-                    <p className="text-slate-400 mt-1 text-sm">
+                    <p className="text-slate-300 text-glow mt-1 text-sm">
                         {t('skills.subtitle')}
                     </p>
                 </div>
@@ -8274,7 +7855,7 @@ const SkillsSection = () => {
                             <div>
                                 <div className="flex items-center gap-2 pb-2 mb-2.5 border-b border-white/[0.06]">
                                     <img src={catSprite} alt="" className="w-4 h-4 pixelated inline-block shrink-0" />
-                                    <h3 className="text-[11px] font-bold font-mono uppercase tracking-wider text-slate-200 leading-tight truncate">
+                                    <h3 className="text-xs font-bold font-mono text-slate-200 leading-tight truncate">
                                         {t(`skills.${cat.nameKey}`)}
                                     </h3>
                                 </div>
@@ -8355,19 +7936,20 @@ const JournalSection = ({ onNavigateJournal }) => {
                 
                 <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
                     <div>
-                        <h2 className="text-2xl sm:text-3xl font-bold text-white tracking-tight">
+                        <h2 className="text-2xl sm:text-3xl font-bold text-white tracking-tight text-glow">
                             {t('journal.title')}
                         </h2>
-                        <p className="text-slate-400 mt-1 text-sm">
+                        <p className="text-slate-300 text-glow mt-1 text-sm">
                             {t('journal.subtitle')}
                         </p>
                     </div>
 
                     <div className="flex flex-wrap items-center gap-3 self-start sm:self-auto">
-                        <div className="flex items-center gap-2 text-xs font-mono text-slate-400">
+                        <div className="flex items-center gap-2 text-xs font-mono text-slate-300 text-glow">
                             <span>{lang === 'pt' ? 'Filtrar por:' : 'Filter by:'}</span>
                             <select
                                 value={sortBy}
+                                aria-label={lang === 'pt' ? 'Ordenar artigos por' : 'Sort articles by'}
                                 onChange={(e) => { playSoftClick(); setSortBy(e.target.value); }}
                                 className="px-2.5 py-1 rounded-lg bg-black/60 border border-white/[0.1] text-xs text-white font-mono focus:outline-none focus:border-primary/60 focus:ring-1 focus:ring-primary/50 transition-colors cursor-pointer clickable"
                             >
@@ -8389,7 +7971,7 @@ const JournalSection = ({ onNavigateJournal }) => {
                                 e.preventDefault();
                                 if (onNavigateJournal) onNavigateJournal();
                             }}
-                            className="text-xs font-semibold text-primary hover:text-white flex items-center gap-1.5 transition-colors cursor-pointer"
+                            className="text-xs font-semibold text-primary hover:text-white flex items-center gap-1.5 transition-colors cursor-pointer text-glow"
                         >
                             <span>{t('journal.viewAll')}</span>
                             <i className="fas fa-arrow-right text-[10px]"></i>
@@ -8463,9 +8045,9 @@ const ToolsSection = () => {
             icon: '/assets/icons/spet_sprites/green_chip.png',
             desc: t('tools.easyDecompDesc') || "Local WebAssembly binary analyzer and dual C-like decompiler workbench powered by Rizin and Ghidra Sleigh in Web Workers.",
             openText: t('tools.easyDecompOpen') || "Open Easy Online Decompiler",
-            accentBorder: "border-cyan-500/30 hover:border-cyan-400/60 shadow-lg shadow-black/40",
+            accentBorder: "border-cyan-500/30 hover:border-cyan-400/60",
             badgeColor: "text-cyan-400 border-cyan-500/20",
-            buttonBg: "bg-cyan-500 hover:bg-cyan-400 shadow-black/30 text-slate-950 font-bold",
+            buttonBg: "bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold",
             pathColor: "text-cyan-400/80",
             tags: ['WebAssembly', 'Rizin Core', 'Ghidra Sleigh', 'x86 / x64', 'ARM / MIPS', 'PE32 / ELF', 'CFG Recovery'],
             preview: (
@@ -8487,9 +8069,9 @@ const ToolsSection = () => {
             icon: '/assets/icons/spet_sprites/saturn_folder.png',
             desc: t('tools.universalFileDesc') || "In-browser virtual filesystem inspector and carver supporting 25+ PC and console game engines: Bethesda (BSA/BA2), Ubisoft (FORGE), Rockstar RAGE (.rpf), Minecraft mods (.jar), PlayStation (.pkg), CRIWARE (.awb/.usm), FromSoftware (.bnd/.dcx), Square Enix (.sdat/.pfs), Call of Duty FastFiles (.ff), and raw Zlib streams.",
             openText: t('tools.universalFileOpen') || "Open Game File Opener",
-            accentBorder: "border-amber-500/30 hover:border-amber-400/60 shadow-lg shadow-black/40",
+            accentBorder: "border-amber-500/30 hover:border-amber-400/60",
             badgeColor: "text-amber-400 border-amber-500/20",
-            buttonBg: "bg-amber-600 hover:bg-amber-500 shadow-amber-600/30 text-slate-950 font-bold",
+            buttonBg: "bg-amber-600 hover:bg-amber-500 text-slate-950 font-bold",
             pathColor: "text-amber-400/80",
             tags: ['Bethesda BSA/BA2', 'Ubisoft FORGE', 'Rockstar RPF', 'PlayStation PKG', 'CRIWARE Audio', 'FromSoft BND', 'CoD FastFiles', 'id Tech WAD/PAK'],
             preview: (
@@ -8543,9 +8125,9 @@ const ToolsSection = () => {
                 }
             },
             openText: t('tools.xcloudfxOpen') || "Open xCloudFX Studio",
-            accentBorder: "border-[#107c10]/50 hover:border-[#22c55e]/80 shadow-lg shadow-black/40",
+            accentBorder: "border-[#107c10]/50 hover:border-[#22c55e]/80",
             badgeColor: "text-[#4ade80] border-[#107c10]/40",
-            buttonBg: "bg-[#107c10] hover:bg-[#15803d] shadow-[#107c10]/30 text-white font-bold",
+            buttonBg: "bg-[#107c10] hover:bg-[#15803d] text-white font-bold",
             pathColor: "text-[#4ade80]/80",
             tags: ['AI Upscale (FSR + DoG)', 'Anime4K v3.2', '120Hz + FrameGen', '0ms Jitter Buffer', 'Sem Tampermonkey (.ZIP)', 'HOME 2x YouTube/Anime', '1080p 20Mbps'],
             preview: (
@@ -8575,9 +8157,9 @@ const ToolsSection = () => {
                 }
             },
             openText: t('tools.pePatcherOpen') || "Open 4gb Patch",
-            accentBorder: "border-[#E2A03F]/40 hover:border-[#E2A03F]/75 shadow-lg shadow-black/40",
+            accentBorder: "border-[#E2A03F]/40 hover:border-[#E2A03F]/75",
             badgeColor: "text-[#E2A03F] border-[#E2A03F]/30",
-            buttonBg: "bg-[#E2A03F] hover:bg-[#EEB04F] shadow-[#E2A03F]/30 text-slate-950 font-bold",
+            buttonBg: "bg-[#E2A03F] hover:bg-[#EEB04F] text-slate-950 font-bold",
             pathColor: "text-[#E2A03F]/80",
             tags: ['4GB Patch (0x0020)', 'PE32 / PE32+', '16-Bit Checksum', 'Strip ASLR (~0x0040)', 'x64dbg .1337 Export', 'High-DPI Manifest', 'Fable3.exe Sample'],
             preview: (
@@ -8607,9 +8189,9 @@ const ToolsSection = () => {
                 }
             },
             openText: t('tools.reshadeStudioOpen') || "Open ReShade Studio",
-            accentBorder: "border-[#E05A3A]/40 hover:border-[#E05A3A]/75 shadow-[0_8px_30px_rgba(224,90,58,0.14)]",
+            accentBorder: "border-[#E05A3A]/40 hover:border-[#E05A3A]/75",
             badgeColor: "text-[#FF9472] border-[#E05A3A]/30",
-            buttonBg: "bg-[#E05A3A] hover:bg-[#EC6443] shadow-[#E05A3A]/30 text-white font-bold",
+            buttonBg: "bg-[#E05A3A] hover:bg-[#EC6443] text-white font-bold",
             pathColor: "text-[#FF9472]/80",
             tags: ['CIE LAB Reinhard', '3D LUT (1024×32)', 'PSX RGB555 Dither', 'Anti-Piss Filter', 'ReShade 6.8.0 ZIP', 'HLSL Shaders (.fx)', 'Auto Game API DB'],
             preview: (
@@ -8683,13 +8265,13 @@ const ToolsSection = () => {
                 <div className="pt-3 border-t border-white/[0.08] flex items-center justify-between gap-3">
                     <a
                         href={tool.url}
-                        className={`px-3.5 py-2 rounded-lg ${tool.buttonBg} text-[11px] font-semibold transition-colors shadow-md flex items-center gap-1.5 cursor-pointer shrink-0`}
+                        className={`px-3.5 py-2 rounded-lg ${tool.buttonBg} text-[11px] font-semibold transition-colors flex items-center gap-1.5 cursor-pointer shrink-0`}
                     >
                         <span>{tool.openText}</span>
                         <i className="fas fa-arrow-right text-[9px]"></i>
                     </a>
 
-                    <span className={`text-[10px] font-mono truncate ${tool.pathColor}`}>
+                    <span className={`text-[10px] font-mono truncate ${tool.pathColor}`} title={tool.url}>
                         {tool.url}
                     </span>
                 </div>
@@ -8703,10 +8285,10 @@ const ToolsSection = () => {
             <div className="max-w-6xl mx-auto px-6 space-y-8">
                 
                 <div className="text-center sm:text-left mb-6">
-                    <h2 className="text-2xl sm:text-3xl font-bold text-white tracking-tight">
+                    <h2 className="text-2xl sm:text-3xl font-bold text-white tracking-tight text-glow">
                         {t('tools.title')}
                     </h2>
-                    <p className="text-slate-400 mt-1 text-sm">
+                    <p className="text-slate-300 text-glow mt-1 text-sm">
                         {t('tools.subtitle')}
                     </p>
                 </div>
@@ -8771,18 +8353,18 @@ const ContactSection = () => {
             <div className="max-w-5xl mx-auto px-6">
                 
                 <div className="max-w-2xl mb-6">
-                    <h2 className="text-2xl sm:text-3xl font-bold text-white tracking-tight">
+                    <h2 className="text-2xl sm:text-3xl font-bold text-white tracking-tight text-glow">
                         {t('contact.title')}
                     </h2>
-                    <p className="text-slate-400 mt-1 text-sm">
+                    <p className="text-slate-300 text-glow mt-1 text-sm">
                         {t('contact.subtitle')}
                     </p>
                 </div>
 
-                <div className="glass-panel rounded-xl p-5 sm:p-6 border border-white/[0.08] flex flex-col md:flex-row md:items-center justify-between gap-6">
+                <div className="py-6 border-y border-white/[0.08] flex flex-col md:flex-row md:items-center justify-between gap-6 text-glow">
                     <div className="flex flex-col sm:flex-row sm:items-center gap-6 md:gap-10">
                         <div>
-                            <div className="text-xs font-mono text-slate-400 uppercase tracking-wider mb-1.5 flex items-center gap-1.5">
+                            <div className="text-xs font-mono text-slate-300 mb-1.5 flex items-center gap-1.5">
                                 <img src="/assets/icons/spet_sprites/radio_tower.png" alt="" className="w-3.5 h-3.5 pixelated inline-block" />
                                 <span>{lang === 'pt' ? 'E-mail Direto' : 'Direct Email'}</span>
                             </div>
@@ -8805,7 +8387,7 @@ const ContactSection = () => {
                         </div>
 
                         <div className="sm:pl-6 sm:border-l border-white/[0.08]">
-                            <div className="text-xs font-mono text-slate-400 uppercase tracking-wider mb-1.5 flex items-center gap-1.5">
+                            <div className="text-xs font-mono text-slate-300 mb-1.5 flex items-center gap-1.5">
                                 <img src="/assets/icons/spet_sprites/audio_speaker.png" alt="" className="w-3.5 h-3.5 pixelated inline-block" />
                                 <span>Discord</span>
                             </div>
@@ -8816,20 +8398,20 @@ const ContactSection = () => {
                     </div>
 
                     {/* Social profiles list */}
-                    <div className="flex items-center gap-4 text-slate-400 pt-4 md:pt-0 border-t md:border-t-0 border-white/[0.06]">
-                        <a href="https://github.com/Spet001" target="_blank" rel="noreferrer" className="hover:text-primary transition-colors text-lg" title="GitHub">
+                    <div className="flex items-center gap-2 text-slate-300 pt-4 md:pt-0 border-t md:border-t-0 border-white/[0.06]">
+                        <a href="https://github.com/Spet001" target="_blank" rel="noreferrer" aria-label="GitHub" className="w-9 h-9 inline-flex items-center justify-center rounded-lg hover:bg-white/[0.06] hover:text-primary transition-colors text-lg" title="GitHub">
                             <i className="fab fa-github"></i>
                         </a>
-                        <a href="https://gitlab.com/Spet001" target="_blank" rel="noreferrer" className="hover:text-primary transition-colors text-lg" title="GitLab">
+                        <a href="https://gitlab.com/Spet001" target="_blank" rel="noreferrer" aria-label="GitLab" className="w-9 h-9 inline-flex items-center justify-center rounded-lg hover:bg-white/[0.06] hover:text-primary transition-colors text-lg" title="GitLab">
                             <i className="fab fa-gitlab"></i>
                         </a>
-                        <a href="https://spet01.itch.io/" target="_blank" rel="noreferrer" className="hover:text-primary transition-colors text-lg" title="Itch.io">
+                        <a href="https://spet01.itch.io/" target="_blank" rel="noreferrer" aria-label="Itch.io" className="w-9 h-9 inline-flex items-center justify-center rounded-lg hover:bg-white/[0.06] hover:text-primary transition-colors text-lg" title="Itch.io">
                             <i className="fab fa-itch-io"></i>
                         </a>
-                        <a href="https://www.nexusmods.com/profile/Spet001/mods" target="_blank" rel="noreferrer" className="hover:text-primary transition-colors text-lg" title="NexusMods">
+                        <a href="https://www.nexusmods.com/profile/Spet001/mods" target="_blank" rel="noreferrer" aria-label="NexusMods" className="w-9 h-9 inline-flex items-center justify-center rounded-lg hover:bg-white/[0.06] hover:text-primary transition-colors text-lg" title="NexusMods">
                             <i className="fas fa-cube"></i>
                         </a>
-                        <a href="https://www.linkedin.com/in/eduardo-gelain/" target="_blank" rel="noreferrer" className="hover:text-primary transition-colors text-lg" title="LinkedIn">
+                        <a href="https://www.linkedin.com/in/eduardo-gelain/" target="_blank" rel="noreferrer" aria-label="LinkedIn" className="w-9 h-9 inline-flex items-center justify-center rounded-lg hover:bg-white/[0.06] hover:text-primary transition-colors text-lg" title="LinkedIn">
                             <i className="fab fa-linkedin"></i>
                         </a>
                     </div>
@@ -9535,7 +9117,7 @@ Software and game engineer specializing in C/C++, C#, Python, and TypeScript wit
 
                         <button
                             onClick={handlePrint}
-                            className="px-3 py-1.5 text-xs font-semibold rounded-lg bg-primary hover:bg-primaryHover text-slate-950 shadow-sm shadow-primary/25 transition-all flex items-center gap-1.5 cursor-pointer"
+                            className="px-3 py-1.5 text-xs font-semibold rounded-lg bg-primary hover:bg-primaryHover text-slate-950 transition-colors flex items-center gap-1.5 cursor-pointer"
                             title={lang === 'pt' ? 'Imprimir ou Salvar como PDF' : 'Print or Save as PDF'}
                         >
                             <i className="fas fa-file-pdf"></i>
@@ -10075,10 +9657,10 @@ const SettingsModal = ({
                                     type="button"
                                     onClick={() => !window.IS_LOW_END && onUpdateSetting('theme', 'space2')}
                                     disabled={window.IS_LOW_END}
-                                    className={`p-2.5 rounded-lg text-left border transition-all ${
+                                    className={`p-2.5 rounded-lg text-left border transition-colors ${
                                         window.IS_LOW_END ? 'opacity-50 cursor-not-allowed bg-black/50 border-white/[0.08] text-slate-500' :
                                         settings.theme === 'space2'
-                                            ? 'bg-[#050505]/90 border-violet-500 text-white shadow-sm'
+                                            ? 'bg-[#050505]/90 border-violet-500 text-white'
                                             : 'bg-black/50 border-white/[0.08] text-slate-400 hover:text-white hover:border-white/[0.2]'
                                     }`}
                                     title={window.IS_LOW_END ? (lang === 'pt' ? 'Indisponível em dispositivos móveis/básicos' : 'Unavailable on mobile/basic devices') : ''}
@@ -10094,30 +9676,12 @@ const SettingsModal = ({
 
                                 <button
                                     type="button"
-                                    onClick={() => onUpdateSetting('theme', 'space')}
-                                    className={`p-2.5 rounded-lg text-left border transition-all ${
-                                        settings.theme === 'space'
-                                            ? 'bg-[#050505]/90 border-primary text-white shadow-sm'
-                                            : 'bg-black/50 border-white/[0.08] text-slate-400 hover:text-white hover:border-white/[0.2]'
-                                    }`}
-                                >
-                                    <div className="flex items-center justify-between font-medium text-xs">
-                                        <span>{t('settings.themeSpace')}</span>
-                                        {settings.theme === 'space' && <i className="fas fa-check text-[10px] text-primary"></i>}
-                                    </div>
-                                    <div className="text-[10px] text-slate-400 mt-0.5">
-                                        {t('settings.themeSpaceSub')}
-                                    </div>
-                                </button>
-
-                                <button
-                                    type="button"
                                     onClick={() => !window.IS_LOW_END && onUpdateSetting('theme', 'sky2')}
                                     disabled={window.IS_LOW_END}
-                                    className={`p-2.5 rounded-lg text-left border transition-all ${
+                                    className={`p-2.5 rounded-lg text-left border transition-colors ${
                                         window.IS_LOW_END ? 'opacity-50 cursor-not-allowed bg-black/50 border-white/[0.08] text-slate-500' :
                                         settings.theme === 'sky2'
-                                            ? 'bg-[#050505]/90 border-sky-400 text-white shadow-sm'
+                                            ? 'bg-[#050505]/90 border-sky-400 text-white'
                                             : 'bg-black/50 border-white/[0.08] text-slate-400 hover:text-white hover:border-white/[0.2]'
                                     }`}
                                     title={window.IS_LOW_END ? (lang === 'pt' ? 'Indisponível em dispositivos móveis/básicos' : 'Unavailable on mobile/basic devices') : ''}
@@ -10130,24 +9694,6 @@ const SettingsModal = ({
                                         {window.IS_LOW_END ? (lang === 'pt' ? 'Desativado (Hardware Limitado)' : 'Disabled (Hardware Limit)') : t('settings.themeSky2Sub')}
                                     </div>
                                 </button>
-
-                                <button
-                                    type="button"
-                                    onClick={() => onUpdateSetting('theme', 'sky')}
-                                    className={`p-2.5 rounded-lg text-left border transition-all ${
-                                        settings.theme === 'sky'
-                                            ? 'bg-[#050505]/90 border-sky-400 text-white shadow-sm'
-                                            : 'bg-black/50 border-white/[0.08] text-slate-400 hover:text-white hover:border-white/[0.2]'
-                                    }`}
-                                >
-                                    <div className="flex items-center justify-between font-medium text-xs">
-                                        <span>{t('settings.themeSky')}</span>
-                                        {settings.theme === 'sky' && <i className="fas fa-check text-[10px] text-sky-400"></i>}
-                                    </div>
-                                    <div className="text-[10px] text-slate-400 mt-0.5">
-                                        {t('settings.themeSkySub')}
-                                    </div>
-                                </button>
                             </div>
                                 {settings.theme === 'space2' && !window.IS_LOW_END && (
                                     <div className="flex gap-2 mt-2 w-full">
@@ -10156,9 +9702,9 @@ const SettingsModal = ({
                                                 key={idx}
                                                 type="button"
                                                 onClick={() => onUpdateSetting('skyboxIndex', idx)}
-                                                className={`flex-1 p-2 rounded text-xs transition-all ${
+                                                className={`flex-1 p-2 rounded text-xs transition-colors ${
                                                     (settings.skyboxIndex || 0) === idx 
-                                                        ? 'bg-violet-500/20 text-violet-300 border border-violet-500/50 shadow-[0_0_10px_rgba(139,92,246,0.2)]' 
+                                                        ? 'bg-violet-500/20 text-violet-300 border border-violet-500/50' 
                                                         : 'bg-black/30 text-slate-400 border border-white/5 hover:bg-black/50 hover:text-white'
                                                 }`}
                                             >
@@ -10179,9 +9725,9 @@ const SettingsModal = ({
                                 <button
                                     type="button"
                                     onClick={() => onUpdateSetting('siteColor', 'default')}
-                                    className={`p-2.5 rounded-lg text-left border transition-all ${
+                                    className={`p-2.5 rounded-lg text-left border transition-colors ${
                                         (!settings.siteColor || settings.siteColor === 'default')
-                                            ? 'bg-[#050505]/90 border-cyan-500 text-white shadow-[0_0_15px_rgba(6,182,212,0.25)]'
+                                            ? 'bg-[#050505]/90 border-cyan-500 text-white'
                                             : 'bg-black/50 border-white/[0.08] text-slate-400 hover:text-white hover:border-white/[0.2]'
                                     }`}
                                 >
@@ -10197,9 +9743,9 @@ const SettingsModal = ({
                                 <button
                                     type="button"
                                     onClick={() => onUpdateSetting('siteColor', 'pitch-black')}
-                                    className={`p-2.5 rounded-lg text-left border transition-all ${
+                                    className={`p-2.5 rounded-lg text-left border transition-colors ${
                                         settings.siteColor === 'pitch-black'
-                                            ? 'bg-black border-cyan-500 text-white shadow-[0_0_15px_rgba(6,182,212,0.25)]'
+                                            ? 'bg-black border-cyan-500 text-white'
                                             : 'bg-black border-white/[0.08] text-slate-400 hover:text-white hover:border-white/[0.2]'
                                     }`}
                                 >
@@ -11155,6 +10701,7 @@ Scripting: Python, PowerShell, Electron, Git`
                         value={inputVal}
                         onChange={(e) => setInputVal(e.target.value)}
                         onKeyDown={handleCommand}
+                        aria-label="Terminal command input"
                         placeholder="Type 'help'..."
                         className="flex-1 bg-transparent text-white focus:outline-none focus-visible:ring-1 focus-visible:ring-primary/60 rounded px-1 placeholder-slate-400"
                     />
@@ -11179,6 +10726,7 @@ const MascotCompanion = ({ isOpen, setIsOpen, lang, disableWelcome = false, onTo
     });
     const [showTeaser, setShowTeaser] = useState(() => {
         if (disableWelcome) return false;
+        if (typeof window !== 'undefined' && window.innerWidth < 640) return false;
         try {
             const saved = localStorage.getItem('astro_welcome_enabled');
             return saved !== null ? saved === 'true' : true;
@@ -11777,6 +11325,7 @@ const MascotCompanion = ({ isOpen, setIsOpen, lang, disableWelcome = false, onTo
                                 type="text"
                                 value={input}
                                 onChange={(e) => setInput(e.target.value)}
+                                aria-label={lang === 'pt' ? 'Mensagem para Astro' : 'Message for Astro'}
                                 placeholder={
                                     lang === 'pt'
                                         ? 'Pergunte sobre projetos, C++, Unity ou contratação...'
@@ -13044,16 +12593,6 @@ const ZarathustraEasterEgg = ({ isOpen, onClose, isMinimized, setIsMinimized }) 
         }
     };
 
-    const handleSeek = (e) => {
-        if (audioRef.current && duration) {
-            const rect = e.currentTarget.getBoundingClientRect();
-            const clickPos = (e.clientX - rect.left) / rect.width;
-            const newTime = clickPos * duration;
-            audioRef.current.currentTime = newTime;
-            setCurrentTime(newTime);
-        }
-    };
-
     const toggleMute = () => {
         if (audioRef.current) {
             audioRef.current.muted = !isMuted;
@@ -13168,15 +12707,20 @@ const ZarathustraEasterEgg = ({ isOpen, onClose, isMinimized, setIsMinimized }) 
 
                 {/* Progress Bar & Seek */}
                 <div className="mb-4">
-                    <div
-                        onClick={handleSeek}
-                        className="w-full h-1.5 rounded-full bg-white/[0.08] hover:h-2 cursor-pointer transition-all overflow-hidden relative"
-                    >
-                        <div
-                            className="h-full bg-primary rounded-full transition-all duration-100"
-                            style={{ width: `${duration ? (currentTime / duration) * 100 : 0}%` }}
-                        />
-                    </div>
+                    <input
+                        type="range"
+                        min={0}
+                        max={duration || 102}
+                        step={0.1}
+                        value={Math.min(currentTime, duration || 102)}
+                        onChange={(e) => {
+                            const newTime = parseFloat(e.target.value);
+                            if (audioRef.current) audioRef.current.currentTime = newTime;
+                            setCurrentTime(newTime);
+                        }}
+                        aria-label="Audio seek position"
+                        className="w-full h-1.5 accent-[#00aaff] cursor-pointer"
+                    />
                     <div className="flex justify-between text-[11px] font-mono text-slate-400 mt-1.5">
                         <span>{formatTime(currentTime)}</span>
                         <span>{formatTime(duration || 102)}</span>
@@ -13886,6 +13430,7 @@ const JournalView = ({ activePostId, onSelectPost, onBackToHome, onOpenPatreon }
                                 type="text"
                                 value={searchFilter}
                                 onChange={(e) => setSearchFilter(e.target.value)}
+                                aria-label={lang === 'pt' ? 'Filtrar artigos' : 'Filter articles'}
                                 placeholder={lang === 'pt' ? 'Filtrar artigos...' : 'Filter articles...'}
                                 className="w-full pl-8 pr-3 py-1.5 rounded-lg bg-black/50 border border-white/[0.1] text-xs text-white placeholder-slate-400 focus:outline-none focus:border-primary/60 focus:ring-1 focus:ring-primary/50 transition-colors"
                             />
@@ -13895,6 +13440,7 @@ const JournalView = ({ activePostId, onSelectPost, onBackToHome, onOpenPatreon }
                             <span className="shrink-0">{lang === 'pt' ? 'Filtrar por:' : 'Filter by:'}</span>
                             <select
                                 value={sortBy}
+                                aria-label={lang === 'pt' ? 'Ordenar artigos por' : 'Sort articles by'}
                                 onChange={(e) => { playSoftClick(); setSortBy(e.target.value); }}
                                 className="flex-1 px-2.5 py-1.5 rounded-lg bg-black/50 border border-white/[0.1] text-xs text-white font-mono focus:outline-none focus:border-primary/60 focus:ring-1 focus:ring-primary/50 transition-colors cursor-pointer clickable"
                             >
@@ -13934,9 +13480,9 @@ const JournalView = ({ activePostId, onSelectPost, onBackToHome, onOpenPatreon }
                                             ev.preventDefault();
                                             handleSelectPost(slug);
                                         }}
-                                        className={`w-full text-left p-3 rounded-xl transition-all border flex flex-col gap-1 cursor-pointer clickable ${
+                                        className={`w-full text-left p-3 rounded-xl transition-colors border flex flex-col gap-1 cursor-pointer clickable ${
                                             isSelected
-                                                ? 'border-primary/60 bg-primary/10 text-white shadow-lg shadow-primary/10'
+                                                ? 'border-primary/60 bg-primary/10 text-white'
                                                 : 'border-transparent hover:border-white/[0.12] hover:bg-white/[0.04] text-slate-300'
                                         }`}
                                     >
@@ -14385,7 +13931,7 @@ const App = () => {
                     musicPlayer: parsed.musicPlayer !== undefined ? parsed.musicPlayer : DEFAULT_SETTINGS.musicPlayer,
                     musicAutoPlay: parsed.musicAutoPlay !== undefined ? parsed.musicAutoPlay : DEFAULT_SETTINGS.musicAutoPlay,
                     defaultLang: parsed.defaultLang || parsed.defaultLanguage || DEFAULT_SETTINGS.defaultLang,
-                    theme: (!parsed.theme || parsed.theme === 'space' || parsed.theme === 'space3') ? DEFAULT_SETTINGS.theme : parsed.theme,
+                    theme: (!parsed.theme || parsed.theme === 'space' || parsed.theme === 'sky' || parsed.theme === 'space3') ? DEFAULT_SETTINGS.theme : parsed.theme,
                     skyboxIndex: parsed.skyboxIndex !== undefined ? parsed.skyboxIndex : DEFAULT_SETTINGS.skyboxIndex,
                     easterEggSign: parsed.easterEggSign !== undefined ? parsed.easterEggSign : DEFAULT_SETTINGS.easterEggSign,
                     siteColor: parsed.siteColor || DEFAULT_SETTINGS.siteColor
@@ -15174,7 +14720,7 @@ const App = () => {
                 >
                     {/* Space 1.0 (Canvas 2D) as real-time interactive animated background while Space 2.0 3D assets initialize */}
                     <div className="absolute inset-0 pointer-events-auto">
-                        <SpaceCanvas theme="space" />
+                        <SpaceCanvas />
                     </div>
 
                     {/* Subtle top & bottom soft vignette for readability */}
@@ -15312,17 +14858,23 @@ const App = () => {
                         onLoadingProgress={handleCanvasProgress}
                         onLoaded={handleCanvasLoaded}
                     />
-                    <div className="fixed inset-0 z-0 bg-[radial-gradient(ellipse_at_left,_var(--tw-gradient-stops))] from-black/80 via-black/40 to-transparent pointer-events-none" />
+                    <div className="fixed inset-0 z-0 bg-[radial-gradient(ellipse_at_left,_var(--tw-gradient-stops))] from-black/60 via-black/25 to-transparent pointer-events-none" />
                 </React.Fragment>
             ) : settings.theme === 'sky2' ? (
                 <React.Fragment>
                     <SkyCanvasV2 />
                     <div className="fixed inset-0 z-0 bg-black/50 pointer-events-none" />
                 </React.Fragment>
-            ) : <SpaceCanvas theme={settings.theme} />}
+            ) : <SpaceCanvas />}
 
             {/* Main Website Content - hidden while loading to prevent overlap */}
             <div className={`transition-opacity duration-700 ${(isLoadingScreen && !isFadeOut && !isSearchBot && currentView !== 'journal') || isGalaxyMapActive ? 'opacity-0 pointer-events-none' : 'opacity-100 pointer-events-auto'}`}>
+                <a
+                    href="#main-content"
+                    className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:px-4 focus:py-2 focus:rounded-lg focus:bg-primary focus:text-slate-950 focus:font-bold focus:text-xs"
+                >
+                    {lang === 'pt' ? 'Pular para o conteúdo' : 'Skip to content'}
+                </a>
                 <TopBar
                     onOpenCV={() => { playSoftClick(); setIsCVOpen(true); }}
                     onToggleTerminal={() => { playSoftClick(); setIsTerminalOpen(prev => !prev); }}
@@ -15335,12 +14887,13 @@ const App = () => {
                     onNavigateJournal={(id) => navigateTo('journal', id)}
                 />
 
-                <main>
+                <main id="main-content">
                     {currentView === 'home' && (
                         <React.Fragment>
                             <Hero
                                 onOpenCV={() => { playSoftClick(); setIsCVOpen(true); }}
                                 onToggleTerminal={() => { playSoftClick(); setIsTerminalOpen(true); }}
+                                onNavigateJournal={(id) => navigateTo('journal', id)}
                             />
                             <AboutSection />
                             <ExperienceSection />
@@ -15381,7 +14934,7 @@ const App = () => {
                     onClick={scrollToTop}
                     aria-label={lang === 'pt' ? 'Voltar ao topo' : 'Scroll to top'}
                     title={lang === 'pt' ? 'Voltar ao topo' : 'Scroll to top'}
-                    className={`fixed bottom-6 right-6 z-40 w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-[#050505]/90 hover:bg-primary text-slate-300 hover:text-slate-950 border border-white/[0.15] hover:border-primary/60 shadow-xl shadow-black/70 hover:shadow-primary/30 backdrop-blur-xl flex items-center justify-center transition-all duration-300 transform group clickable cursor-pointer ${
+                    className={`fixed ${settings.companionBot ? 'bottom-24' : 'bottom-6'} right-6 z-40 w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-[#050505]/90 hover:bg-primary text-slate-300 hover:text-slate-950 border border-white/[0.15] hover:border-primary/60 shadow-lg shadow-black/70 backdrop-blur-xl flex items-center justify-center transition-[opacity,transform,background-color,border-color,color] duration-300 transform group clickable cursor-pointer ${
                         showScrollTop
                             ? 'opacity-100 translate-y-0 pointer-events-auto'
                             : 'opacity-0 translate-y-4 pointer-events-none'

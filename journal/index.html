@@ -178,7 +178,7 @@
     <!-- Fonts & Icons -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
     <!-- Markdown & Sanitizer for Mascot Chat & Technical Journal -->
@@ -194,7 +194,11 @@
             darkMode: 'class',
             theme: {
                 extend: {
-                    fontFamily: { sans: ['Inter', 'sans-serif'] },
+                    fontFamily: {
+                        sans: ['IBM Plex Sans', 'system-ui', 'sans-serif'],
+                        display: ['Space Grotesk', 'IBM Plex Sans', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+                    },
                     colors: {
                         primary: '#00aaff',
                         primaryHover: '#0077b6',
@@ -244,8 +248,12 @@
             box-shadow: 0 8px 24px 0 rgba(0, 0, 0, 0.85) !important;
         }
         [data-site-color="pitch-black"] header.scrolled,
+        [data-site-color="pitch-black"] .bg-\[\#05070c\],
         [data-site-color="pitch-black"] .bg-\[\#05070c\]\/95 {
-            background-color: rgba(0, 0, 0, 0.95) !important;
+            background-color: #000000 !important;
+        }
+        [data-site-color="pitch-black"] .timeline-surface {
+            background-color: #000000 !important;
         }
         [data-site-color="pitch-black"] footer,
         [data-site-color="pitch-black"] ::-webkit-scrollbar-track,
@@ -261,6 +269,13 @@
             overflow-x: hidden;
         }
 
+        h1, h2, h3, .font-display {
+            font-family: 'Space Grotesk', 'IBM Plex Sans', sans-serif;
+        }
+        code, pre, .font-mono {
+            font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+        }
+
         html.custom-cursor-ready body,
         html.custom-cursor-ready a,
         html.custom-cursor-ready button,
@@ -273,9 +288,9 @@
         }
 
         .glass-panel {
-            background: rgba(8, 10, 15, 0.82);
+            background: rgba(6, 8, 12, 0.68);
             border: 1px solid rgba(255, 255, 255, 0.08);
-            box-shadow: 0 6px 18px 0 rgba(0, 0, 0, 0.4);
+            box-shadow: 0 4px 16px 0 rgba(0, 0, 0, 0.35);
         }
 
         .glass-panel:hover {
@@ -467,22 +482,6 @@
         .mascot-chat-content a { color: #38bdf8; text-decoration: underline; }
         .mascot-chat-content strong { color: #fff; font-weight: 600; }
     
-        @keyframes walk-back-and-forth {
-            0% { transform: translateX(0) scaleX(1); }
-            49% { transform: translateX(150px) scaleX(1); }
-            50% { transform: translateX(150px) scaleX(-1); }
-            99% { transform: translateX(0) scaleX(-1); }
-            100% { transform: translateX(0) scaleX(1); }
-        }
-        .galo-astronauta {
-            animation: walk-back-and-forth 12s linear infinite;
-            cursor: pointer;
-            display: inline-block;
-            font-size: 0.95rem;
-            white-space: nowrap;
-            margin-left: 1rem;
-        }
-
         /* Journal Markdown Reader Styles */
         .markdown-body h1 { font-size: 2rem; font-weight: 700; margin-bottom: 1.25rem; color: #fff; }
         .markdown-body h2 { font-size: 1.45rem; font-weight: 600; margin-top: 2rem; margin-bottom: 0.75rem; color: #fff; border-bottom: 1px solid rgba(255,255,255,0.08); padding-bottom: 0.4rem; }
@@ -490,6 +489,7 @@
         .markdown-body p { margin-bottom: 1rem; line-height: 1.75; color: #cbd5e1; }
         .markdown-body a { color: #00aaff; text-decoration: underline; text-underline-offset: 3px; }
         .markdown-body a:hover { color: #38bdf8; }
+        .markdown-body a:focus-visible { color: #38bdf8; outline: 2px solid #00aaff; outline-offset: 2px; border-radius: 2px; }
         .markdown-body ul { list-style-type: disc; padding-left: 1.5rem; margin-bottom: 1rem; color: #cbd5e1; }
         .markdown-body ol { list-style-type: decimal; padding-left: 1.5rem; margin-bottom: 1rem; color: #cbd5e1; }
         .markdown-body li { margin-bottom: 0.35rem; }
@@ -613,7 +613,7 @@
 
                 <main id="main-content" class="pt-24 pb-16 px-4 sm:px-6 max-w-5xl mx-auto">
             <div class="mb-8">
-                <a href="/" class="text-xs text-primary hover:underline font-mono">← Back to Home (SpetDev)</a>
+                <a href="/" class="text-xs text-primary hover:underline font-mono">Back to Home (SpetDev)</a>
             </div>
             <section class="p-6 sm:p-10 rounded-2xl bg-[#0a0f1d]/80 border border-white/[0.08] shadow-2xl backdrop-blur-md mb-8">
                 <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 border border-primary/20 text-primary font-mono text-xs font-bold mb-3">
@@ -630,7 +630,7 @@
                             <a href="/journal/Building-Custom-Windows-Shell-WinM-DotNet10/" class="hover:text-primary transition-colors">Building @WinM: Custom Windows 11 Taskbar, Explorer & Task Manager Without Windhawk or DLL Injection</a>
                         </h2>
                         <p class="text-xs text-slate-400 leading-relaxed mb-3">Architecture of @WinM, an out-of-process Windows 11 custom shell suite in C# / .NET 10 built without Windhawk or DLL injection: split floating taskbar islands with static and animated wallpapers, multi-tab pitch-black File Explorer with @Term and Everything IPC integration, WinM.Watchdog recovery, and WIP native NTDLL Task Manager.</p>
-                        <a href="/journal/Building-Custom-Windows-Shell-WinM-DotNet10/" class="text-xs font-bold text-primary hover:underline">Read Research Paper →</a>
+                        <a href="/journal/Building-Custom-Windows-Shell-WinM-DotNet10/" class="text-xs font-bold text-primary hover:underline">Read article</a>
                     </article>
                     <article class="p-5 rounded-xl bg-white/[0.03] hover:bg-white/[0.06] border border-white/[0.08] hover:border-primary/40 transition-colors">
                         <time class="text-xs font-mono text-slate-400 mb-2 block">Nov 12, 2026</time>
@@ -638,7 +638,7 @@
                             <a href="/journal/Xbox-Backcompat-PC-Fusion-AOT/" class="hover:text-primary transition-colors">Microsoft's New OG Xbox PC Backcompat Is Actually an Xbox 360 AOT Recomp (And Why Pre-Haswell CPUs Crash)</a>
                         </h2>
                         <p class="text-xs text-slate-400 leading-relaxed mb-3">Reverse engineering Microsoft's PC Xbox backward compatibility runtime (Emu.exe / Project Fusion): static Phoenix (Phx) AOT recompilation of the Xbox 360 kernel and OG Xbox titles, MOVBE and AVX2 instruction audits on xeo3/xefu DLLs, and testing an XmlLite.dll IAT LoadLibraryW proxy on an Intel Core i5-3470.</p>
-                        <a href="/journal/Xbox-Backcompat-PC-Fusion-AOT/" class="text-xs font-bold text-primary hover:underline">Read Research Paper →</a>
+                        <a href="/journal/Xbox-Backcompat-PC-Fusion-AOT/" class="text-xs font-bold text-primary hover:underline">Read article</a>
                     </article>
                     <article class="p-5 rounded-xl bg-white/[0.03] hover:bg-white/[0.06] border border-white/[0.08] hover:border-primary/40 transition-colors">
                         <time class="text-xs font-mono text-slate-400 mb-2 block">Nov 3, 2026</time>
@@ -646,7 +646,7 @@
                             <a href="/journal/Building-Custom-Windows-Terminal-Cpp20/" class="hover:text-primary transition-colors">Why Build a Custom Windows Terminal? Escaping the Boring Default CLI with C++20, ConPTY & Direct2D (Spet@term)</a>
                         </h2>
                         <p class="text-xs text-slate-400 leading-relaxed mb-3">Why build a custom Windows terminal emulator from scratch? Architectural deep dive into Spet@term: pure C++20, Win32 ConPTY subsystem integration, Direct2D/DirectWrite sub-millisecond rendering, DXVA hardware-decoded video wallpapers, in-process Git tree resolution, and built-in micro-IDE tooling in a ~1.6 MB standalone binary consuming only ~3.6 MB idle RAM.</p>
-                        <a href="/journal/Building-Custom-Windows-Terminal-Cpp20/" class="text-xs font-bold text-primary hover:underline">Read Research Paper →</a>
+                        <a href="/journal/Building-Custom-Windows-Terminal-Cpp20/" class="text-xs font-bold text-primary hover:underline">Read article</a>
                     </article>
                     <article class="p-5 rounded-xl bg-white/[0.03] hover:bg-white/[0.06] border border-white/[0.08] hover:border-primary/40 transition-colors">
                         <time class="text-xs font-mono text-slate-400 mb-2 block">Oct 22, 2026</time>
@@ -654,7 +654,7 @@
                             <a href="/journal/Tribute-To-BioWare-And-Mass-Effect/" class="hover:text-primary transition-colors">Farewell, BioWare: A Tribute to Mass Effect & How the Normandy Shaped This Portfolio</a>
                         </h2>
                         <p class="text-xs text-slate-400 leading-relaxed mb-3">A tribute to BioWare and the Mass Effect trilogy following EA's closure of BioWare and cancellation of the new Mass Effect: how the Systems Alliance HUD and Normandy CIC Galaxy Map shaped the 3D design of spet01.dev, plus the new Mass Effect OST Jukebox tab and /shepard CLI protocol.</p>
-                        <a href="/journal/Tribute-To-BioWare-And-Mass-Effect/" class="text-xs font-bold text-primary hover:underline">Read Research Paper →</a>
+                        <a href="/journal/Tribute-To-BioWare-And-Mass-Effect/" class="text-xs font-bold text-primary hover:underline">Read article</a>
                     </article>
                     <article class="p-5 rounded-xl bg-white/[0.03] hover:bg-white/[0.06] border border-white/[0.08] hover:border-primary/40 transition-colors">
                         <time class="text-xs font-mono text-slate-400 mb-2 block">Oct 21, 2026</time>
@@ -662,7 +662,7 @@
                             <a href="/journal/What-Is-ResurgeGDK/" class="hover:text-primary transition-colors">What is ResurgeGDK? Architectural Deep Dive: Steam-to-GDK Conversion, Workshop Support & Local Telemetry</a>
                         </h2>
                         <p class="text-xs text-slate-400 leading-relaxed mb-3">Architectural deep dive into ResurgeGDK: bridging Call of Duty: Black Ops III from Steam to the Microsoft Store GDK runtime, detouring COM interfaces in xgameruntime.dll, virtualizing AppX packages for offline DLC preservation, mounting Steam Workshop mods via BOIII Downloader VFS, emulating local GobbleGum telemetry (999x inventory), and embedding Ezz BOIII client security with an integrated GSC bytecode injector.</p>
-                        <a href="/journal/What-Is-ResurgeGDK/" class="text-xs font-bold text-primary hover:underline">Read Research Paper →</a>
+                        <a href="/journal/What-Is-ResurgeGDK/" class="text-xs font-bold text-primary hover:underline">Read article</a>
                     </article>
                     <article class="p-5 rounded-xl bg-white/[0.03] hover:bg-white/[0.06] border border-white/[0.08] hover:border-primary/40 transition-colors">
                         <time class="text-xs font-mono text-slate-400 mb-2 block">Oct 19, 2026</time>
@@ -670,7 +670,7 @@
                             <a href="/journal/Exploring-Legacy-UWP-Titles/" class="hover:text-primary transition-colors">Exploring Legacy UWP Titles: Hooking Undocumented WinRT Store APIs, COD Points Ingestion & UWP Dumper Injection</a>
                         </h2>
                         <p class="text-xs text-slate-400 leading-relaxed mb-3">Reverse engineering legacy Windows 10 UWP games (Call of Duty: Infinite Warfare): weaponizing UWP Dumper suspended process lifecycle for AppContainer DLL injection, VMT hooking undocumented IStoreContextServer COM interface, intercepting COD Points package requests, and analyzing why client-side Server-to-Server DLC spoofing fails.</p>
-                        <a href="/journal/Exploring-Legacy-UWP-Titles/" class="text-xs font-bold text-primary hover:underline">Read Research Paper →</a>
+                        <a href="/journal/Exploring-Legacy-UWP-Titles/" class="text-xs font-bold text-primary hover:underline">Read article</a>
                     </article>
                     <article class="p-5 rounded-xl bg-white/[0.03] hover:bg-white/[0.06] border border-white/[0.08] hover:border-primary/40 transition-colors">
                         <time class="text-xs font-mono text-slate-400 mb-2 block">Oct 18, 2026</time>
@@ -678,7 +678,7 @@
                             <a href="/journal/Gamifying-A-Galactic-Portfolio-Galaxy-Map/" class="hover:text-primary transition-colors">Quick Entry: Gamifying a Galactic Portfolio with the 3D Galaxy Map!</a>
                         </h2>
                         <p class="text-xs text-slate-400 leading-relaxed mb-3">Announcing Space 3.0: an interactive Mass Effect-inspired 3D Galaxy Map built with Three.js WebGL. Transforming software projects into explorable celestial bodies with true orbital physics, dynamic OST streaming, and secret sectors.</p>
-                        <a href="/journal/Gamifying-A-Galactic-Portfolio-Galaxy-Map/" class="text-xs font-bold text-primary hover:underline">Read Research Paper →</a>
+                        <a href="/journal/Gamifying-A-Galactic-Portfolio-Galaxy-Map/" class="text-xs font-bold text-primary hover:underline">Read article</a>
                     </article>
                     <article class="p-5 rounded-xl bg-white/[0.03] hover:bg-white/[0.06] border border-white/[0.08] hover:border-primary/40 transition-colors">
                         <time class="text-xs font-mono text-slate-400 mb-2 block">Oct 16, 2026</time>
@@ -686,7 +686,7 @@
                             <a href="/journal/DEVLOG-Outcaster-Unity-6/" class="hover:text-primary transition-colors">DEVLOG: Rebuilding Outcaster from Scratch in Unity 6: Live 3D HUD Tooling & Zombies Survival</a>
                         </h2>
                         <p class="text-xs text-slate-400 leading-relaxed mb-3">DEVLOG: Rebuilding Outcaster from scratch in Unity 6 (DX11). Engineering a custom LIVE 3D HUD Preview in the Inspector for zero-play-mode 2.5D weapon authoring, modular architecture, and a COD Zombies-style Survival Mode.</p>
-                        <a href="/journal/DEVLOG-Outcaster-Unity-6/" class="text-xs font-bold text-primary hover:underline">Read Research Paper →</a>
+                        <a href="/journal/DEVLOG-Outcaster-Unity-6/" class="text-xs font-bold text-primary hover:underline">Read article</a>
                     </article>
                     <article class="p-5 rounded-xl bg-white/[0.03] hover:bg-white/[0.06] border border-white/[0.08] hover:border-primary/40 transition-colors">
                         <time class="text-xs font-mono text-slate-400 mb-2 block">Oct 16, 2026</time>
@@ -694,7 +694,7 @@
                             <a href="/journal/Sparky-Rush-Steam-Release/" class="hover:text-primary transition-colors">Sparky Rush: Purrils in Pawsville Launches on Steam! (Go Check It Out!)</a>
                         </h2>
                         <p class="text-xs text-slate-400 leading-relaxed mb-3">Sparky Rush: Purrils in Pawsville commercial launch on Steam by Converting Minds! QA breakdown: hunting 100+ collider flaws, fixing ultrawide UI issues, solving 20+ softlocks, and 60 FPS profiling on a GT 710.</p>
-                        <a href="/journal/Sparky-Rush-Steam-Release/" class="text-xs font-bold text-primary hover:underline">Read Research Paper →</a>
+                        <a href="/journal/Sparky-Rush-Steam-Release/" class="text-xs font-bold text-primary hover:underline">Read article</a>
                     </article>
                     <article class="p-5 rounded-xl bg-white/[0.03] hover:bg-white/[0.06] border border-white/[0.08] hover:border-primary/40 transition-colors">
                         <time class="text-xs font-mono text-slate-400 mb-2 block">Oct 11, 2026</time>
@@ -702,7 +702,7 @@
                             <a href="/journal/How-To-Optimize-ThreeJS-Scene-120-FPS/" class="hover:text-primary transition-colors">How to Optimize a Three.js Scene for 120+ FPS</a>
                         </h2>
                         <p class="text-xs text-slate-400 leading-relaxed mb-3">Engineering deep dive into optimizing a Three.js WebGL scene for 120–165+ FPS: stateless GLSL particle shaders, GPU InstancedMesh, replacing HTML5 video with GPU translate3d Sprite Sheets to eliminate D3D11 SwapChain contention, and Chromium compositor profiling.</p>
-                        <a href="/journal/How-To-Optimize-ThreeJS-Scene-120-FPS/" class="text-xs font-bold text-primary hover:underline">Read Research Paper →</a>
+                        <a href="/journal/How-To-Optimize-ThreeJS-Scene-120-FPS/" class="text-xs font-bold text-primary hover:underline">Read article</a>
                     </article>
                     <article class="p-5 rounded-xl bg-white/[0.03] hover:bg-white/[0.06] border border-white/[0.08] hover:border-primary/40 transition-colors">
                         <time class="text-xs font-mono text-slate-400 mb-2 block">Oct 18, 2026</time>
@@ -710,7 +710,7 @@
                             <a href="/journal/What-Is-A-WAD-Modern-Games/" class="hover:text-primary transition-colors">What is a WAD? From 1993 DOOM to Reverse-Engineering Undocumented Demonware WADs (online_tu17_mp.wad & online_tu14_mp_english.wad) in Call of Duty & id Tech 7/8</a>
                         </h2>
                         <p class="text-xs text-slate-400 leading-relaxed mb-3">What is online_tu17_mp.wad? Technical deep dive into the WAD file format: from 1993 id Tech 1 (DOOM) to reverse-engineering undocumented Treyarch 0x543377AB (T3WAD) Demonware Publisher Storage WADs (online_tu17_mp.wad, online_tu17_zm.wad, online_tu14_mp_english.wad, online_tu14_sp_english.wad) in Call of Duty: Black Ops 1 & 2 and modern id Tech 7/8 containers.</p>
-                        <a href="/journal/What-Is-A-WAD-Modern-Games/" class="text-xs font-bold text-primary hover:underline">Read Research Paper →</a>
+                        <a href="/journal/What-Is-A-WAD-Modern-Games/" class="text-xs font-bold text-primary hover:underline">Read article</a>
                     </article>
                     <article class="p-5 rounded-xl bg-white/[0.03] hover:bg-white/[0.06] border border-white/[0.08] hover:border-primary/40 transition-colors">
                         <time class="text-xs font-mono text-slate-400 mb-2 block">Oct 9, 2026</time>
@@ -718,7 +718,7 @@
                             <a href="/journal/Optimize-Old-Games-4GB-Patch-DXVK/" class="hover:text-primary transition-colors">Quick Entry: How to Optimize Old Games Yourself with 4GB Patch and DXVK!</a>
                         </h2>
                         <p class="text-xs text-slate-400 leading-relaxed mb-3">A step-by-step practical guide to fixing stuttering and crashes in classic DirectX games using Spet's 4gb Patch Online (PE32/PE32+ Large Address Aware Studio) and DXVK Vulkan translation layer.</p>
-                        <a href="/journal/Optimize-Old-Games-4GB-Patch-DXVK/" class="text-xs font-bold text-primary hover:underline">Read Research Paper →</a>
+                        <a href="/journal/Optimize-Old-Games-4GB-Patch-DXVK/" class="text-xs font-bold text-primary hover:underline">Read article</a>
                     </article>
                     <article class="p-5 rounded-xl bg-white/[0.03] hover:bg-white/[0.06] border border-white/[0.08] hover:border-primary/40 transition-colors">
                         <time class="text-xs font-mono text-slate-400 mb-2 block">Oct 8, 2026</time>
@@ -726,7 +726,7 @@
                             <a href="/journal/Open-Source-3D-Assets/" class="hover:text-primary transition-colors">Open Source 3D Assets! (Low Poly & Game Models)</a>
                         </h2>
                         <p class="text-xs text-slate-400 leading-relaxed mb-3">Releasing all original low-poly 3D models from the portfolio simulation and game prototypes: Jet, Astronaut, Rocket, Paratrooper, Space Chicken, Jailson Mendes, Cop, and the RuTracker test Moon.</p>
-                        <a href="/journal/Open-Source-3D-Assets/" class="text-xs font-bold text-primary hover:underline">Read Research Paper →</a>
+                        <a href="/journal/Open-Source-3D-Assets/" class="text-xs font-bold text-primary hover:underline">Read article</a>
                     </article>
                     <article class="p-5 rounded-xl bg-white/[0.03] hover:bg-white/[0.06] border border-white/[0.08] hover:border-primary/40 transition-colors">
                         <time class="text-xs font-mono text-slate-400 mb-2 block">Sep 30, 2026</time>
@@ -734,7 +734,7 @@
                             <a href="/journal/What-Is-GSC/" class="hover:text-primary transition-colors">What is GSC? (Game Scripting C) Guide</a>
                         </h2>
                         <p class="text-xs text-slate-400 leading-relaxed mb-3">Full architectural guide to Game Scripting C (GSC), the bytecode VM engine behind Call of Duty titles by Eduardo Gelain.</p>
-                        <a href="/journal/What-Is-GSC/" class="text-xs font-bold text-primary hover:underline">Read Research Paper →</a>
+                        <a href="/journal/What-Is-GSC/" class="text-xs font-bold text-primary hover:underline">Read article</a>
                     </article>
                     <article class="p-5 rounded-xl bg-white/[0.03] hover:bg-white/[0.06] border border-white/[0.08] hover:border-primary/40 transition-colors">
                         <time class="text-xs font-mono text-slate-400 mb-2 block">Sep 28, 2026</time>
@@ -742,7 +742,7 @@
                             <a href="/journal/Cloudflare-Workers-Backend/" class="hover:text-primary transition-colors">Quick Entry: Having a Backend on a Static Website with Cloudflare workers!</a>
                         </h2>
                         <p class="text-xs text-slate-400 leading-relaxed mb-3">Architecting zero-cost serverless backend APIs, rate limiters, and OAuth handlers for static GitHub Pages sites with Cloudflare Workers.</p>
-                        <a href="/journal/Cloudflare-Workers-Backend/" class="text-xs font-bold text-primary hover:underline">Read Research Paper →</a>
+                        <a href="/journal/Cloudflare-Workers-Backend/" class="text-xs font-bold text-primary hover:underline">Read article</a>
                     </article>
                     <article class="p-5 rounded-xl bg-white/[0.03] hover:bg-white/[0.06] border border-white/[0.08] hover:border-primary/40 transition-colors">
                         <time class="text-xs font-mono text-slate-400 mb-2 block">Sep 27, 2026</time>
@@ -750,7 +750,7 @@
                             <a href="/journal/T6-Open-Source-GSC-Mods/" class="hover:text-primary transition-colors">Providing Open Source T6 Custom Game Modes GSC!</a>
                         </h2>
                         <p class="text-xs text-slate-400 leading-relaxed mb-3">Open-sourcing custom game modes for Call of Duty: Black Ops 2 (T6) to preserve community game modifications.</p>
-                        <a href="/journal/T6-Open-Source-GSC-Mods/" class="text-xs font-bold text-primary hover:underline">Read Research Paper →</a>
+                        <a href="/journal/T6-Open-Source-GSC-Mods/" class="text-xs font-bold text-primary hover:underline">Read article</a>
                     </article>
                     <article class="p-5 rounded-xl bg-white/[0.03] hover:bg-white/[0.06] border border-white/[0.08] hover:border-primary/40 transition-colors">
                         <time class="text-xs font-mono text-slate-400 mb-2 block">Sep 27, 2026</time>
@@ -758,7 +758,7 @@
                             <a href="/journal/entry_0007/" class="hover:text-primary transition-colors">Unlock This Entry With Patreon!</a>
                         </h2>
                         <p class="text-xs text-slate-400 leading-relaxed mb-3">Classified technical analysis on desktop script management software decompilation, runtime decryption routines, and bytecode extraction.</p>
-                        <a href="/journal/entry_0007/" class="text-xs font-bold text-primary hover:underline">Read Research Paper →</a>
+                        <a href="/journal/entry_0007/" class="text-xs font-bold text-primary hover:underline">Read article</a>
                     </article>
                     <article class="p-5 rounded-xl bg-white/[0.03] hover:bg-white/[0.06] border border-white/[0.08] hover:border-primary/40 transition-colors">
                         <time class="text-xs font-mono text-slate-400 mb-2 block">Sep 21, 2026</time>
@@ -766,7 +766,7 @@
                             <a href="/journal/UWP-GDK-Sandbox-Entitlement-Analysis/" class="hover:text-primary transition-colors">UWP/GDK Sandbox & Entitlement Architecture Analysis (Legacy Preservation)</a>
                         </h2>
                         <p class="text-xs text-slate-400 leading-relaxed mb-3">Architectural research into UWP/GDK sandbox entitlement tokens, license verification routines, and runtime memory hooks for legacy software preservation.</p>
-                        <a href="/journal/UWP-GDK-Sandbox-Entitlement-Analysis/" class="text-xs font-bold text-primary hover:underline">Read Research Paper →</a>
+                        <a href="/journal/UWP-GDK-Sandbox-Entitlement-Analysis/" class="text-xs font-bold text-primary hover:underline">Read article</a>
                     </article>
                     <article class="p-5 rounded-xl bg-white/[0.03] hover:bg-white/[0.06] border border-white/[0.08] hover:border-primary/40 transition-colors">
                         <time class="text-xs font-mono text-slate-400 mb-2 block">Sep 20, 2026</time>
@@ -774,7 +774,7 @@
                             <a href="/journal/T6-GSC-Injector-MS-Store/" class="hover:text-primary transition-colors">Open Source GSC Injector for Black Ops 2 (MS Store)</a>
                         </h2>
                         <p class="text-xs text-slate-400 leading-relaxed mb-3">Building the first 100% open-source C++ GSC injector for Black Ops 2 Microsoft Store edition with inline execution detours.</p>
-                        <a href="/journal/T6-GSC-Injector-MS-Store/" class="text-xs font-bold text-primary hover:underline">Read Research Paper →</a>
+                        <a href="/journal/T6-GSC-Injector-MS-Store/" class="text-xs font-bold text-primary hover:underline">Read article</a>
                     </article>
                     <article class="p-5 rounded-xl bg-white/[0.03] hover:bg-white/[0.06] border border-white/[0.08] hover:border-primary/40 transition-colors">
                         <time class="text-xs font-mono text-slate-400 mb-2 block">Sep 19, 2026</time>
@@ -782,7 +782,7 @@
                             <a href="/journal/T5-GSC-Injector-MS-Store/" class="hover:text-primary transition-colors">GSC Injection on Black Ops 1 (MS Store)</a>
                         </h2>
                         <p class="text-xs text-slate-400 leading-relaxed mb-3">Reverse engineering legacy T5 engine structures in modern Windows UWP wrappers using IDA Pro cross-references to build a lightweight GSC injector.</p>
-                        <a href="/journal/T5-GSC-Injector-MS-Store/" class="text-xs font-bold text-primary hover:underline">Read Research Paper →</a>
+                        <a href="/journal/T5-GSC-Injector-MS-Store/" class="text-xs font-bold text-primary hover:underline">Read article</a>
                     </article>
                     <article class="p-5 rounded-xl bg-white/[0.03] hover:bg-white/[0.06] border border-white/[0.08] hover:border-primary/40 transition-colors">
                         <time class="text-xs font-mono text-slate-400 mb-2 block">Sep 19, 2026</time>
@@ -790,7 +790,7 @@
                             <a href="/journal/Document-Explaining-Leaks/" class="hover:text-primary transition-colors">Document: Explaining Unauthorized Leaks & Network Architecture Analysis</a>
                         </h2>
                         <p class="text-xs text-slate-400 leading-relaxed mb-3">Technical statement, formal disavowal of RTM cheat bundles, and security disclosure on unauthorized repository dumps of the BO2 Crossplay Relay and repackaged msclients GSC Injector, alongside an architectural breakdown of UDP packet routing and HMAC-SHA1 translation.</p>
-                        <a href="/journal/Document-Explaining-Leaks/" class="text-xs font-bold text-primary hover:underline">Read Research Paper →</a>
+                        <a href="/journal/Document-Explaining-Leaks/" class="text-xs font-bold text-primary hover:underline">Read article</a>
                     </article>
                     <article class="p-5 rounded-xl bg-white/[0.03] hover:bg-white/[0.06] border border-white/[0.08] hover:border-primary/40 transition-colors">
                         <time class="text-xs font-mono text-slate-400 mb-2 block">Sep 18, 2026</time>
@@ -798,7 +798,7 @@
                             <a href="/journal/CW-GSC-Injection-MS-Store/" class="hover:text-primary transition-colors">CW GSC Injection Findings</a>
                         </h2>
                         <p class="text-xs text-slate-400 leading-relaxed mb-3">Heuristic memory pattern scanning (sigscanning) in C++ to dynamically hook runtime script loaders in Call of Duty: Black Ops Cold War.</p>
-                        <a href="/journal/CW-GSC-Injection-MS-Store/" class="text-xs font-bold text-primary hover:underline">Read Research Paper →</a>
+                        <a href="/journal/CW-GSC-Injection-MS-Store/" class="text-xs font-bold text-primary hover:underline">Read article</a>
                     </article>
                 </div>
             </section>
